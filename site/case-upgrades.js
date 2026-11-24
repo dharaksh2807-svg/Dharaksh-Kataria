@@ -52,6 +52,9 @@
     const track = add(nav, "div", "cp-chapters-track");
     const progress = add(track, "span", "cp-chapters-progress");
     track.setAttribute("aria-hidden","true");
+    // The sticky chapter header uses a backdrop, so keep the fixed track out
+    // of its containing block while retaining the existing single indicator.
+    document.body.append(track);
     main.querySelector(".cp-hero").insertAdjacentElement("afterend",nav);
     function measureNav() {
       main.style.setProperty('--cp-chapters-height', `${nav.getBoundingClientRect().height}px`);
@@ -75,11 +78,19 @@
       });
       const scrollMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       progress.style.width = Math.min(100, Math.max(0, scrollY / scrollMax * 100)).toFixed(1) + "%";
+      const header = document.querySelector('.cp-header');
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      const chapterBox = nav.getBoundingClientRect();
+      const chapterBottom = chapterBox.top <= 0 ? chapterBox.bottom : 0;
+      track.style.top = `${Math.max(0, headerBottom - 2, chapterBottom - 2)}px`;
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     addEventListener("scroll", schedule, {passive:true});
     addEventListener("resize", schedule);
     addEventListener("pageshow", schedule);
+    document.addEventListener("load", schedule, true);
+    document.fonts.ready.then(schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(main);
     schedule();
   }
 

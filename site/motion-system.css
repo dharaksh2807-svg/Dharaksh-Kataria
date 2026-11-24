@@ -140,3 +140,19 @@ html.motion-off::view-transition-new(*) {
 
 @media(prefers-reduced-motion:reduce){button:active,[role="button"]:active{scale:1}}
 html.motion-off button:active,html.motion-off [role="button"]:active{scale:1}
+
+/* Native editorial affordances retain platform dimensions and behavior. */
+::selection { background: #d7b68a; color: #17211c; }
+input::selection, textarea::selection, [contenteditable]::selection, [contenteditable] *::selection {
+  background: Highlight;
+  color: HighlightText;
+}
+html { scrollbar-color: #a9754f #1a211d; }
+@supports not (scrollbar-color: #a9754f #1a211d) {
+  html::-webkit-scrollbar-thumb { background-color: #a9754f; border-radius: 6px; }
+  html::-webkit-scrollbar-track { background-color: #1a211d; }
+}
+@media (forced-colors: active) {
+  html { scrollbar-color: auto; }
+  ::selection { background: Highlight; color: HighlightText; }
+}

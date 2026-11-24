@@ -585,10 +585,43 @@
   updateIST();setInterval(updateIST,60000);
   $('#year').textContent=new Date().getFullYear();
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2300)}
-  $('#copyEmail').addEventListener('click',async()=>{
+  const emailCopy = $('#copyEmail');
+  const copyLabel = document.createElement('span');
+  copyLabel.className = 'signature-copy-label';
+  const copyText = [...emailCopy.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+  copyText.replaceWith(copyLabel);
+  copyLabel.append(copyText);
+  const copiedLabel = document.createElement('span');
+  copiedLabel.textContent = 'COPIED ✓';
+  copiedLabel.setAttribute('aria-hidden', 'true');
+  copiedLabel.className = 'signature-copy-result';
+  emailCopy.append(copiedLabel);
+  let copyTimer = 0;
+  let copyPending = false;
+  emailCopy.addEventListener('click',async()=>{
+    if (copyPending) return;
+    copyPending = true;
+    clearTimeout(copyTimer);
+    emailCopy.classList.remove('signature-copied');
     const email='dharaksh2807@gmail.com';let copied=false;
     try { if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(email);copied=true} } catch {}
-    if(!copied){const field=document.createElement('textarea');field.value=email;field.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(field);field.select();try{copied=document.execCommand('copy')}catch{}field.remove()}
-    toast(copied?'EMAIL ADDRESS COPIED':`EMAIL: ${email}`);
+    if (!copied) {
+      const focused = document.activeElement;
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.style.cssText = 'position:fixed;left:-10000px;top:0';
+      document.body.appendChild(field);
+      field.focus({ preventScroll: true });
+      field.select();
+      try { copied = document.execCommand('copy'); } catch {}
+      field.remove();
+      focused?.focus({ preventScroll: true });
+    }
+    copyPending = false;
+    if (copied) {
+      emailCopy.classList.add('signature-copied');
+      copyTimer = setTimeout(() => emailCopy.classList.remove('signature-copied'), 2300);
+    }
+    toast(copied?'EMAIL ADDRESS COPIED':`COPY FAILED · EMAIL: ${email}`);
   });
 })();

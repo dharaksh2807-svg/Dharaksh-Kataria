@@ -49,6 +49,8 @@ fs.mkdirSync(out, { recursive: true });
     latency.push(...await page.evaluate(() => window.signatureInputSamples));
     assert(latency.length > 0);
     assert(latency.every(sample => sample.error < 1), 'Cursor reaches pointer position in the scheduled frame');
+    // Dwell is a finite interaction. Measure idle work after it has completed.
+    await page.waitForFunction(() => !__portfolioInteractions.getState().dwell);
     const before = (await state(page)).renders;
     await page.waitForTimeout(250);
     assert.equal((await state(page)).renders, before, 'No idle frame loop');
@@ -191,8 +193,234 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal((await state(hybrid)).tap, false);
     await hybrid.close();
     checks.push('Pinch zoom and hybrid mouse-to-touch cancellation preserve native behavior');
+    await verifyV4(open, state, checks, browser);
     assert.deepEqual(errors, []);
     fs.writeFileSync(`${out}/report.json`, JSON.stringify({ checks, errors, latency }, null, 2));
     console.log(JSON.stringify({ checks, errors, latency }, null, 2));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+async function verifyV4(open, state, checks, browser) {
+  const evidence = 'test-results/interaction-v4';
+  fs.mkdirSync(evidence, { recursive: true });
+  const page = await open();
+  const preview = page.locator('.project-visual').first();
+  async function pointAt(rx = .2, ry = .58) {
+    await preview.hover();
+    await page.waitForTimeout(150);
+    const box = await preview.boundingBox();
+    await page.mouse.move(box.x + box.width * rx, box.y + box.height * ry);
+    return { x: box.x + box.width * rx, y: box.y + box.height * ry };
+  }
+  let point = await pointAt();
+  await page.waitForFunction(() => __portfolioInteractions.getState().mode === 'view');
+  assert.equal(await page.evaluate(({ x, y }) => getComputedStyle(document.elementFromPoint(x, y)).cursor, point), 'none');
+  assert.equal(await page.locator('.signature-native-hidden').count(), 1);
+  await page.screenshot({ path: `${evidence}/view.png` });
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${evidence}/dwell.png` });
+  // Screenshots may consume the dwell interval. Start a fresh pending dwell
+  // before testing movement cancellation, independently of capture timing.
+  await page.mouse.move(1400, 850);
+  point = await pointAt();
+  await page.mouse.move(point.x + 20, point.y);
+  await page.waitForTimeout(350);
+  assert.equal((await state(page)).optical, false, 'Meaningful movement restarts dwell');
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  const actual = await page.evaluate(() => {
+    const lens = document.querySelector('.signature-lens');
+    const clone = lens.querySelector('img');
+    const image = document.querySelector('img[data-signature-optical]');
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(clone).transform);
+    const rect = lens.getBoundingClientRect();
+    return { optics: __portfolioInteractions.getState().optics, left: rect.left, top: rect.top, width: rect.width, tx: matrix.m41, ty: matrix.m42, imageWidth: parseFloat(clone.style.width), src: clone.src, original: image.currentSrc, scale: getComputedStyle(image).scale };
+  });
+  assert.equal(actual.src, actual.original);
+  assert.equal(actual.width, 120);
+  assert(Math.abs(actual.imageWidth - actual.optics.width * 1.5) < .01);
+  assert.equal(actual.scale, '1', 'Depth is suspended during inspection');
+  assert(Math.abs(actual.tx - (60 - (actual.left + 60 - actual.optics.left) * 1.5)) < .01);
+  assert(Math.abs(actual.ty - (60 - (actual.top + 60 - actual.optics.top) * 1.5)) < .01);
+  await page.screenshot({ path: `${evidence}/magnification.png` });
+  const bounds = await preview.boundingBox();
+  await page.mouse.move(bounds.x + 3, bounds.y + 3);
+  await page.waitForTimeout(60);
+  const boundary = await page.locator('.signature-lens').boundingBox();
+  assert(boundary.x >= bounds.x && boundary.y >= bounds.y);
+  await page.mouse.wheel(0, 20);
+  await page.waitForFunction(() => !__portfolioInteractions.getState().optical);
+  assert.equal(await page.locator('.signature-native-hidden').count(), 0);
+  checks.push('V4 conditional native hiding, dwell jitter cancellation, real resource alignment and lens boundaries');
+
+  // Exercise the production mapper with the real screenshot and supported CSS fits.
+  for (const [fit, position] of [['contain', '25% 75%'], ['cover', 'right 10px bottom 20px'], ['fill', '50% 50%'], ['none', 'calc(100% - 10px) 25%'], ['scale-down', 'center']]) {
+    await page.mouse.move(1400, 850);
+    await preview.locator('img').evaluate((image, { fit, position }) => {
+      image.style.height = '300px';
+      image.style.objectFit = fit;
+      image.style.objectPosition = position;
+    }, { fit, position });
+    await pointAt(.5, .5);
+    await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+    const geometry = (await state(page)).optics;
+    assert(Object.values(geometry.visible).every(Number.isFinite));
+    assert.equal(geometry.zoom, 1.5);
+    if (fit === 'contain') assert(Math.abs(geometry.height - 300) < .01);
+    if (fit === 'cover') {
+      const box = await preview.locator('img').boundingBox();
+      assert(Math.abs(geometry.left - (box.x + box.width - geometry.width - 10)) < .05);
+      assert(Math.abs(geometry.top - (box.y + box.height - geometry.height - 20)) < .05);
+    }
+  }
+  await preview.locator('img').evaluate(image => image.removeAttribute('style'));
+  await page.mouse.move(1400, 850);
+  const conceptual = page.locator('[data-project="kv"] .project-visual');
+  await conceptual.hover();
+  await page.waitForTimeout(700);
+  assert.equal((await state(page)).optical, false);
+  checks.push('V4 contain, cover, fill, none, scale-down, object-position and conceptual-media exclusion');
+
+  await page.locator('#about .about-social').first().hover();
+  await page.waitForFunction(() => __portfolioInteractions.getState().mode === 'external');
+  await page.screenshot({ path: `${evidence}/dark-external.png` });
+  await page.locator('#about .about-visual').hover();
+  await page.waitForTimeout(250);
+  assert.equal(await page.locator('#about .about-visual').evaluate(node => node.classList.contains('signature-light-on')), true);
+  await page.screenshot({ path: `${evidence}/spotlight-border.png` });
+  await page.locator('#about .button-light').hover();
+  await page.mouse.down();
+  await page.screenshot({ path: `${evidence}/kinetic-press.png` });
+  await page.mouse.move(4, 200);
+  await page.mouse.up();
+  await page.locator('#contact .contact-resume').hover();
+  await page.waitForFunction(() => document.querySelector('.signature-pointer').dataset.tone === 'ivory');
+  await page.screenshot({ path: `${evidence}/ivory-control.png` });
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.waitForFunction(() => !__portfolioInteractions.getState().visible);
+  assert.equal(await page.locator('.signature-native-hidden').count(), 0);
+  await page.screenshot({ path: `${evidence}/native-fallback.png` });
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.locator('#motionSwitch').click();
+  await page.locator('#about .button-light').hover();
+  assert.equal(await page.locator('#about .signature-action-arrow').evaluate(node => getComputedStyle(node).translate), 'none');
+  await page.locator('#motionSwitch').click();
+  checks.push('V4 adaptive contrast, external arrow, localized spotlight/border and forced-colour fallback');
+
+  await page.locator('#copyEmail').scrollIntoViewIfNeeded();
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.signatureCopied = text; } } }));
+  const copy = page.locator('#copyEmail');
+  await copy.focus();
+  const before = await copy.boundingBox();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.getElementById('copyEmail').classList.contains('signature-copied'));
+  assert.equal(await page.evaluate(() => window.signatureCopied), 'dharaksh2807@gmail.com');
+  const after = await copy.boundingBox();
+  assert.equal(before.width, after.width);
+  assert.equal(before.height, after.height);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'copyEmail');
+  assert.match(await page.locator('#toast').innerText(), /COPIED/);
+  await page.screenshot({ path: `${evidence}/copied.png` });
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('Denied'); } } });
+    document.execCommand = () => false;
+  });
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.getElementById('toast').textContent.startsWith('COPY FAILED'));
+  assert.equal(await copy.evaluate(node => node.classList.contains('signature-copied')), false);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'copyEmail');
+  checks.push('V4 clipboard success/failure, stable dimensions, focus and accessible status');
+
+  await page.locator('.nav-link[href="#work"]').click();
+  await page.waitForTimeout(800);
+  const nav = await page.evaluate(() => {
+    const active = document.querySelector('.nav-link.is-current');
+    const line = document.querySelector('.signature-nav-line');
+    return { count: document.querySelectorAll('.signature-nav-line').length, hidden: line.hidden, active: active?.getBoundingClientRect().toJSON(), line: line.getBoundingClientRect().toJSON() };
+  });
+  assert.equal(nav.count, 1);
+  assert.equal(nav.hidden, false);
+  assert(Math.abs(nav.line.left - nav.active.left) < 1);
+  assert(Math.abs(nav.line.width - nav.active.width) < 1);
+  await page.waitForFunction(() => !document.getElementById('toast').classList.contains('show'));
+  await page.screenshot({ path: `${evidence}/navigation.png` });
+  assert.equal(await page.locator('.cp-chapters-progress').count(), 0);
+  await page.close();
+  const casePage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const caseErrors = [];
+  casePage.on('pageerror', error => caseErrors.push(error.message));
+  await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+  await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
+  assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
+  await casePage.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(image => {
+      image.loading = 'eager';
+      return image.decode().catch(() => {});
+    }));
+  });
+  await casePage.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await casePage.waitForTimeout(150);
+  const reading = await casePage.locator('.cp-chapters-progress').evaluate(node => ({ width: parseFloat(node.style.width), bounds: node.parentElement.getBoundingClientRect().toJSON() }));
+  assert.equal(reading.width, 100);
+  assert(reading.bounds.top >= 0 && reading.bounds.bottom <= 900);
+  await casePage.screenshot({ path: `${evidence}/reading-progress.png` });
+  await casePage.setViewportSize({ width: 768, height: 1024 });
+  await casePage.waitForTimeout(100);
+  assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
+  await casePage.evaluate(() => {
+    const image = document.createElement('img');
+    image.id = 'signature-test-load';
+    image.style.cssText = 'display:block;width:300px;height:450px';
+    image.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"/>';
+    document.getElementById('cpMain').append(image);
+  });
+  await casePage.waitForFunction(() => {
+    const expected = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1);
+    return parseFloat(document.querySelector('.cp-chapters-progress').style.width) === Number(expected);
+  });
+  await casePage.evaluate(() => document.getElementById('signature-test-load').remove());
+  await casePage.goto('http://127.0.0.1:4173/#work');
+  await casePage.goBack();
+  await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
+  await casePage.waitForTimeout(100);
+  await casePage.waitForFunction(() => parseFloat(document.querySelector('.cp-chapters-progress').style.width) === Number((scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1)));
+  assert.deepEqual(caseErrors, []);
+  await casePage.close();
+  checks.push('V4 one fluid navigation indicator and reused case reading progress through scroll/resize');
+
+  for (const [width, height] of [[768, 1024], [390, 844], [844, 390]]) {
+    const responsive = await open({ viewport: { width, height }, hasTouch: true, isMobile: width === 390 });
+    await responsive.locator('#allProjectsButton').scrollIntoViewIfNeeded();
+    await responsive.waitForTimeout(200);
+    assert.equal(await responsive.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await responsive.touchscreen.tap(4, 200);
+    assert.equal((await state(responsive)).visible, false);
+    await responsive.screenshot({ path: `${evidence}/touch-${width}.png` });
+    await responsive.close();
+  }
+  checks.push('V4 tablet, mobile and short landscape retain native touch and viewport bounds');
+  const navigationPage = await open();
+  const inspectedPreview = navigationPage.locator('.project-visual').first();
+  await inspectedPreview.hover();
+  await navigationPage.waitForTimeout(150);
+  const inspectedBox = await inspectedPreview.boundingBox();
+  await navigationPage.mouse.move(inspectedBox.x + inspectedBox.width / 2 + 2, inspectedBox.y + inspectedBox.height / 2 + 2);
+  await navigationPage.waitForFunction(() => __portfolioInteractions.getState().optical);
+  await inspectedPreview.click();
+  await navigationPage.waitForURL('**/projects/srmedu.html');
+  await navigationPage.goBack();
+  await navigationPage.waitForFunction(() => window.__portfolioInteractions);
+  assert.equal((await state(navigationPage)).optical, false);
+  assert.equal(await navigationPage.locator('.signature-native-hidden').count(), 0);
+  await navigationPage.close();
+  checks.push('V4 active lens preserves real project navigation and Back cleanup');
+  const fallback = await browser.newPage();
+  await fallback.route('**/interaction-system.css*', route => route.abort());
+  await fallback.goto('http://127.0.0.1:4173/#work');
+  await fallback.locator('[data-filter="research"]').click();
+  assert.equal(await fallback.locator('.project-card:visible').count(), 1);
+  assert.equal(await fallback.locator('.signature-native-hidden').count(), 0);
+  assert.equal(await fallback.locator('.signature-pointer').count(), 0);
+  await fallback.close();
+  checks.push('V4 stylesheet failure retains native cursor and normal controls');
+}
