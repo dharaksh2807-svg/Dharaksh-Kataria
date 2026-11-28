@@ -7,7 +7,7 @@
   const forced = matchMedia('(forced-colors: active)');
   if (!window.PointerEvent || !Element.prototype.animate || !CSS.supports('cursor', 'none') || getComputedStyle(root).getPropertyValue('--signature-input-ready').trim() !== '1') return;
   const urlMotionOff = new URLSearchParams(location.search).get('motion') === 'off';
-  const excluded = '.intro,#nameOpening,#journeySticky,#universe,#dimensions,#signalStage,canvas,#kioGuide,.project-xray,dialog,[role="dialog"],[role="slider"],[role="combobox"],[draggable="true"],input,textarea,select,[contenteditable],summary,iframe,video,audio';
+  const excluded = '.intro,#nameOpening,#journeySticky,#universe,#dimensions,#prooflab,#signalStage,canvas,#kioGuide,.project-xray,dialog,[role="dialog"],[role="slider"],[role="combobox"],[draggable="true"],input,textarea,select,[contenteditable],summary,iframe,video,audio';
   const controls = 'a[href],button,[role="button"],.project-visual';
   const existingPulse = '.hero-action,.rift-mode,.filter-button,.project-case-open,.nav-availability,.copy-button';
   const modal = 'dialog[open],#caseOverlay:not([hidden]),#commandPalette:not([hidden]),#mobileMenu:not([hidden])';
@@ -44,11 +44,12 @@
   // Explicitly opt in only the authentic, public/owner-approved screenshots.
   document.querySelectorAll('[data-project="srmedu"] .project-screenshot,[data-project="projectmatch"] .project-screenshot,[data-project="oodp"] .project-screenshot').forEach(image => {
     image.dataset.signatureOptical = '';
+    image.closest('.project-media')?.classList.add('signature-optical-media');
   });
 
   // These surfaces move only a decorative inset or rule, preserving hitboxes.
   const surfaces = new Map();
-  document.querySelectorAll('#about .button-light,.contact-resume,#allProjectsButton,#about .about-social,.contact-links .email-link').forEach(node => {
+  document.querySelectorAll('#about .button-light,.contact-resume,#allProjectsButton,#about .about-social,.contact-links .email-link,#work .project-case-open').forEach(node => {
     const accent = document.createElement('span');
     accent.className = 'signature-accent';
     accent.setAttribute('aria-hidden', 'true');
@@ -56,6 +57,8 @@
     node.classList.toggle('signature-directional', node.matches('.about-social,.email-link'));
     node.append(accent);
     node.classList.add('signature-action');
+    node.classList.toggle('signature-sweep', node.matches('.button-light,.contact-resume,.project-case-open'));
+    node.closest('.project-card')?.classList.add('signature-stationary-card');
     for (const child of [...node.childNodes]) {
       if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) continue;
       const text = document.createElement('span');
@@ -82,6 +85,11 @@
     node.append(light);
     lights.set(node, light);
   });
+  // Artwork reuses its existing border pseudo-element and this input scheduler.
+  document.querySelectorAll('#work .project-visual').forEach(node => {
+    node.classList.add('signature-lit');
+    lights.set(node, null);
+  });
   const navigation = document.querySelector('.nav-links');
   const navLine = document.createElement('span');
   navLine.className = 'signature-nav-line';
@@ -89,6 +97,7 @@
   navigation?.append(navLine);
   navigation?.classList.add('signature-fluid-nav');
   let navDirty = true;
+  let scrollSurfaceDirty = true;
   function scheduleNav() { navDirty = true; schedule(); }
   if (navigation) new MutationObserver(scheduleNav).observe(navigation, { subtree: true, attributes: true, attributeFilter: ['class'] });
   document.fonts.ready.then(scheduleNav);
@@ -111,6 +120,7 @@
   let ringAnimation = null;
   let driftTimer = 0;
   let scrollTimer = 0;
+  let scrolling = false;
   let previousScroll = scrollY;
   let previousTime = performance.now();
   let nativeTarget = null;
@@ -121,6 +131,8 @@
   let dwellOrigin = null;
   let opticalActive = false;
   let previewBounds = null;
+  let geometryDirty = false;
+  const movingGeometry = new Map();
   let lightSurface = null;
   let lightBounds = null;
   const disabled = () => forced.matches || urlMotionOff || reduced.matches || root.classList.contains('motion-off') || window.portfolioMotion?.disabled;
@@ -150,6 +162,8 @@
   }
   function resetLight() {
     lightSurface?.classList.remove('signature-light-on');
+    lightSurface?.style.removeProperty('--signature-light-x');
+    lightSurface?.style.removeProperty('--signature-light-y');
     lightSurface = null;
     lightBounds = null;
   }
@@ -204,9 +218,13 @@
     const image = eligible(target) ? target.closest('.project-visual')?.querySelector('img[data-signature-optical]') : null;
     if (image !== inspected) cancelInspection();
     if (!image || !image.complete || !image.naturalWidth || mousePressed) return;
+    if ([...movingGeometry.keys()].some(node => node.contains(image))) { cancelInspection(); return; }
     inspected = image;
     const visual = image.closest('.project-visual');
-    if (!previewBounds) previewBounds = visual.getBoundingClientRect();
+    if (!previewBounds) {
+      const box = visual.getBoundingClientRect();
+      previewBounds = { left: box.left, top: box.top, width: box.width, height: box.height, imageWidth: image.offsetWidth, imageHeight: image.offsetHeight };
+    }
     visual.classList.add('signature-image-depth');
     if (opticalActive) return;
     if (dwellOrigin && Math.hypot(x - dwellOrigin.x, y - dwellOrigin.y) <= 6) return;
@@ -232,11 +250,19 @@
   }
   function drawOptics() {
     const radius = optics.diameter / 2;
-    const centerX = Math.max(optics.visible.left + radius, Math.min(optics.visible.right - radius, x));
-    const centerY = Math.max(optics.visible.top + radius, Math.min(optics.visible.bottom - radius, y));
+    const { visible } = optics;
+    if (x < visible.left || x > visible.right || y < visible.top || y > visible.bottom) {
+      cancelInspection();
+      return;
+    }
+    // The pointer remains the source coordinate, including at cropped edges.
+    // Clip the lens to the inspectable region instead of moving its sample.
+    const left = x - radius;
+    const top = y - radius;
+    lens.style.clipPath = `inset(${Math.max(0, visible.top - top)}px ${Math.max(0, left + optics.diameter - visible.right)}px ${Math.max(0, top + optics.diameter - visible.bottom)}px ${Math.max(0, visible.left - left)}px)`;
     lens.hidden = false;
-    lens.style.transform = `translate3d(${centerX - radius}px,${centerY - radius}px,0)`;
-    lensImage.style.transform = `translate3d(${radius - (centerX - optics.left) * optics.zoom}px,${radius - (centerY - optics.top) * optics.zoom}px,0)`;
+    lens.style.transform = `translate3d(${left}px,${top}px,0)`;
+    lensImage.style.transform = `translate3d(${radius - (x - optics.left) * optics.zoom}px,${radius - (y - optics.top) * optics.zoom}px,0)`;
   }
 
   function resetSurface() {
@@ -259,6 +285,7 @@
   }
   function reset() {
     clearTimeout(scrollTimer);
+    scrolling = false;
     hideCursor();
     cancelInspection();
     resetLight();
@@ -275,6 +302,11 @@
   function render() {
     frame = 0;
     renders++;
+    if (scrollSurfaceDirty) {
+      scrollSurfaceDirty = false;
+      const edge = document.elementFromPoint(Math.max(0, document.documentElement.clientWidth - 2), innerHeight / 2);
+      root.dataset.scrollSurface = edge?.closest('.section-light,.timeline-section,.archive-section,.recognition-section,.contact-section') ? 'ivory' : 'dark';
+    }
     if (navDirty && navigation) {
       navDirty = false;
       const active = navigation.querySelector('.nav-link.is-current');
@@ -286,8 +318,34 @@
         navLine.style.transform = `translate3d(${activeBox.left - navBox.left}px,${activeBox.bottom - navBox.top + 13}px,0)`;
       }
     }
+    if (geometryDirty) {
+      geometryDirty = false;
+      const current = document.elementFromPoint(x, y);
+      if (current !== target) {
+        hideCursor();
+        cancelInspection();
+        resetLight();
+        resetSurface();
+        target = current;
+      }
+      if (inspected) {
+        const box = inspected.closest('.project-visual').getBoundingClientRect();
+        previewBounds = { left: box.left, top: box.top, width: box.width, height: box.height, imageWidth: inspected.offsetWidth, imageHeight: inspected.offsetHeight };
+        if (opticalActive) {
+          optics = measureOptics(inspected);
+          if (!optics) cancelInspection();
+          else {
+            lensImage.style.width = `${optics.width * optics.zoom}px`;
+            lensImage.style.height = `${optics.height * optics.zoom}px`;
+          }
+        }
+      }
+      if (surface) bounds = surface.getBoundingClientRect();
+      if (lightSurface) lightBounds = lightSurface.getBoundingClientRect();
+      if (mouse && !scrolling && !blocked()) prepareInspection();
+    }
     const selection = getSelection();
-    if (blocked() || !mouse || !eligible(target) || (selection && !selection.isCollapsed)) {
+    if (scrolling || blocked() || !mouse || !eligible(target) || (selection && !selection.isCollapsed)) {
       hideCursor();
       cancelInspection();
       resetLight();
@@ -301,9 +359,12 @@
     }
     if (inspected && previewBounds && !opticalActive) {
       const visual = inspected.closest('.project-visual');
-      visual.style.setProperty('--signature-depth-x', `${Math.max(-2, Math.min(2, (x - previewBounds.left) / previewBounds.width * 4 - 2))}px`);
-      visual.style.setProperty('--signature-depth-y', `${Math.max(-2, Math.min(2, (y - previewBounds.top) / previewBounds.height * 4 - 2))}px`);
+      const travelX = Math.max(0, Math.min(4, previewBounds.imageWidth * .0175 - 1));
+      const travelY = Math.max(0, Math.min(4, previewBounds.imageHeight * .0175 - 1));
+      visual.style.setProperty('--signature-depth-x', `${Math.max(-1, Math.min(1, (x - previewBounds.left) / previewBounds.width * 2 - 1)) * travelX}px`);
+      visual.style.setProperty('--signature-depth-y', `${Math.max(-1, Math.min(1, (y - previewBounds.top) / previewBounds.height * 2 - 1)) * travelY}px`);
     }
+    if (opticalActive && optics) drawOptics();
     const control = target.closest(controls);
     const rail = target.closest('.timeline-rail');
     const draggable = rail && rail.scrollWidth > rail.clientWidth;
@@ -322,7 +383,6 @@
     cursor.dataset.mode = mode;
     cursor.dataset.tone = target.closest('.project-visual') ? 'image' : target.closest('.button-light,.section-light,.timeline-section,.archive-section,.recognition-section,.contact-section') ? 'ivory' : 'dark';
     label.textContent = mode === 'view' ? 'VIEW' : mode === 'drag' ? '↔ DRAG' : mode === 'external' ? '↗' : '';
-    if (opticalActive && optics) drawOptics();
     if (surface && bounds) {
       const dx = Math.max(-1, Math.min(1, (x - bounds.left) / bounds.width * 2 - 1));
       const dy = Math.max(-1, Math.min(1, (y - bounds.top) / bounds.height * 2 - 1));
@@ -336,11 +396,15 @@
   }
   function move(event) {
     clearTimeout(scrollTimer);
+    scrolling = false;
     if (press && (event.pointerId !== press.id || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8)) cancelTap();
     // Actual pointer type handles a mouse attached to a primarily touch device.
     // Touch compatibility MouseEvents never enter these PointerEvent handlers.
     mouse = event.pointerType === 'mouse';
     target = event.target;
+    // Until the next paint, a new native target owns the pointer. Never display
+    // the custom pointer over a child whose native cursor has not been hidden.
+    if (nativeTarget !== target) hideCursor();
     x = event.clientX;
     y = event.clientY;
     position.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -351,6 +415,7 @@
       resetSurface();
       return;
     }
+    geometryDirty = true;
     prepareInspection();
     const nextLight = target.closest('.signature-lit');
     if (nextLight !== lightSurface) {
@@ -404,34 +469,100 @@
   }, { passive: true });
   document.addEventListener('pointercancel', reset, { passive: true });
   document.addEventListener('selectstart', reset);
+  document.addEventListener('selectionchange', () => {
+    if (!getSelection()?.isCollapsed) reset();
+  });
   document.addEventListener('keydown', reset);
   document.addEventListener('focusin', () => {
+    resetLight();
     if (blocked()) reset();
     else if (!mouse) { hideCursor(); resetSurface(); }
   });
   document.addEventListener('pointerout', event => { if (!event.relatedTarget) reset(); }, { passive: true });
   window.addEventListener('blur', reset);
   window.addEventListener('pagehide', reset);
-  window.addEventListener('resize', () => { reset(); scheduleNav(); }, { passive: true });
+  window.addEventListener('resize', () => { reset(); scrollSurfaceDirty = true; scheduleNav(); }, { passive: true });
   document.addEventListener('visibilitychange', reset);
   document.addEventListener('portfolio:motion', reset);
   reduced.addEventListener('change', reset);
   forced.addEventListener('change', reset);
+  function invalidateGeometry() {
+    if (!mouse || (!inspected && !surface && !lightSurface)) return;
+    geometryDirty = true;
+    schedule();
+  }
+  if ('ResizeObserver' in window) {
+    const geometryObserver = new ResizeObserver(invalidateGeometry);
+    document.querySelectorAll('body,main,section,.project-visual,img[data-signature-optical],#siteHeader').forEach(node => geometryObserver.observe(node));
+  }
+  // Ignore our decorative writes. Observe layout edits and late content even
+  // when they move an unchanged target without resizing the document.
+  const layoutValue = (value, attribute) => attribute === 'class'
+    ? (value || '').split(/\s+/).filter(name => name && !name.startsWith('signature-')).sort().join(' ')
+    : (value || '').replace(/--signature-[\w-]+\s*:[^;]+;?/g, '').replace(/\s+/g, '');
+  new MutationObserver(records => {
+    if (!mouse || (!inspected && !surface && !lightSurface)) return;
+    if (records.some(record => {
+      const node = record.target;
+      if (node.parentElement?.closest('.signature-pointer,.signature-lens') || node.matches?.('.signature-pointer,.signature-lens,.signature-accent,.signature-light,.signature-nav-line')) return false;
+      return record.type !== 'attributes' || layoutValue(record.oldValue, record.attributeName) !== layoutValue(node.getAttribute(record.attributeName), record.attributeName);
+    })) invalidateGeometry();
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'style', 'hidden', 'width', 'height', 'src', 'srcset', 'sizes'] });
+  function invalidateTargetMotion(event) {
+    const visual = inspected?.closest('.project-visual');
+    if ([visual, surface, lightSurface].some(node => node && (node.contains(event.target) || event.target.contains(node)))) invalidateGeometry();
+  }
+  function trackGeometryMotion(event) {
+    if (!event.target.querySelector?.('img[data-signature-optical]')) return;
+    const property = event.propertyName || `animation:${event.animationName}`;
+    const starting = event.type === 'transitionrun' || event.type === 'animationstart';
+    if (starting) {
+      const geometryProperty = /^(transform|translate|scale|width|height|margin.*|padding.*|top|left|right|bottom|flex.*|grid.*)$/;
+      const changesGeometry = event.propertyName
+        ? geometryProperty.test(event.propertyName)
+        : event.target.getAnimations().some(animation =>
+          animation.effect.getKeyframes().some(keyframe =>
+            Object.keys(keyframe).some(key => geometryProperty.test(key))));
+      if (!changesGeometry) return;
+      if (!movingGeometry.has(event.target)) movingGeometry.set(event.target, new Set());
+      movingGeometry.get(event.target).add(property);
+      if (inspected && event.target.contains(inspected)) cancelInspection();
+    } else {
+      movingGeometry.get(event.target)?.delete(property);
+      if (!movingGeometry.get(event.target)?.size) movingGeometry.delete(event.target);
+    }
+    invalidateGeometry();
+  }
+  for (const type of ['transitionrun', 'transitionend', 'transitioncancel', 'animationstart', 'animationend', 'animationcancel']) {
+    document.addEventListener(type, trackGeometryMotion, true);
+  }
+  document.addEventListener('transitionend', invalidateTargetMotion, true);
+  document.addEventListener('animationend', invalidateTargetMotion, true);
   document.addEventListener('load', event => {
+    invalidateGeometry();
     if (event.target === inspected) cancelInspection();
+    if (event.target.matches?.('img[data-signature-optical]') && mouse && !scrolling && !blocked()) {
+      prepareInspection();
+      schedule();
+    }
   }, true);
   window.addEventListener('scroll', () => {
+    scrolling = true;
     cancelTap();
     cancelInspection();
     resetLight();
     cancelAnimationFrame(frame);
     frame = 0;
+    scrollSurfaceDirty = true;
+    schedule();
     hideCursor();
     resetSurface();
     clearTimeout(scrollTimer);
     if (mouse && !blocked()) scrollTimer = setTimeout(() => {
+      scrolling = false;
       target = document.elementFromPoint(x, y);
       if (!eligible(target)) return;
+      prepareInspection();
       const next = eligible(target) ? target.closest('.signature-surface') : null;
       if (surfaces.has(next)) { surface = next; bounds = next.getBoundingClientRect(); }
       const nextLight = target.closest('.signature-lit');
@@ -447,8 +578,11 @@
     clearTimeout(driftTimer);
     driftTimer = setTimeout(resetDrift, 120);
   }, { passive: true });
-  const observer = new MutationObserver(() => { if (blocked()) reset(); });
-  observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+  const observer = new MutationObserver(() => {
+    if (blocked()) reset();
+    else invalidateGeometry();
+  });
+  observer.observe(root, { attributes: true, attributeFilter: ['class', 'style'] });
   document.querySelectorAll('dialog,#caseOverlay,#commandPalette,#mobileMenu').forEach(node => {
     observer.observe(node, { attributes: true, attributeFilter: ['hidden', 'open'] });
   });

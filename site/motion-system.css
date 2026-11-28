@@ -147,10 +147,19 @@ input::selection, textarea::selection, [contenteditable]::selection, [contentedi
   background: Highlight;
   color: HighlightText;
 }
-html { scrollbar-color: #a9754f #1a211d; }
+html {
+  --signature-scroll-thumb: #a9754f;
+  --signature-scroll-track: #1a211d;
+  scrollbar-color: var(--signature-scroll-thumb) var(--signature-scroll-track);
+}
+html[data-scroll-surface="ivory"] {
+  --signature-scroll-thumb: #95613c;
+  --signature-scroll-track: #eee8dc;
+}
 @supports not (scrollbar-color: #a9754f #1a211d) {
-  html::-webkit-scrollbar-thumb { background-color: #a9754f; border-radius: 6px; }
-  html::-webkit-scrollbar-track { background-color: #1a211d; }
+  html::-webkit-scrollbar-thumb { background-color: var(--signature-scroll-thumb); border-radius: 6px; }
+  html::-webkit-scrollbar-thumb:hover { background-color: #ba8b60; }
+  html::-webkit-scrollbar-track { background-color: var(--signature-scroll-track); }
 }
 @media (forced-colors: active) {
   html { scrollbar-color: auto; }

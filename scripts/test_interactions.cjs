@@ -1,12 +1,13 @@
 /* Signature input acceptance against the production HTTP entry point. */
 'use strict';
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
+const browserName = process.env.PORTFOLIO_BROWSER || 'chromium';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const out = 'test-results/interactions';
 fs.mkdirSync(out, { recursive: true });
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await ({ chromium, firefox, webkit })[browserName].launch({ executablePath: process.env.PORTFOLIO_BROWSER_EXECUTABLE_PATH || undefined });
   const checks = [];
   const errors = [];
   const latency = [];
@@ -20,6 +21,13 @@ fs.mkdirSync(out, { recursive: true });
   }
   const state = page => page.evaluate(() => window.__portfolioInteractions.getState());
   try {
+    if (browserName !== 'chromium' || process.env.PORTFOLIO_TARGETED_ONLY) {
+      await verifyTargeted(open, state, checks, browser);
+      assert.deepEqual(errors, []);
+      fs.writeFileSync(`${out}/targeted-${browserName}.json`, JSON.stringify({ checks, errors }, null, 2));
+      console.log(JSON.stringify({ checks, errors }, null, 2));
+      return;
+    }
     const page = await open();
     const preview = page.locator('.project-visual').first();
     async function hoverPreview() {
@@ -50,7 +58,10 @@ fs.mkdirSync(out, { recursive: true });
     assert(latency.length > 0);
     assert(latency.every(sample => sample.error < 1), 'Cursor reaches pointer position in the scheduled frame');
     // Dwell is a finite interaction. Measure idle work after it has completed.
-    await page.waitForFunction(() => !__portfolioInteractions.getState().dwell);
+    await page.waitForFunction(() => {
+      const current = __portfolioInteractions.getState();
+      return !current.dwell && !current.pending;
+    });
     const before = (await state(page)).renders;
     await page.waitForTimeout(250);
     assert.equal((await state(page)).renders, before, 'No idle frame loop');
@@ -194,6 +205,9 @@ fs.mkdirSync(out, { recursive: true });
     await hybrid.close();
     checks.push('Pinch zoom and hybrid mouse-to-touch cancellation preserve native behavior');
     await verifyV4(open, state, checks, browser);
+    await verifySelected(open, state, checks, browser);
+    await verifyIntegration(open, state, checks, browser);
+    await verifyTargeted(open, state, checks, browser);
     assert.deepEqual(errors, []);
     fs.writeFileSync(`${out}/report.json`, JSON.stringify({ checks, errors, latency }, null, 2));
     console.log(JSON.stringify({ checks, errors, latency }, null, 2));
@@ -245,8 +259,13 @@ async function verifyV4(open, state, checks, browser) {
   const bounds = await preview.boundingBox();
   await page.mouse.move(bounds.x + 3, bounds.y + 3);
   await page.waitForTimeout(60);
-  const boundary = await page.locator('.signature-lens').boundingBox();
-  assert(boundary.x >= bounds.x && boundary.y >= bounds.y);
+  const boundary = await page.locator('.signature-lens').evaluate(node => {
+    const box = node.getBoundingClientRect();
+    return { x: box.x, y: box.y, clip: getComputedStyle(node).clipPath.match(/[\d.]+/g).map(Number) };
+  });
+  assert(Math.abs(boundary.x + 60 - (bounds.x + 3)) < .05);
+  assert(Math.abs(boundary.y + 60 - (bounds.y + 3)) < .05);
+  assert(boundary.x + boundary.clip[3] >= bounds.x - .05 && boundary.y + boundary.clip[0] >= bounds.y - .05);
   await page.mouse.wheel(0, 20);
   await page.waitForFunction(() => !__portfolioInteractions.getState().optical);
   assert.equal(await page.locator('.signature-native-hidden').count(), 0);
@@ -423,4 +442,624 @@ async function verifyV4(open, state, checks, browser) {
   assert.equal(await fallback.locator('.signature-pointer').count(), 0);
   await fallback.close();
   checks.push('V4 stylesheet failure retains native cursor and normal controls');
+}
+
+async function verifySelected(open, state, checks, browser) {
+  const evidence = 'test-results/selected-refinements';
+  fs.mkdirSync(evidence, { recursive: true });
+  const page = await open();
+  const preview = page.locator('.project-visual').first();
+  const image = preview.locator('img');
+  await preview.scrollIntoViewIfNeeded();
+  await page.mouse.move(4, 200);
+  await page.waitForTimeout(650);
+  const outer = await preview.boundingBox();
+  const original = await image.boundingBox();
+  await page.mouse.move(outer.x + outer.width * .06, outer.y + outer.height * .08);
+  await page.waitForTimeout(450);
+  const depth = await image.evaluate(node => ({ scale: parseFloat(getComputedStyle(node).scale), translate: getComputedStyle(node).translate, duration: getComputedStyle(node).transitionDuration }));
+  assert(Math.abs(depth.scale - 1.035) < .001);
+  assert.match(depth.duration, /0.42s/);
+  const stationary = await preview.boundingBox();
+  for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(stationary[key] - outer[key]) < .05);
+  const enlarged = await image.boundingBox();
+  assert(enlarged.x <= original.x && enlarged.y <= original.y);
+  assert(enlarged.x + enlarged.width >= original.x + original.width);
+  assert(enlarged.y + enlarged.height >= original.y + original.height);
+  await page.screenshot({ path: `${evidence}/depth.png` });
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  assert.equal(await image.evaluate(node => getComputedStyle(node).scale), '1');
+  await page.mouse.move(4, 200);
+  await page.waitForTimeout(650);
+  const restored = await image.boundingBox();
+  for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(restored[key] - original[key]) < .05);
+  checks.push('Selected 6A image-only 1.035x depth, stationary bounds, safe edges, lens coordination and exact restoration');
+
+  const primary = page.locator('#about .button-light');
+  await primary.scrollIntoViewIfNeeded();
+  await page.mouse.move(4, 200);
+  await page.waitForTimeout(400);
+  const hitbox = await primary.boundingBox();
+  await primary.hover();
+  await page.waitForTimeout(450);
+  const swept = await primary.boundingBox();
+  for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(swept[key] - hitbox[key]) < .05);
+  assert.equal(await primary.locator('.signature-accent').count(), 1);
+  const metal = await primary.locator('.signature-accent').evaluate(node => ({ matrix: new DOMMatrixReadOnly(getComputedStyle(node).transform).toString(), color: getComputedStyle(node.parentElement.querySelector('.signature-action-label')).color }));
+  assert.equal(metal.color, 'rgb(23, 33, 28)');
+  await page.screenshot({ path: `${evidence}/copper-sweep.png` });
+  await page.mouse.down();
+  const pressed = await primary.boundingBox();
+  for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(pressed[key] - hitbox[key]) < .05);
+  await page.mouse.move(4, 200);
+  await page.mouse.up();
+  await page.waitForTimeout(450);
+  assert(await primary.locator('.signature-accent').evaluate(node => new DOMMatrixReadOnly(getComputedStyle(node).transform).m41 < -node.getBoundingClientRect().width));
+  await page.keyboard.press('Tab');
+  await primary.focus();
+  assert.equal(await primary.evaluate(node => node.matches(':focus-visible')), true);
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: `${evidence}/keyboard-sweep.png` });
+  await page.locator('#motionSwitch').click();
+  await primary.focus();
+  assert.equal(await primary.locator('.signature-accent').evaluate(node => getComputedStyle(node).display), 'none');
+  await page.locator('#motionSwitch').click();
+  checks.push('Selected 8B single metallic inset, fixed hover/press hitboxes, keyboard fill, retraction and motion fallback');
+
+  await page.locator('#archiveSearch').focus();
+  await page.keyboard.press('Control+k');
+  assert.equal(await page.locator('#commandPalette').isVisible(), false);
+  await page.locator('.project-xray summary').first().focus();
+  await page.keyboard.press('Control+k');
+  assert.equal(await page.locator('#commandPalette').isVisible(), false);
+  await page.locator('#searchTrigger').focus();
+  await page.keyboard.press('Control+Shift+k');
+  assert.equal(await page.locator('#commandPalette').isVisible(), false);
+  await page.keyboard.press('Control+k');
+  await page.waitForFunction(() => document.activeElement.id === 'paletteInput');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await page.locator('#paletteInput').getAttribute('aria-activedescendant'), 'palette-result-1');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await page.locator('#paletteInput').getAttribute('aria-activedescendant'), 'palette-result-0');
+  await page.locator('#paletteInput').fill('Live visualization');
+  await page.evaluate(() => {
+    window.signatureNativeKeys = [];
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Home' || event.key === 'End') window.signatureNativeKeys.push({ key: event.key, prevented: event.defaultPrevented });
+    });
+  });
+  await page.keyboard.press('Home');
+  await page.keyboard.press('End');
+  assert.deepEqual(await page.evaluate(() => window.signatureNativeKeys), [{ key: 'Home', prevented: false }, { key: 'End', prevented: false }]);
+  assert.match(await page.locator('.palette-footer').innerText(), /SELECT/);
+  assert.match(await page.locator('.palette-footer').innerText(), /Ctrl K/);
+  await page.screenshot({ path: `${evidence}/search-shortcuts.png` });
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'searchTrigger');
+  await page.keyboard.press('Meta+k');
+  await page.locator('#paletteInput').fill('Live visualization');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#motion-lab details').evaluate(node => node.open), true);
+  assert.equal(await page.locator('#commandPalette').isVisible(), false);
+  checks.push('Selected 15 existing palette shortcuts/hints, result activation, native Home/End, modifier/field/inspector exclusions and focus restoration');
+
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.scrollSurface), 'ivory');
+  const native = await page.evaluate(() => ({ color: getComputedStyle(document.documentElement).scrollbarColor, width: getComputedStyle(document.documentElement).scrollbarWidth }));
+  assert.match(native.color, /238, 232, 220/);
+  assert.equal(native.width, 'auto');
+  assert.equal(await page.locator('.cp-chapters-progress').count(), 0);
+  await page.close();
+  const casePage = await browser.newPage();
+  await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+  await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
+  assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
+  assert.equal(await casePage.locator('.cp-chapters-progress').evaluate(node => getComputedStyle(node).height), '2px');
+  assert.equal(await casePage.locator('.cp-chapters-progress').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(149, 97, 60)');
+  await casePage.screenshot({ path: `${evidence}/case-progress.png` });
+  await casePage.close();
+  checks.push('Selected 10 native surface-aware scrollbar with unchanged width and one copper case progress bar');
+
+  const touch = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const button = touch.locator('.project-case-open').first();
+  await button.scrollIntoViewIfNeeded();
+  await touch.waitForTimeout(200);
+  const box = await button.boundingBox();
+  const client = await touch.context().newCDPSession(touch);
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
+  await touch.waitForTimeout(200);
+  await touch.screenshot({ path: `${evidence}/touch-sweep.png` });
+  assert.equal((await state(touch)).visible, false);
+  await client.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+  assert.equal(await touch.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await touch.locator('#menuToggle').click();
+  await touch.keyboard.press('Escape');
+  await touch.close();
+
+  // Playwright normally hides native scrollbar painting in headless mode.
+  // Enable it and exercise the browser's thumb, without a DOM scroll helper.
+  const nativeBrowser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  try {
+    const nativePage = await nativeBrowser.newPage({ viewport: { width: 1440, height: 900 } });
+    await nativePage.goto('http://127.0.0.1:4173/#nameOpening');
+    await nativePage.mouse.wheel(0, 150);
+    await nativePage.waitForTimeout(150);
+    const beforeDrag = await nativePage.evaluate(() => scrollY);
+    await nativePage.screenshot({ path: `${evidence}/native-scrollbar.png` });
+    await nativePage.mouse.move(1437, 20);
+    await nativePage.mouse.down();
+    await nativePage.mouse.move(1437, 400, { steps: 12 });
+    await nativePage.mouse.up();
+    await nativePage.waitForTimeout(200);
+    assert((await nativePage.evaluate(() => scrollY)) > beforeDrag + 100);
+    await nativePage.close();
+  } finally { await nativeBrowser.close(); }
+  checks.push('Selected native Chromium scrollbar thumb dragging moves the document with overlay painting enabled');
+}
+
+async function verifyIntegration(open, state, checks, browser) {
+  const evidence = 'test-results/integration-audit/after';
+  fs.mkdirSync(evidence, { recursive: true });
+  const page = await open();
+  const preview = page.locator('.project-visual').first();
+  await preview.hover({ position: { x: 60, y: 90 } });
+  await page.waitForFunction(() => __portfolioInteractions.getState().mode === 'view');
+  const light = await preview.evaluate(node => ({
+    background: getComputedStyle(node, '::after').backgroundImage,
+    x: node.style.getPropertyValue('--signature-light-x'),
+    staleX: node.style.getPropertyValue('--light-x'),
+    duplicate: node.querySelectorAll('.signature-light').length,
+  }));
+  assert.match(light.background, /radial-gradient/);
+  assert.notEqual(light.x, '');
+  assert.equal(light.staleX, '');
+  assert.equal(light.duplicate, 0);
+  await page.screenshot({ path: `${evidence}/spotlight.png` });
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  await page.mouse.wheel(0, 20);
+  await page.waitForFunction(() => !__portfolioInteractions.getState().optical);
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  await page.mouse.move(4, 200);
+  await page.route('**/*signature-late*', async route => {
+    const response = await route.fetch();
+    await new Promise(resolve => setTimeout(resolve, 250));
+    await route.fulfill({ response });
+  });
+  await preview.locator('img').evaluate(node => { node.src = node.src + '?signature-late'; });
+  await preview.hover({ position: { x: 60, y: 90 } });
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  for (const mode of ['optical', 'view', 'drag']) {
+    if (mode === 'view') {
+      await page.mouse.move(4, 200);
+      await preview.hover({ position: { x: 90, y: 110 } });
+    }
+    if (mode === 'drag') {
+      const rail = page.locator('#timelineRail');
+      await rail.scrollIntoViewIfNeeded();
+      const box = await rail.boundingBox();
+      await page.mouse.move(box.x + box.width * .7, box.y + 10);
+    }
+    await page.waitForFunction(mode => __portfolioInteractions.getState().mode === mode, mode);
+    const pointer = await page.evaluate(() => {
+      const root = document.querySelector('.signature-pointer');
+      const ring = root.querySelector('.signature-pointer-ring');
+      const dot = getComputedStyle(ring, '::before');
+      const box = ring.getBoundingClientRect();
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(root.firstElementChild).transform);
+      return { dot: dot.display, size: parseFloat(dot.width), error: Math.hypot(box.x + box.width / 2 - matrix.m41, box.y + box.height / 2 - matrix.m42), native: getComputedStyle(document.elementFromPoint(matrix.m41, matrix.m42)).cursor };
+    });
+    assert.notEqual(pointer.dot, 'none');
+    assert(pointer.size >= 3);
+    assert(pointer.error < .1);
+    assert.equal(pointer.native, 'none');
+  }
+  const button = page.locator('#about .button-light');
+  await button.hover();
+  await page.waitForFunction(() => __portfolioInteractions.getState().visible);
+  const handoff = await button.evaluate(node => {
+    const child = node.querySelector('.signature-action-arrow');
+    const box = child.getBoundingClientRect();
+    child.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse', clientX: box.x + 1, clientY: box.y + 1 }));
+    return { visible: !document.querySelector('.signature-pointer').hidden, native: getComputedStyle(child).cursor };
+  });
+  assert(handoff.visible === false || handoff.native === 'none', 'No frame contains both native and custom cursors during descendant handoff');
+  await page.waitForFunction(() => __portfolioInteractions.getState().visible);
+  await page.evaluate(() => {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector('#about .about-copy > p'));
+    getSelection().addRange(range);
+  });
+  await page.waitForFunction(() => !__portfolioInteractions.getState().visible);
+  assert.equal(await page.locator('.signature-native-hidden').count(), 0);
+  await page.evaluate(() => getSelection().removeAllRanges());
+  checks.push('Integration single computed artwork spotlight, scroll/lazy-load dwell recovery, exact VIEW/DRAG/optical center marker, descendant native handoff and immediate selection fallback');
+
+  // Sample all four rectangle components throughout entry, press and retraction.
+  // CSS foreground/background swaps are atomic, while only the inset animates.
+  for (const target of await page.locator('.signature-sweep').all()) {
+    await target.scrollIntoViewIfNeeded();
+    await page.mouse.move(4, 200);
+    await page.waitForTimeout(450);
+    await target.evaluate(async node => {
+      const animations = [];
+      for (let part = node; part; part = part.parentElement) animations.push(...part.getAnimations());
+      await Promise.all(animations.filter(animation => Number.isFinite(animation.effect.getTiming().iterations)).map(animation => animation.finished.catch(() => {})));
+    });
+    const before = await target.boundingBox();
+    await target.hover();
+    for (const delay of [20, 60, 120, 240]) {
+      await page.waitForTimeout(delay);
+      const sample = await target.boundingBox();
+      for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(sample[key] - before[key]) < .1, `${await target.getAttribute('class')} sweep ${key}: ${before[key]} → ${sample[key]}`);
+      const contrast = await renderedLabelContrast(page, target);
+      assert(contrast.minimum >= 4.5, `Rendered sweep label contrast ${contrast.minimum}`);
+    }
+    await page.mouse.down();
+    await page.waitForTimeout(120);
+    const pressed = await target.boundingBox();
+    for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(pressed[key] - before[key]) < .1, `${await target.getAttribute('class')} pressed ${key}: ${before[key]} → ${pressed[key]}`);
+    assert.equal(await target.locator('.signature-action-label').evaluate(node => getComputedStyle(node).opacity), '1');
+    await page.mouse.move(4, 200);
+    await page.mouse.up();
+    await page.waitForTimeout(450);
+    const restored = await target.boundingBox();
+    for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(restored[key] - before[key]) < .1);
+  }
+  checks.push('Integration all eight Copper Sweep targets preserve hover/press/release rectangles and at least 4.5:1 label contrast during the sweep');
+
+  for (const selector of ['#archiveSearch', '.project-xray summary', '#proofTabStudy', '#timelineRail', '#nameBackToRift', '#worldReset', '#kioLaunch']) {
+    const target = page.locator(selector).first();
+    await target.focus();
+    await page.keyboard.press('Control+k');
+    assert.equal(await page.locator('#commandPalette').isVisible(), false, selector);
+  }
+  await page.locator('#searchTrigger').focus();
+  const ignored = await page.locator('#searchTrigger').evaluate(node => [
+    { key: 'k', ctrlKey: true, isComposing: true },
+    { key: 'k', metaKey: true, keyCode: 229 },
+    { key: 'k', ctrlKey: true, repeat: true },
+  ].map(options => {
+    const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...options });
+    node.dispatchEvent(event);
+    return { prevented: event.defaultPrevented, open: !document.getElementById('commandPalette').hidden };
+  }));
+  assert(ignored.every(sample => !sample.prevented && !sample.open));
+  await page.keyboard.press('Control+k');
+  await page.waitForFunction(() => document.activeElement.id === 'paletteInput');
+  const composition = await page.locator('#paletteInput').evaluate(node => ['ArrowDown', 'Enter', 'Escape'].map(key => {
+    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, isComposing: true });
+    node.dispatchEvent(event);
+    return { prevented: event.defaultPrevented, selected: node.getAttribute('aria-activedescendant'), open: !document.getElementById('commandPalette').hidden };
+  }));
+  assert(composition.every(sample => !sample.prevented && sample.open && sample.selected === 'palette-result-0'));
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'paletteClose');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'paletteInput');
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ forcedColors: 'active' });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarColor), 'auto');
+  await page.close();
+  const protectedPage = await open({}, '#prooflab');
+  await protectedPage.locator('#proofTabStudy').hover();
+  assert.equal((await state(protectedPage)).visible, false);
+  assert.equal(await protectedPage.locator('.signature-native-hidden').count(), 0);
+  await protectedPage.close();
+  checks.push('Integration protected scene shortcuts, IME/229/repeat handling, palette focus loop and forced-colour native scrollbar');
+
+  const casePage = await browser.newPage();
+  await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+  await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
+  await casePage.evaluate(() => scrollTo({ top: 800, behavior: 'instant' }));
+  await casePage.waitForTimeout(150);
+  const oldWidth = await casePage.locator('.cp-chapters-progress').evaluate(node => node.style.width);
+  await casePage.evaluate(() => {
+    const extra = document.createElement('div');
+    extra.id = 'auditLateContent';
+    extra.style.height = '2500px';
+    document.body.append(extra);
+  });
+  await casePage.waitForFunction(old => {
+    const width = document.querySelector('.cp-chapters-progress').style.width;
+    return width !== old && width === (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1) + '%';
+  }, oldWidth);
+  await casePage.evaluate(() => document.getElementById('auditLateContent').remove());
+  await casePage.waitForFunction(() => document.querySelector('.cp-chapters-progress').style.width === (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1) + '%');
+  assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
+  await casePage.close();
+  checks.push('Integration existing reading progress responds to document-height changes outside the article without scroll input');
+}
+
+// Hide glyphs for a background-only screenshot, then measure the pixels that
+// actually sit under their rectangles. This includes ancestors and the moving inset.
+async function renderedLabelContrast(page, target) {
+  const sample = await target.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    const labels = [...node.querySelectorAll('.signature-action-label')].map(label => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      let opacity = 1;
+      for (let part = label; part; part = part.parentElement) opacity *= Number(getComputedStyle(part).opacity);
+      return { color: getComputedStyle(label).color.match(/[\d.]+/g).slice(0, 3).map(Number), opacity, rects: [...range.getClientRects()].map(rect => ({ x: rect.x - box.x, y: rect.y - box.y, width: rect.width, height: rect.height })) };
+    });
+    let style = document.getElementById('signatureContrastCapture');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'signatureContrastCapture';
+      style.textContent = '.signature-sweep > :not(.signature-accent),.signature-sweep::after { color:transparent!important;text-shadow:none!important } .signature-pointer { opacity:0!important }';
+      document.head.append(style);
+    }
+    style.sheet.disabled = false;
+    return { labels, clip: { x: box.x, y: box.y, width: box.width, height: box.height } };
+  });
+  const png = await page.screenshot({ clip: sample.clip });
+  await page.evaluate(() => { document.getElementById('signatureContrastCapture').sheet.disabled = true; });
+  return page.evaluate(async ({ png, labels, clip }) => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + png;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const luminance = rgb => rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+    let minimum = Infinity;
+    let count = 0;
+    const backgroundColors = new Set();
+    const sx = canvas.width / clip.width;
+    const sy = canvas.height / clip.height;
+    for (const label of labels) for (const rect of label.rects) {
+      for (let y = Math.max(0, Math.ceil(rect.y * sy)); y < Math.min(canvas.height, Math.floor((rect.y + rect.height) * sy)); y++) {
+        for (let x = Math.max(0, Math.ceil(rect.x * sx)); x < Math.min(canvas.width, Math.floor((rect.x + rect.width) * sx)); x++) {
+          const offset = (y * canvas.width + x) * 4;
+          const background = [...pixels.slice(offset, offset + 3)];
+          backgroundColors.add(background.join());
+          const foreground = label.color.map((v, i) => v * label.opacity + background[i] * (1 - label.opacity));
+          const a = luminance(background), b = luminance(foreground);
+          minimum = Math.min(minimum, (Math.max(a, b) + .05) / (Math.min(a, b) + .05));
+          count++;
+        }
+      }
+    }
+    return { minimum, count, backgroundColors: backgroundColors.size };
+  }, { ...sample, png: png.toString('base64') });
+}
+
+async function verifyTargeted(open, state, checks, browser) {
+  const evidence = `test-results/final-targeted/${browserName}`;
+  fs.mkdirSync(evidence, { recursive: true });
+  const page = await open();
+  const preview = page.locator('.project-visual').first();
+  const image = preview.locator('img').first();
+  // An independently defined 800×600 coordinate grid. Each 20px cell encodes
+  // its source x/y in red/green, allowing rendered pixels to catch a shifted sample.
+  await image.evaluate(async node => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 800; canvas.height = 600;
+    const context = canvas.getContext('2d');
+    for (let y = 0; y < 600; y += 20) for (let x = 0; x < 800; x += 20) {
+      context.fillStyle = `rgb(${20 + x / 20 * 5},${20 + y / 20 * 7},80)`;
+      context.fillRect(x, y, 20, 20);
+    }
+    node.src = canvas.toDataURL();
+    node.style.cssText = 'width:100%;height:300px;object-fit:fill;object-position:0% 0%';
+    await node.decode();
+  });
+  await preview.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await preview.hover({ position: { x: 120, y: 130 } });
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  const sourceBox = await image.boundingBox();
+  const visualBox = await preview.boundingBox();
+  // Points within all four image edges, plus the centre.
+  const left = Math.max(sourceBox.x, visualBox.x), top = Math.max(sourceBox.y, visualBox.y);
+  const right = Math.min(sourceBox.x + sourceBox.width, visualBox.x + visualBox.width);
+  const bottom = Math.min(sourceBox.y + sourceBox.height, visualBox.y + visualBox.height);
+  for (const [name, x, y] of [
+    ['left', left + 7, top + 137], ['right', right - 7, top + 137],
+    ['top', left + 137, top + 7], ['bottom', left + 137, bottom - 7],
+    ['centre', left + 173, top + 157],
+  ]) {
+    await page.mouse.move(x, y);
+    await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+    const png = await page.screenshot();
+    const pixel = await page.evaluate(async ({ png, x, y }) => {
+      const image = new Image(); image.src = 'data:image/png;base64,' + png; await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+      const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+      // 5px from the reference avoids the 3px cursor dot and its 9px ring.
+      return [...context.getImageData(Math.floor(x + 5), Math.floor(y + 2), 1, 1).data].slice(0, 3);
+    }, { png: png.toString('base64'), x, y });
+    const sx = (x + 5 / 1.5 - sourceBox.x) / sourceBox.width * 800;
+    const sy = (y + 2 / 1.5 - sourceBox.y) / sourceBox.height * 600;
+    const expected = [20 + Math.floor(sx / 20) * 5, 20 + Math.floor(sy / 20) * 7, 80];
+    assert(pixel.every((v, i) => Math.abs(v - expected[i]) <= 2), `${name} source coordinate expected ${expected}, rendered ${pixel}`);
+    if (name === 'left') fs.writeFileSync(`${evidence}/optical-boundary.png`, png);
+  }
+  // Layout shifts without scroll/resize input, including unchanged document height.
+  for (const change of [
+    node => { node.closest('.project-visual').style.translate = '24px 12px'; },
+    node => { node.style.height = '260px'; },
+    node => { node.closest('.project-card').style.marginTop = '31px'; },
+    node => { const late = document.createElement('div'); late.style.height = '27px'; node.closest('.project-visual').before(late); },
+  ]) {
+    await image.evaluate(change);
+    await page.waitForFunction(() => {
+      const state = __portfolioInteractions.getState();
+      if (!state.optical) return !document.querySelector('.signature-lens:not([hidden])');
+      const box = document.querySelector('img[data-signature-optical]').getBoundingClientRect();
+      return Math.abs(state.optics.left - box.left) < .1 && Math.abs(state.optics.top - box.top) < .1 && Math.abs(state.optics.height - box.height) < .1;
+    });
+  }
+  await page.mouse.move(4, 200);
+  await preview.hover({ position: { x: 90, y: 110 } });
+  await page.waitForFunction(() => __portfolioInteractions.getState().mode === 'view');
+  await preview.evaluate(node => { node.style.translate = '39px 18px'; });
+  await page.waitForFunction(() => {
+    const visual = document.querySelector('img[data-signature-optical]').closest('.project-visual');
+    const image = visual.querySelector('img');
+    const box = visual.getBoundingClientRect();
+    const pointer = new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.signature-pointer-position')).transform);
+    const travelX = Math.max(0, Math.min(4, image.offsetWidth * .0175 - 1));
+    const travelY = Math.max(0, Math.min(4, image.offsetHeight * .0175 - 1));
+    const dx = Math.max(-1, Math.min(1, (pointer.m41 - box.left) / box.width * 2 - 1)) * travelX;
+    const dy = Math.max(-1, Math.min(1, (pointer.m42 - box.top) / box.height * 2 - 1)) * travelY;
+    return Math.abs(parseFloat(visual.style.getPropertyValue('--signature-depth-x')) - dx) < .01 && Math.abs(parseFloat(visual.style.getPropertyValue('--signature-depth-y')) - dy) < .01;
+  });
+  assert.equal((await state(page)).optical, false);
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  await preview.evaluate(node => {
+    node.style.transition = 'translate 200ms linear';
+    node.style.translate = '45px 20px';
+  });
+  await page.waitForFunction(() => !__portfolioInteractions.getState().optical);
+  await page.waitForFunction(() => __portfolioInteractions.getState().optical);
+  await preview.evaluate(node => { node.style.transition = 'none'; });
+  await page.waitForFunction(() => !__portfolioInteractions.getState().pending);
+  const idle = (await state(page)).renders;
+  await page.waitForTimeout(700);
+  assert.equal((await state(page)).renders, idle, 'Geometry observers perform no idle rendering');
+  checks.push(`${browserName} independently encoded source pixels at four optical boundaries, layout/size/content/transform invalidation and idle rendering`);
+
+  for (const mode of ['view', 'optical', 'external', 'control', 'press', 'point', 'drag']) {
+    if (mode === 'view' || mode === 'optical') {
+      await page.mouse.move(4, 200); await preview.hover({ position: { x: 90, y: 110 } });
+    } else if (mode === 'external') await page.locator('#about .about-social').first().hover();
+    else if (mode === 'control' || mode === 'press') {
+      await page.locator('#about .button-light').hover();
+      if (mode === 'press') await page.mouse.down();
+    } else if (mode === 'point') await page.locator('#about').hover({ position: { x: 8, y: 20 } });
+    else {
+      const rail = page.locator('#timelineRail'); await rail.scrollIntoViewIfNeeded();
+      const box = await rail.boundingBox(); await page.mouse.move(box.x + box.width * .7, box.y + 10);
+    }
+    await page.waitForFunction(mode => __portfolioInteractions.getState().mode === mode && __portfolioInteractions.getState().visible, mode);
+    // Let the finite size transition settle before measuring its centre.
+    await page.waitForTimeout(170);
+    const marker = await page.locator('.signature-pointer-ring').evaluate(node => {
+      const dot = getComputedStyle(node, '::before');
+      const ring = node.getBoundingClientRect();
+      const position = new DOMMatrixReadOnly(getComputedStyle(node.parentElement).transform);
+      return { display: dot.display, width: parseFloat(dot.width), error: Math.hypot(ring.x + ring.width / 2 - position.m41, ring.y + ring.height / 2 - position.m42) };
+    });
+    assert.notEqual(marker.display, 'none', mode); assert(marker.width >= 3, mode); assert(marker.error < .1, mode);
+    if (mode === 'external') await page.screenshot({ path: `${evidence}/external-precision.png` });
+    if (mode === 'press') await page.mouse.up();
+  }
+  await page.locator('#archiveSearch').hover();
+  assert.equal((await state(page)).visible, false);
+  assert.equal(await page.locator('.signature-native-hidden').count(), 0);
+  for (const preference of ['reduce', 'no-preference']) {
+    await page.emulateMedia({ reducedMotion: preference });
+    await page.locator('#about .button-light').hover();
+    if (preference === 'reduce') {
+      assert.equal((await state(page)).visible, false);
+      assert.equal(await page.locator('.signature-native-hidden').count(), 0);
+      await page.screenshot({ path: `${evidence}/reduced-motion.png` });
+    }
+  }
+  await page.locator('.nav-link[href="#work"]').click(); await page.waitForTimeout(900);
+  const inactive = page.locator('.nav-link:not(.is-current)').first();
+  await inactive.hover(); await page.waitForTimeout(400);
+  assert(await inactive.evaluate(node => parseFloat(getComputedStyle(node, '::after').width) > 10));
+  await page.keyboard.press('Tab'); await inactive.focus();
+  assert(await inactive.evaluate(node => node.matches(':focus-visible') && parseFloat(getComputedStyle(node).outlineWidth) > 0));
+  assert.equal(await page.locator('.nav-link.is-current').evaluate(node => parseFloat(getComputedStyle(node, '::after').width)), 0);
+  assert.equal(await page.locator('.signature-nav-line').count(), 1);
+  await page.screenshot({ path: `${evidence}/navigation-focus.png` });
+  await page.locator('#archiveSearch').focus();
+  checks.push(`${browserName} all seven precise cursor states, immediate native/input/reduced-motion fallback and navigation hover/focus with one active indicator`);
+
+  const contrasts = [];
+  for (const target of await page.locator('.signature-sweep').all()) {
+    await target.scrollIntoViewIfNeeded(); await page.mouse.move(4, 200); await page.waitForTimeout(700);
+    await target.evaluate(async node => {
+      const animations = [];
+      for (let part = node; part; part = part.parentElement) animations.push(...part.getAnimations());
+      await Promise.all(animations.filter(animation => Number.isFinite(animation.effect.getTiming().iterations)).map(animation => animation.finished.catch(() => {})));
+    });
+    const before = await target.boundingBox();
+    const name = await target.getAttribute('class');
+    const baseline = await renderedLabelContrast(page, target);
+    assert(baseline.count > 0 && baseline.minimum >= 4.5, `${name} resting contrast ${baseline.minimum}`);
+    for (const phase of ['entry', 'retraction']) {
+      if (phase === 'entry') await target.hover();
+      else await page.mouse.move(4, 200);
+      await page.waitForFunction(() => !__portfolioInteractions.getState().pending);
+      await target.evaluate(async node => {
+        window.signatureSweepAnimations = node.getAnimations({ subtree: true }).filter(animation => Number.isFinite(animation.effect.getTiming().iterations));
+        window.signatureSweepAnimations.forEach(animation => animation.pause());
+        await new Promise(requestAnimationFrame);
+      });
+      for (const time of [0, 40, 100, 190, 280, 379, 450]) {
+        await target.evaluate(async (node, time) => {
+          window.signatureSweepAnimations.forEach(animation => { animation.currentTime = time; });
+          // Commit the paused frame to WebKit's compositor before capturing pixels.
+          await new Promise(requestAnimationFrame);
+          await new Promise(requestAnimationFrame);
+        }, time);
+        const box = await target.boundingBox();
+        for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(before[key] - box[key]) < .1, `${name} ${phase} ${time} ${key}`);
+        const contrast = await renderedLabelContrast(page, target);
+        contrasts.push({ name, phase, time, ...contrast });
+        if (phase === 'entry' && time === 450) assert(contrast.backgroundColors > 16, `${name} metallic sweep must be painted beneath the label`);
+        assert(contrast.count > 0 && contrast.minimum >= 4.5, `${name} ${phase} ${time} rendered contrast ${contrast.minimum}`);
+        if (time === 190 && name.includes('contact-resume')) await page.screenshot({ path: `${evidence}/contact-resume-${phase}.png` });
+      }
+      await page.evaluate(() => window.signatureSweepAnimations.forEach(animation => animation.finish()));
+    }
+    await target.hover(); await page.mouse.down();
+    const pressed = await target.boundingBox();
+    for (const key of ['x', 'y', 'width', 'height']) assert(Math.abs(before[key] - pressed[key]) < .1, `${name} pressed ${key}`);
+    await page.mouse.move(4, 200); await page.mouse.up();
+  }
+  fs.writeFileSync(`${evidence}/sweep-contrast.json`, JSON.stringify(contrasts, null, 2));
+  checks.push(`${browserName} all eight sweep targets, actual background pixels throughout entry/retraction and all four stationary hitbox coordinates`);
+  await page.close();
+
+  for (const width of [1440, 390]) {
+    const casePage = await browser.newPage({ viewport: { width, height: 900 } });
+    await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+    await casePage.evaluate(() => document.fonts.ready);
+    await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
+    for (const destination of ['.cp-header', '.cp-intro', '.cp-media']) {
+      await casePage.locator(destination).scrollIntoViewIfNeeded(); await casePage.waitForTimeout(250);
+      const geometry = await casePage.evaluate(() => {
+        const track = document.querySelector('.cp-chapters-track').getBoundingClientRect();
+        const chapter = document.querySelector('.cp-chapters').getBoundingClientRect();
+        const header = document.querySelector('.cp-header').getBoundingClientRect();
+        return { top: track.top, bottom: track.bottom, expected: Math.max(0, header.bottom - 2, chapter.top <= 0 ? chapter.bottom - 2 : 0), fill: getComputedStyle(document.querySelector('.cp-chapters-progress')).backgroundColor, track: getComputedStyle(document.querySelector('.cp-chapters-track')).backgroundColor };
+      });
+      assert(Math.abs(geometry.top - geometry.expected) < .1);
+      assert.equal(geometry.fill, 'rgb(149, 97, 60)');
+      assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
+    }
+    const link = casePage.locator('.cp-chapters-link').filter({ hasText: 'Challenge' });
+    await link.click();
+    await casePage.waitForFunction(() => {
+      const section = document.querySelector('.cp-intro');
+      const chapter = document.querySelector('.cp-chapters').getBoundingClientRect();
+      return Math.abs(section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop)) < 3 && section.querySelector('h2').getBoundingClientRect().top > chapter.bottom;
+    });
+    assert.match(await link.getAttribute('aria-current'), /location/);
+    await casePage.screenshot({ path: `${evidence}/reading-${width}.png` });
+    const gallery = casePage.locator('.cp-gallery-open').first();
+    await gallery.scrollIntoViewIfNeeded(); await gallery.click();
+    await casePage.waitForSelector('dialog[open]');
+    assert(await casePage.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('dialog') !== null));
+    await casePage.screenshot({ path: `${evidence}/gallery-dialog-${width}.png` });
+    await casePage.keyboard.press('Escape');
+    await casePage.close();
+  }
+  const mobile = await open({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await mobile.locator('#contact .contact-resume').scrollIntoViewIfNeeded();
+  await mobile.touchscreen.tap(4, 200);
+  assert.equal((await state(mobile)).visible, false);
+  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await mobile.screenshot({ path: `${evidence}/mobile-contact.png` });
+  await mobile.close();
+  checks.push(`${browserName} desktop/mobile copper progress placement, chapter navigation, top-layer gallery dialogs and native touch`);
 }

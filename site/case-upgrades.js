@@ -90,7 +90,8 @@
     addEventListener("pageshow", schedule);
     document.addEventListener("load", schedule, true);
     document.fonts.ready.then(schedule);
-    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(main);
+    document.fonts.addEventListener('loadingdone', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
     schedule();
   }
 

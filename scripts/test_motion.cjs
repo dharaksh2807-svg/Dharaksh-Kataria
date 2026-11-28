@@ -176,11 +176,15 @@ const server = http.createServer((req, res) => {
         assert.equal(await page.locator(".interaction-pulse").count(), 0, "Completed pulses are removed");
         const visual = page.locator(".project-visual").first();
         await visual.hover();
-        await page.waitForTimeout(40);
-        assert.notEqual(await visual.evaluate(node => node.style.getPropertyValue("--light-x")), "");
-        await visual.focus();
+        await page.waitForFunction(() => document.querySelector('.project-visual').classList.contains('signature-light-on'));
+        assert.notEqual(await visual.evaluate(node => node.style.getPropertyValue("--signature-light-x")), "");
+        assert.match(await visual.evaluate(node => getComputedStyle(node, '::after').backgroundImage), /radial-gradient/);
         assert.equal(await visual.evaluate(node => node.style.getPropertyValue("--light-x")), "",
+          "The retired artwork light no longer runs a parallel pointer calculation");
+        await visual.focus();
+        assert.equal(await visual.evaluate(node => node.style.getPropertyValue("--signature-light-x")), "",
           "Keyboard focus clears the project pointer light");
+        assert.equal(await visual.evaluate(node => getComputedStyle(node, '::after').backgroundImage), 'none');
         await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.project-preview-hint')).opacity) > .95);
         if (process.env.PORTFOLIO_SCREENSHOTS !== "0") await page.screenshot({
           path: path.join(output, "homepage-finish-work.png"),

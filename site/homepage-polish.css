@@ -11,7 +11,7 @@
 
 /* A consistent photographic edge, with the actual interface left at natural ratio. */
 .portfolio-home #work .project-card .project-visual{isolation:isolate;outline-offset:5px;transition:box-shadow 260ms ease,border-color 260ms ease}
-.portfolio-home #work .project-card .project-visual::after{opacity:.45;border:1px solid #c6ac8866;background:none;transition:opacity 220ms ease,border-color 220ms ease}
+.portfolio-home #work .project-card .project-visual::after{opacity:.45;border:1px solid #c6ac8866;transition:opacity 220ms ease,border-color 220ms ease}
 .portfolio-home #work .project-card .project-screenshot{width:100%;height:auto;object-fit:contain;transform:none;filter:none}
 .portfolio-home #work .project-card.is-featured .project-visual{box-shadow:0 2px 3px #0003,0 24px 48px -26px #0009}
 .portfolio-home #work .project-card .project-visual-tag{max-width:55ch;color:#675943;font-size:12px;letter-spacing:.045em;line-height:1.7}

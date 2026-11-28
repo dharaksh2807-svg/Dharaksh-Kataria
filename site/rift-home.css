@@ -308,6 +308,7 @@ html:is(.motion-off,.rift-static) .rift-home #work>.wrap{transform:none}
   z-index: 5;
   border: 1px solid #e9c9a55c;
   border-radius: inherit;
+  background: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 240ms;
@@ -357,7 +358,6 @@ html:is(.motion-off,.rift-static) .rift-home #work>.wrap{transform:none}
 }
 .rift-home .project-visual:focus-visible .project-preview-hint { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .rift-home .project-visual::after { background: radial-gradient(260px circle at var(--light-x, 50%) var(--light-y, 50%), #ffe8c713, transparent 75%); }
   .rift-home .project-visual:hover::after { opacity: 1; }
   .rift-home .project-visual:hover .project-preview-hint { opacity: 1; transform: none; }
   .rift-home .project-case-open:hover { background: #e5c4a1; color: #1c281f; border-color: #e5c4a1; transform: translateY(-2px); box-shadow: 0 6px 18px #0002; }

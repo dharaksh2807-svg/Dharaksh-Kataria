@@ -7,7 +7,8 @@
 .cp-chapters-link:hover,.cp-chapters-link.is-current{background:#17372c;color:#fff}
 .cp-chapters-track{position:fixed;left:0;right:0;top:81px;z-index:45;height:2px;background:#d6dcd2;pointer-events:none}
 .cp-chapters{padding-bottom:2px}
-.cp-chapters-progress{display:block;height:100%;width:0;background:var(--copper,#c97f5c)}
+.cp-chapters-progress{display:block;height:100%;width:0;background:var(--signature-scroll-thumb,#95613c)}
+:root{--signature-scroll-thumb:#95613c;--signature-scroll-track:var(--paper,#eeeee6)}
 .cp-hero,.cp-section,.cp-media{scroll-margin-top:calc(var(--cp-chapters-height,110px) + 24px)}
 .cp-live-explorer,.cp-benchmark,.cp-process{color:#172b21;background:#e5e9df;border:1px solid #bdc8bc;border-radius:18px;padding:clamp(18px,3vw,30px);margin:32px 0}
 .cp-explorer-kicker{display:block;font:500 10px 'DM Mono',monospace;letter-spacing:.16em;color:#647a68;margin-bottom:14px}

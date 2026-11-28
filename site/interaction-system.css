@@ -1,4 +1,4 @@
-/* Input accents never replace the native cursor or receive pointer input. */
+/* Input accents receive no input. Native replacement is armed by JavaScript. */
 :root { --signature-input-ready: 1; }
 .signature-pointer,
 .signature-tap,
@@ -56,7 +56,7 @@
   top: -27px;
   background: #242820e8;
 }
-.signature-pointer:is([data-mode="view"],[data-mode="drag"]) .signature-pointer-ring::before { display: none; }
+.signature-pointer:is([data-mode="view"],[data-mode="drag"]) .signature-pointer-label { translate: 0 10px; }
 .signature-pointer-label {
   color: #f1dbc0;
   font: 500 9px/1 var(--font-mono);
@@ -135,8 +135,7 @@ html.motion-off .signature-scroll-accent { translate: none; }
   left: -16px;
   top: -16px;
 }
-.signature-pointer[data-mode="external"] .signature-pointer-label { font-size: 19px; }
-.signature-pointer[data-mode="external"] .signature-pointer-ring::before { display: none; }
+.signature-pointer[data-mode="external"] .signature-pointer-label { font-size: 12px; translate: 8px -8px; }
 .signature-pointer[data-mode="optical"] .signature-pointer-ring {
   width: 18px;
   height: 18px;
@@ -185,11 +184,17 @@ html.motion-off .signature-scroll-accent { translate: none; }
   pointer-events: none;
 }
 .rift-home #work .project-card img[data-signature-optical] {
-  transition: scale 220ms var(--motion-ease), translate 180ms var(--motion-ease);
+  transition: scale 420ms var(--motion-ease), translate 420ms var(--motion-ease);
 }
 .rift-home #work .project-card .signature-image-depth .project-screenshot {
-  scale: 1.025;
+  scale: 1.035;
   translate: var(--signature-depth-x, 0px) var(--signature-depth-y, 0px);
+}
+.rift-home #work .project-card:is(:hover,:focus-within) .project-media.signature-optical-media {
+  translate: none;
+}
+.rift-home #work .project-card.signature-stationary-card {
+  transform: none !important;
 }
 .rift-home #work .project-card .signature-optical-active .project-screenshot {
   scale: 1;
@@ -215,6 +220,12 @@ html.motion-off .signature-scroll-accent { translate: none; }
   mask-image: radial-gradient(circle 180px at var(--signature-light-x, 50%) var(--signature-light-y, 50%), #000, transparent);
 }
 .signature-light-on > .signature-light { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not(.motion-off):not(.rift-static) .portfolio-home #work .project-visual.signature-light-on::after {
+    background: radial-gradient(260px circle at var(--signature-light-x, 50%) var(--signature-light-y, 50%), #ffe8c724, transparent 75%);
+    opacity: 1;
+  }
+}
 .signature-action-label,
 .signature-action-arrow {
   transition: translate 180ms var(--motion-ease), opacity 160ms ease;
@@ -225,7 +236,9 @@ html.motion-off .signature-scroll-accent { translate: none; }
 .signature-surface:focus-visible > .signature-accent { opacity: 1; }
 .signature-directional:focus-visible > .signature-accent { translate: 3px 0; }
 .signature-fluid-nav { position: relative; }
-.signature-fluid-nav .nav-link::after { display: none; }
+.signature-fluid-nav .nav-link::after { display: block; width: 0; opacity: .65; }
+.signature-fluid-nav .nav-link:not(.is-current):is(:hover,:focus-visible)::after { width: 100%; }
+.signature-fluid-nav .nav-link:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
 .signature-nav-line {
   position: absolute;
   left: 0;
@@ -269,4 +282,92 @@ html.motion-off .signature-action > .signature-action-arrow {
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .signature-action > .signature-action-label,
   .signature-action > .signature-action-arrow { translate: none !important; opacity: 1 !important; }
+}
+
+/* The existing inset becomes the sweep. Labels and hitboxes keep their layout. */
+.signature-sweep { isolation: isolate; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-accent {
+    inset: 0 -20%;
+    z-index: -1;
+    border: 0;
+    background: linear-gradient(110deg, #c18b5c 0%, #ddb688 28%, #b9875b 60%, #ead0a3 96%, #c99a6e 100%);
+    opacity: 1;
+    transform: translate3d(-110%, 0, 0) skewX(-22deg);
+    translate: var(--signature-x, 0px) var(--signature-y, 0px);
+    transition: transform 380ms var(--motion-ease), translate 420ms var(--motion-ease);
+  }
+  html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-accent::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 2px;
+    background: #f5dbac;
+    box-shadow: none;
+  }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) > .signature-accent {
+    transform: translate3d(0, 0, 0) skewX(-22deg);
+  }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) {
+    color: #17211c;
+  }
+  html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-label,
+  html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-arrow {
+    transition: translate 180ms var(--motion-ease), opacity 160ms ease;
+  }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:active > .signature-accent { scale: .985; }
+}
+.palette-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.palette-footer > span { white-space: nowrap; }
+.palette-footer kbd {
+  font: inherit;
+  color: #405345;
+  border: 1px solid #9fae9e;
+  border-radius: 3px;
+  padding: 2px 4px;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) > .signature-action-label,
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) > .signature-action-arrow,
+  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep:is(.signature-hover,:focus-visible,:active)::after {
+    color: inherit;
+  }
+  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep::after {
+    position: relative;
+    z-index: 1;
+    transition: translate 380ms var(--motion-ease);
+  }
+  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep:is(.signature-hover,:focus-visible,:active)::after { translate: 3px -3px; }
+}
+/* Compression and attraction live inside the stationary primary target. */
+.signature-sweep,
+.rift-home #work .project-card .project-case-open.signature-sweep { transform: none !important; scale: 1 !important; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Swap the ink and its base together. The diagonal metallic inset supplies
+     motion without interpolating through low-contrast foreground colours. */
+  html:not(.motion-off):not(.rift-static) .signature-sweep {
+    transition-property: box-shadow, background-color, color;
+    transition-duration: 180ms, 0s, 0s;
+    transition-delay: 0s, 380ms, 380ms;
+  }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:hover,:focus-visible,:active) { transition-delay: 0s; }
+  html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-label,
+  html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-arrow { color: inherit; }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:active > .signature-action-label { opacity: 1; }
+  html:not(.motion-off):not(.rift-static) .portfolio-home #work .project-card .project-case-open.signature-sweep:is(.signature-hover,:hover,:focus-visible,:active) {
+    background: #e7c59e;
+    color: #17211c;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not(.motion-off):not(.rift-static) .contact-resume.signature-sweep {
+    color: #17211c;
+    transition-property: box-shadow, text-decoration-color;
+  }
 }

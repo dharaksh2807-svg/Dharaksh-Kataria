@@ -32,30 +32,30 @@
   <link rel="stylesheet" href="v6.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="v7.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="v8.css?v=production-review-20261121-2">
-  <link rel="stylesheet" href="motion-system.css?v=signature-optical-20261124-1">
+  <link rel="stylesheet" href="motion-system.css?v=signature-selected-20261124-1">
   <link rel="stylesheet" href="visual-polish.css?v=certificate-links-20261122-8">
-  <link rel="stylesheet" href="rift-home.css?v=p0-quality-20261122-1">
+  <link rel="stylesheet" href="rift-home.css?v=signature-audit-20261124-2">
   <script src="opening.js?v=entry-release-20261124-1"></script>
   <link rel="stylesheet" href="signature-chapters.css?v=signature-chapters-20261122-1">
   <link rel="stylesheet" href="guide.css?v=entry-release-20261124-1">
-  <link rel="stylesheet" href="homepage-polish.css?v=engineering-inspector-20261122-3">
+  <link rel="stylesheet" href="homepage-polish.css?v=signature-audit-20261124-2">
   <link rel="stylesheet" href="impact.css?v=evidence-impact-20261123-1">
   <link rel="stylesheet" href="quick-view.css?v=recruiter-quick-view-20261123-1">
   <link rel="stylesheet" href="hero-exit.css?v=signature-break-20261124-1">
-  <link rel="stylesheet" href="interaction-system.css?v=signature-optical-20261124-1">
+  <link rel="stylesheet" href="interaction-system.css?v=signature-audit-20261124-2">
   <script defer src="hero-exit.js?v=signature-break-20261124-1"></script>
   <script defer src="projects.js?v=evidence-impact-20261123-1"></script>
   <script defer src="content-extra.js?v=evidence-impact-20261123-1"></script>
-  <script defer src="main.js?v=signature-optical-20261124-1"></script>
+  <script defer src="main.js?v=signature-audit-20261124-2"></script>
   <script defer src="experience.js?v=production-review-20261121-2"></script>
   <script defer src="immersive.js?v=signature-chapters-20261122-1"></script>
-  <script defer src="v4-motion.js?v=rift-atelier-20261121-7"></script>
+  <script defer src="v4-motion.js?v=signature-audit-20261124-2"></script>
   <script defer src="guide.js?v=entry-release-20261124-1"></script>
   <script type="module" src="labs/rift-directors-cut.js?v=recruiter-quick-view-20261123-1"></script>
   <script defer src="v6.js?v=production-review-20261121-2"></script>
   <script defer src="world.js?v=production-review-20261121-2"></script>
   <script defer src="world-continuity.js?v=production-review-20261121-2"></script>
-  <script defer src="interaction-system.js?v=signature-optical-20261124-1"></script>
+  <script defer src="interaction-system.js?v=signature-audit-20261124-2"></script>
 
   <script type="application/ld+json">
 {
@@ -92,7 +92,7 @@
       <button class="quick-view-trigger" id="quickViewTrigger" type="button" data-quick-view aria-haspopup="dialog" aria-controls="quickView" aria-expanded="false">Quick View</button>
       <button class="motion-switch" id="motionSwitch" type="button" aria-pressed="true" title="Pause ambient motion">MOTION <span id="motionState">ON</span></button>
       <button class="v6-guide-toggle" id="v6GuideToggle" type="button" aria-label="Open Kio guide" aria-controls="kioPanel" aria-expanded="false" title="Open Kio guide">GUIDE <span aria-hidden="true">✳</span></button>
-      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search the website (Command K)"><span class="search-icon" aria-hidden="true">⌕</span><span class="keycap">⌘ K</span></button>
+      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search the website (Command K or Control K)" aria-keyshortcuts="Meta+K Control+K" title="Search projects and sections (⌘K / Ctrl+K)"><span class="search-icon" aria-hidden="true">⌕</span><span class="keycap">⌘ K</span></button>
       <a class="nav-availability" href="mailto:dharaksh2807@gmail.com?subject=Let's%20collaborate"><span>CONTACT</span><span class="arrow-northeast" aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu" type="button"><span></span><span></span></button>
     </div>
@@ -432,7 +432,7 @@
 
   <div class="case-overlay" id="caseOverlay" hidden><div class="case-backdrop" data-close-case="true"></div><section class="case-dialog" role="dialog" aria-modal="true" aria-labelledby="caseTitle" tabindex="-1"><div class="case-nav"><span class="mono">PROJECT / <span id="caseNumber">01</span></span><button class="case-close" id="caseClose" type="button" aria-label="Close project case study">CLOSE <span>×</span></button></div><div class="case-content" id="caseContent"></div></section></div>
 
-  <div class="palette" id="commandPalette" hidden><div class="palette-backdrop" id="paletteBackdrop"></div><div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Search projects and sections"><div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="paletteInput" type="search" role="combobox" aria-controls="paletteResults" aria-autocomplete="list" aria-expanded="false" placeholder="Search a project or jump to a section..." autocomplete="off" aria-label="Search the website"><button id="paletteClose" type="button" aria-label="Close search">ESC</button></div><div class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></div><div class="palette-footer mono">ENTER TO OPEN <span>·</span> ESC TO CLOSE</div></div></div>
+  <div class="palette" id="commandPalette" hidden><div class="palette-backdrop" id="paletteBackdrop"></div><div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Search projects and sections"><div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="paletteInput" aria-describedby="paletteKeyboardHints" type="search" role="combobox" aria-controls="paletteResults" aria-autocomplete="list" aria-expanded="false" placeholder="Search a project or jump to a section..." autocomplete="off" aria-label="Search the website"><button id="paletteClose" type="button" aria-label="Close search">ESC</button></div><div class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></div><div class="palette-footer mono" id="paletteKeyboardHints"><span><kbd>↑</kbd> <kbd>↓</kbd> SELECT</span><span><kbd>Enter</kbd> OPEN</span><span><kbd>Esc</kbd> CLOSE</span><span><kbd>⌘ / Ctrl K</kbd> SEARCH</span></div></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

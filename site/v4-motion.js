@@ -146,44 +146,16 @@
     animation.finished.then(()=>pulse.remove(),()=>pulse.remove());
   });
 
-  // A light follows the pointer on project artwork, without moving the media.
-  const projectGrid=$('#projectsGrid');
-  let lightFrame=0, litVisual=null, lightX=0, lightY=0;
-  projectGrid?.addEventListener('pointermove',event=>{
-    if(paused||reduced.matches||coarse.matches||event.pointerType==='touch')return;
-    const visual=event.target.closest('.project-visual');
-    if(!visual){resetProjectLight();return;}
-    if(litVisual!==visual)resetProjectLight();
-    litVisual=visual;
-    lightX=event.clientX;lightY=event.clientY;
-    if(lightFrame)return;
-    lightFrame=requestAnimationFrame(()=>{
-      lightFrame=0;
-      if(!litVisual)return;
-      const rect=litVisual.getBoundingClientRect();
-      if(!rect.width||!rect.height)return;
-      litVisual.style.setProperty('--light-x',((lightX-rect.left)/rect.width*100)+'%');
-      litVisual.style.setProperty('--light-y',((lightY-rect.top)/rect.height*100)+'%');
-    });
-  },{passive:true});
-  function resetProjectLight(){
-    cancelAnimationFrame(lightFrame);lightFrame=0;
-    litVisual?.style.removeProperty('--light-x');litVisual?.style.removeProperty('--light-y');
-    litVisual=null;
-  }
-  projectGrid?.addEventListener('pointerleave',resetProjectLight);
-  projectGrid?.addEventListener('focusin',resetProjectLight);
-
   document.addEventListener('portfolio:motion',e=>{
     paused=reduced.matches||Boolean(e.detail?.muted);
-    if(paused){stop();resetProjectLight();targetPitch=14;targetYaw=-22;updateSpatial()}
+    if(paused){stop();targetPitch=14;targetYaw=-22;updateSpatial()}
     else play();
   });
   document.addEventListener('visibilitychange',()=>{
     visible=document.visibilityState==='visible';
     if(visible)play();
     else{
-      stop();resetProjectLight();
+      stop();
       document.querySelectorAll('.interaction-pulse').forEach(pulse=>pulse.getAnimations().forEach(animation=>animation.cancel()));
     }
   });

@@ -434,6 +434,7 @@
   $('#paletteClose').addEventListener('click',closePalette);
   paletteInput.addEventListener('input',()=>{selected=0;drawPalette()});
   paletteInput.addEventListener('keydown',(event)=>{
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
     if(event.key==='ArrowDown'){event.preventDefault();selected=(selected+1)%Math.max(1,filteredItems.length);drawPalette()}
     if(event.key==='ArrowUp'){event.preventDefault();selected=(selected+Math.max(1,filteredItems.length)-1)%Math.max(1,filteredItems.length);drawPalette()}
     if(event.key==='Enter'){event.preventDefault();activatePalette(selected)}
@@ -452,7 +453,18 @@
     }
   }
   document.addEventListener('keydown',(e)=>{
-    if ((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); if(openUI==='palette')closePalette();else openPalette();return}
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    const specialized = e.target.closest?.('#kioGuide,#universe,#dimensions,#prooflab,#journeySticky,.project-xray,.intro,#nameOpening,#signalStage,#timelineRail,canvas');
+    const editing = e.target.closest?.('input,textarea,select,[contenteditable],[role="textbox"],[role="combobox"],[role="slider"],[role="spinbutton"]');
+    if ((e.metaKey||e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase()==='k') {
+      // Owned overlays already coordinate their palette handoff in openPalette.
+      const independentDialog = e.target.closest?.('dialog,[role="dialog"]') && !quickView.open && openUI !== 'case';
+      if (e.repeat || (openUI !== 'palette' && (editing || specialized || independentDialog))) return;
+      e.preventDefault();
+      if(openUI==='palette')closePalette();else openPalette();
+      return;
+    }
+    if (specialized && !openUI) return;
     if (quickView.open) {
       if (e.key === 'Escape') { e.preventDefault(); closeQuickView(); }
       else if (e.key === 'Tab') focusTrap(e, quickView);
