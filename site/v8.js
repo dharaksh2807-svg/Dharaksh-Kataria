@@ -3,27 +3,78 @@
   "use strict";
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const urlMuted = new URLSearchParams(location.search).get("motion") === "off";
   let savedMuted = false,
     frame = 0;
   try {
     savedMuted = localStorage.getItem("dk-motion-muted") === "true";
   } catch {}
   const disabled = () =>
-    reduced.matches || savedMuted || root.classList.contains("motion-off");
+    reduced.matches || urlMuted || savedMuted || root.classList.contains("motion-off");
+  const sharedElements = new WeakMap();
+  const continuityKey = 'dk-continuity-handoff';
+  const overlay = () => !!document.querySelector('dialog[open],#caseOverlay:not([hidden]),#commandPalette:not([hidden]),#mobileMenu:not([hidden])');
+  function continuity(activation) {
+    if (!activation?.from || !activation.entry || overlay()) return null;
+    const from = new URL(activation.from.url), to = new URL(activation.entry.url);
+    if (from.origin !== location.origin || to.origin !== location.origin) return null;
+    const home = url => /\/(?:index\.html)?$/.test(url.pathname) && !url.searchParams.has('project');
+    const study = url => url.pathname.match(/\/projects\/([a-z0-9-]+)\.html$/)?.[1];
+    const id = home(from) ? study(to) : home(to) ? study(from) : null;
+    const caseURL = study(to) ? to : from;
+    if (!id || caseURL.hash || caseURL.searchParams.get('motion') === 'off') return null;
+    const node = document.body?.dataset.caseId === id
+      ? document.querySelector('.cp-hero h1')
+      : document.querySelector(`#projectsGrid [data-project="${CSS.escape(id)}"] .project-title`);
+    if (!node || node.closest('[hidden],[inert]')) return null;
+    const box = node.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0 || box.top < 0 || box.bottom > innerHeight || box.right <= 0 || box.left >= innerWidth) return null;
+    return {node, name:'project-title-' + id};
+  }
   function handleTransition(event) {
+    root.classList.remove('continuity-active');
     const transition = event.viewTransition;
+    const activation = event.activation || window.navigation?.activation;
+    let handoff = null;
+    if (event.type === 'pagereveal') {
+      try {
+        handoff = JSON.parse(sessionStorage.getItem(continuityKey));
+        sessionStorage.removeItem(continuityKey);
+      } catch {}
+    }
     if (!transition) return;
     // Browsers may skip a transition during Back or interrupted navigation.
     transition.ready.catch(() => {});
     transition.finished.catch(() => {});
     transition.updateCallbackDone.catch(() => {});
-    if (disabled()) transition.skipTransition();
+    const match = !disabled() && continuity(activation);
+    if (event.type === 'pageswap') {
+      try {
+        sessionStorage.setItem(continuityKey,JSON.stringify({
+          from:activation?.from?.url,to:activation?.entry?.url,name:match?.name || null
+        }));
+      } catch { return; }
+      if (!match) return;
+    } else {
+      const paired = Boolean(handoff && activation?.from && handoff.from === activation.from.url && handoff.to === activation.entry?.url);
+      if (!paired || !match || handoff.name !== match.name) {
+        return;
+      }
+    }
+    sharedElements.set(match.node,transition);
+    sharedElements.set(root,transition);
+    root.classList.add('continuity-active');
+    match.node.style.viewTransitionName = match.name;
+    transition.finished.finally(() => {
+      if(sharedElements.get(match.node)===transition) match.node.style.removeProperty('view-transition-name');
+      if(sharedElements.get(root)===transition) root.classList.remove('continuity-active');
+    }).catch(() => {});
   }
   window.addEventListener("pagereveal", handleTransition);
   window.addEventListener("pageswap", handleTransition);
   function initialize() {
     function synchronize() {
-      root.classList.toggle("motion-off", reduced.matches || savedMuted);
+      root.classList.toggle("motion-off", reduced.matches || urlMuted || savedMuted);
       root.classList.add("motion-ready");
       if (disabled()) {
         document.getAnimations().forEach((animation) => animation.cancel());
@@ -56,22 +107,27 @@
         const card = document.querySelector(
           `[data-project="${CSS.escape(id)}"] .project-visual`,
         );
-        if (card)
+        if (card) {
+          const work = {
+            filter: document.querySelector("#projectFilters .is-active")?.dataset.filter || "all",
+            expanded: [...document.querySelectorAll(".project-decisions[open]")]
+              .map(details => details.closest(".project-card").dataset.project),
+            focusClass,
+          };
+          try {
+            history.replaceState({...history.state,dkWorkReturn:{id,work}},'');
+          } catch {}
           try {
             sessionStorage.setItem("dk-return-project", id);
-            sessionStorage.setItem("dk-return-work", JSON.stringify({
-              filter: document.querySelector("#projectFilters .is-active")?.dataset.filter || "all",
-              expanded: [...document.querySelectorAll(".project-decisions[open]")]
-                .map(details => details.closest(".project-card").dataset.project),
-              focusClass,
-            }));
+            sessionStorage.setItem("dk-return-work", JSON.stringify(work));
           } catch {}
+        }
         location.assign(url);
       },
     };
     const nodes = [
       ...document.querySelectorAll(
-        ".reveal,.v8-reveal,[data-v4],.cp-section,.cp-media-head",
+        ".reveal,.v8-reveal,[data-v4]",
       ),
     ];
     nodes.forEach((node, index) => {
@@ -81,7 +137,7 @@
     });
     const paths = [
       ...document.querySelectorAll(
-        ".match-edges path,.cp-architecture-figure svg path",
+        ".match-edges path,.cp-architecture-figure svg:not(.tg-blueprint) path",
       ),
     ];
     paths.forEach((path) => {
@@ -161,6 +217,8 @@
           sessionStorage.removeItem("dk-return-project");
           sessionStorage.removeItem("dk-return-work");
         } catch {}
+        const entryReturn = history.state?.dkWorkReturn;
+        if (entryReturn) {id=entryReturn.id;work=entryReturn.work;}
         if(returning && id){
           if(work){
             document.querySelector(`#projectFilters [data-filter="${CSS.escape(work.filter || 'all')}"]`)?.click();

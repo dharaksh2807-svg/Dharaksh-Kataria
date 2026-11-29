@@ -4,6 +4,21 @@ const d=window.PORTFOLIO;
 const entry=(id,name,kind,status,stack,live,source,lead,problem,solution,architecture,proof,note,technologies,features)=>({
  id,name,title:name,kind,status,stack,live,source,lead,problem,solution,architecture,proof,note,technologies,features,year:'2026',num:'ARCHIVE',categories:[kind],theme:'archive',role:'Independent project / see notes',short:lead,category:'archive'
 });
+d.recruiterStories = [
+    {
+      id: 'srmedu',
+      value: 'Bringing academic resources and study tools into a modular workspace, with offline-first content access and configured cloud integrations.'
+    },
+    {
+      id: 'kv',
+      title: 'KV-cache Research',
+      value: 'Building and evaluating observation-guided cache retention, with exact decode-budget enforcement, reproducible benchmarks and failure analysis.'
+    },
+    {
+      id: 'projectmatch',
+      value: 'Connecting skills-based compatibility with authenticated project workflows, messaging and relational data modeling.'
+    }
+  ];
 d.archive=[
 entry('regula','RegulaStream','STREAMING RAG / AI SYSTEMS','RESEARCH PROTOTYPE','Python · FastAPI · WebSockets · RRF',null,'https://github.com/dharaksh2807-svg/samsung-prisma','Retrieval before the question ends.','Conventional RAG waits until a complete user query arrives, creating avoidable latency.','Created a speculative retrieval pipeline with multi-intent decomposition, session-aware refinements and citation-ID validation.','Streaming WebSockets, FastAPI, BM25 + Gemini dense embeddings fused with reciprocal rank fusion, React monitoring and Docker packaging.','Repository benchmark describes 20 simulated sessions, 95% early retrieval and 90% multi-intent detection.','The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.',['Python','FastAPI','React','WebSockets','BM25','Gemini','Docker'],['Speculative streaming retrieval','Multi-intent detection','Hybrid ranking','Citation identifier filtering','Live telemetry']),
 entry('revalue','ReValue','CIRCULAR ECONOMY','INTERACTIVE PROTOTYPE','React 19 · Vite · Recharts · Leaflet','https://revalue-gray.vercel.app/',null,'Making material recovery systems understandable.','Recycling and waste flows span routing, traceability, infrastructure, policy and procurement.','Built an interactive industrial operations prototype with material passports, environmental calculators, simulated logistics and visual dashboards.','React/Vite application with in-memory prototype state, Recharts, Leaflet maps and QR-code generators.','Owner-provided records describe an interactive feature registry. Backend and infrastructure work remains proposed.','The backend, IoT infrastructure and trading settlement remain proposed. The public source link is currently unavailable.',['React','Vite','Leaflet','Recharts','QR codes'],['Material passports','Circularity simulations','Facility maps','Environmental models','Simulated fleet telemetry']),
@@ -13,6 +28,8 @@ entry('alarm','Nexus / AlarmCluster','MOBILE / PRODUCTIVITY','EARLY PROTOTYPE','
 entry('toll','Smart Toll Plaza','PYTHON / DESKTOP','ACADEMIC PROJECT','Python · Tkinter',null,'https://github.com/dharaksh2807-svg/Smart-Toll-Plaza','A practical GUI experiment for vehicle toll workflows.','A college software project needed an understandable live demonstration and clear division of components.','Developed or planned Python/Tkinter toll management workflow as an academic project.','Tkinter user interface and local Python application structure.','Classroom project notes exist; public GitHub repository was empty at last check.','Functional completeness and database integration are not yet verified.',['Python','Tkinter','GUI'],['Desktop UI','Input validation','Academic demonstration']),
  ];
 // Preserve the original project numbers after removal: 12,13,14,15,17,18,19 stay absent.
+// The repository describes a simulated experiment, rather than production evidence.
+d.archive.find(project => project.id === 'regula').evidenceKind = 'documented-experiment';
 ['07','08','09','10','11','16'].forEach((n,i)=>{ if(d.archive[i])d.archive[i].num=n; });
 d.credentials=[
 {issuer:'IBM SkillsBuild',name:'Build Your Own Chatbot',recipient:'DHARAKSH KATARIA',date:'30 June 2026',url:null,evidence:{type:'certificate',url:'assets/evidence/certificates/ibm-build-your-own-chatbot.pdf',label:'VIEW CERTIFICATE'},code:'IBM / 01'},

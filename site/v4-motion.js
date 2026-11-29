@@ -102,6 +102,7 @@
     flip?.addEventListener('click',()=>{
       const flipped=core?.classList.toggle('is-flipped');
       flip.setAttribute('aria-pressed',String(Boolean(flipped)));
+      flip.setAttribute('aria-label', flipped ? 'Reset the core object' : 'Flip the core object');
       flip.innerHTML=flipped?'RESET THE CORE <span aria-hidden="true">↶</span>':'FLIP THE CORE <span aria-hidden="true">↻</span>';
     });
   }

@@ -166,54 +166,21 @@
   }
 
   function benchmarkExplorer() {
-    if(project!=="kv")return;
-    const host=main.querySelector(".cp-metrics");
-    if(!host)return;
-    // A single corrected, reported held-out 60-question evaluation; NO interpolation.
-    const metrics={
-      memory:{title:"Retained KV memory",unit:"MiB",values:[42.53,7.11],max:42.53,precision:2,note:"83.3% lower retained KV memory in this reported experiment; not an equivalent peak-RAM claim."},
-      recall:{title:"Held-out recall",unit:"%",values:[83.3,80.0],max:100,precision:1,note:"83.3% full-cache versus 80.0% compressed: a 3.3 percentage-point decrease on 60 questions."}
-    };
-    const panel=el("section","cp-benchmark");
-    panel.setAttribute("aria-label","Interactive corrected KV-cache result comparison");
-    add(panel,"span","cp-explorer-kicker","RESEARCH / MEASURED COMPARISON");
-    add(panel,"h3","","Explore the retained-memory trade-off");
-    add(panel,"p","cp-explorer-caption","One reported corrected held-out experiment, 60 questions, 260-token retained budget. No invented budget sweep or latency data.");
-    const modes=add(panel,"div","cp-benchmark-modes");
-    modes.setAttribute("role","group");modes.setAttribute("aria-label","Choose benchmark metric");
-    const grid=add(panel,"div","cp-benchmark-bars");
-    const bars=[0,1].map((_,i)=>{
-      const row=add(grid,"div","cp-benchmark-row");
-      const head=add(row,"div","cp-benchmark-head");
-      add(head,"span","",i===0?"Full cache / baseline":"Compressed / reported");
-      const value=add(head,"strong");
-      const track=add(row,"div","cp-benchmark-track");
-      const bar=add(track,"span",i===0?"cp-benchmark-bar baseline":"cp-benchmark-bar compressed");
-      return {value,bar};
-    });
-    const foot=add(panel,"p","cp-benchmark-note");
-    const reference=add(panel,"a","cp-benchmark-source","Research repository & methodology ↗");
-    reference.href="https://github.com/dharaksh2807-svg/iitB";
-    reference.target="_blank";reference.rel="noopener noreferrer";
-    const buttons=Object.keys(metrics).map(key=>{
-      const b=add(modes,"button","cp-benchmark-mode",key==="memory"?"Retained KV (MiB)":"Recall (%)");
-      b.type="button";
-      b.addEventListener("click",()=>render(key));
-      return {b,key};
-    });
-    function render(key){
-      const m=metrics[key];
-      buttons.forEach(x=>x.b.setAttribute("aria-pressed",String(x.key===key)));
-      bars.forEach((b,i)=>{
-        b.value.textContent=m.values[i].toFixed(m.precision)+" "+m.unit;
-        const amount=Math.min(100,100*m.values[i]/m.max);
-        b.bar.style.width=amount.toFixed(2)+"%";
-        b.bar.setAttribute("aria-label",(i===0?"Full cache ":"Compressed ")+b.value.textContent);
+    if (project !== "kv") return;
+    const panel = document.getElementById('cp-research-charts');
+    if (!panel) return;
+    const modes = panel.querySelector('.cp-benchmark-modes');
+    const buttons = [...modes.querySelectorAll('[data-select-chart]')];
+    function select(metric) {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.selectChart === metric)));
+      panel.querySelectorAll('[data-chart-metric]').forEach(figure => {
+        // Keep both complete data tables and native fragment targets visible.
+        figure.querySelector('.tg-scroll').hidden = figure.dataset.chartMetric !== metric;
       });
-      foot.textContent=m.note+" Values are project-reported, not independently reproduced by this portfolio.";
     }
-    render("memory");
-    host.insertAdjacentElement("beforebegin",panel);
+    buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.selectChart)));
+    modes.hidden = false;
+    select('retained-kv-memory');
   }
 
   // Mount real development artifacts only when explicitly supplied and reviewed.
@@ -234,8 +201,198 @@
     });
     if(!gallery.children.length)section.remove();
   }
+  function sectionLinks() {
+    if (!window.portfolioClipboard) return;
+    const status = el('p', 'cp-section-link-status');
+    status.setAttribute('role', 'status');
+    let copying = false;
+    main.querySelectorAll('[data-section-link]').forEach(tools => {
+      const copy = add(tools, 'button', 'cp-copy-section', 'Copy link');
+      copy.type = 'button';
+      copy.setAttribute('aria-label', `Copy link to ${tools.dataset.sectionLabel} section`);
+      copy.addEventListener('click', async () => {
+        if (copying) return;
+        copying = true;
+        const url = new URL(location.href);
+        url.hash = tools.dataset.sectionLink;
+        const copied = await window.portfolioClipboard.copy(url.href);
+        copying = false;
+        tools.after(status);
+        status.replaceChildren();
+        if (copied) status.textContent = 'Section link copied.';
+        else {
+          status.append('Copy failed. Use the section link menu or copy this URL manually: ');
+          const manual = add(status, 'a', '', url.href);
+          manual.href = url.href;
+        }
+      });
+    });
+  }
+
+  // Resolve the new bottom-of-page entry after existing entrance transitions.
+  // User input always takes priority over this one-time alignment.
+  function relatedEntry() {
+    if (location.hash !== '#cp-related-projects') return;
+    const target = document.getElementById('cp-related-projects');
+    if (!target) return;
+    let interrupted = false;
+    const interrupt = () => { interrupted = true; };
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    inputs.forEach(type => addEventListener(type, interrupt, {passive:true,once:true}));
+    addEventListener('load', async () => {
+      await document.fonts.ready;
+      await new Promise(requestAnimationFrame);
+      const finite = (document.getAnimations?.() || []).filter(animation => Number.isFinite(animation.effect?.getTiming().iterations));
+      await Promise.allSettled(finite.map(animation => animation.finished));
+      inputs.forEach(type => removeEventListener(type, interrupt));
+      if (!interrupted && location.hash === '#cp-related-projects' && !document.hidden) {
+        target.scrollIntoView({behavior:'instant',block:'start'});
+      }
+    }, {once:true});
+  }
+
+  // Finite native animations share the portfolio preference and the existing media dialog.
+  function technicalMotion() {
+    if (!window.portfolioMotion || !Element.prototype.animate || !window.IntersectionObserver) return;
+    const printing = matchMedia('print');
+    const blockedOverlay = () => !!document.querySelector('dialog[open],[role="dialog"]:not([hidden])');
+    const states = [...main.querySelectorAll('.tg-blueprint')].map(svg => {
+      const figure=svg.closest('figure'), controls=figure.querySelector('.tg-motion-controls');
+      const state={svg,controls,visible:false,entered:false,assembly:[],flow:[],signals:[],requested:false};
+      state.replay=controls.querySelector('[data-assembly-replay]');
+      state.toggle=controls.querySelector('[data-flow-toggle]');
+      state.flowReplay=controls.querySelector('[data-flow-replay]');
+      state.status=controls.querySelector('.tg-motion-status');
+      return state;
+    });
+    const markers=[...main.querySelectorAll('.cp-rail,.cp-media-head > span:first-child')].map(node=>({node,visible:false,entered:false,animation:null}));
+    const disabled = () => window.portfolioMotion.disabled || printing.matches;
+    const available = state => state.visible && !document.hidden && !blockedOverlay() && !disabled();
+    function clearFlow(state) {
+      const animations=state.flow;state.flow=[];state.requested=false;
+      animations.forEach(animation=>animation.cancel());
+      state.signals.forEach(signal=>signal.remove());state.signals=[];
+    }
+    function clearAssembly(state) {
+      const animations=state.assembly;state.assembly=[];
+      animations.forEach(animation=>animation.cancel());
+    }
+    function assembly(state) {
+      clearAssembly(state);clearFlow(state);
+      const nodes=[...state.svg.querySelectorAll('[data-node-id]')];
+      const paths=[...state.svg.querySelectorAll('[data-flow-from]')];
+      const stages=Math.max(...nodes.map(node=>Number(node.dataset.assemblyStage)))+1;
+      const duration=1000, part=duration/stages;
+      nodes.forEach(node=>state.assembly.push(node.animate([
+        {opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}
+      ],{duration:part,delay:Number(node.dataset.assemblyStage)*part,fill:'backwards',easing:'ease-out'})));
+      paths.forEach(path=>{
+        const length=path.getTotalLength();
+        state.assembly.push(path.animate([
+          {strokeDasharray:String(length),strokeDashoffset:String(length),opacity:0},
+          {strokeDasharray:String(length),strokeDashoffset:'0',opacity:1}
+        ],{duration:part,delay:Math.max(0,Number(path.dataset.assemblyStage)-.5)*part,fill:'backwards',easing:'ease-out'}));
+      });
+      state.status.textContent='Assembling documented components. Separate validation remains a distinct group.';
+      const current=state.assembly;
+      Promise.all(current.map(animation=>animation.finished)).then(()=>{
+        if(state.assembly!==current)return;
+        clearAssembly(state);state.status.textContent='Diagram assembly complete.';reconcile();
+      }).catch(()=>{});
+      reconcile();
+    }
+    function flow(state) {
+      clearFlow(state);
+      const paths=[...state.svg.querySelectorAll('[data-flow-from]')];
+      state.requested=true;
+      paths.forEach(path=>{
+        const signal=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        signal.setAttribute('r','6');signal.setAttribute('aria-hidden','true');signal.classList.add('tg-flow-signal');
+        signal.style.offsetPath=`path("${path.getAttribute('d')}")`;
+        state.svg.append(signal);state.signals.push(signal);
+        state.flow.push(signal.animate([
+          {offsetDistance:'0%',opacity:0},{offsetDistance:'5%',opacity:1,offset:.05},
+          {offsetDistance:'95%',opacity:1,offset:.95},{offsetDistance:'100%',opacity:0}
+        ],{duration:1600,delay:Math.max(0,Number(path.dataset.assemblyStage)-1)*500,fill:'both',easing:'linear'}));
+      });
+      const current=state.flow;
+      Promise.all(current.map(animation=>animation.finished)).then(()=>{
+        if(state.flow!==current)return;
+        clearFlow(state);state.status.textContent='Explanatory flow finished. Replay is available.';reconcile();
+      }).catch(()=>{});
+      reconcile();
+    }
+    function reconcile() {
+      for(const state of states) {
+        if(disabled()) {clearAssembly(state);clearFlow(state);}
+        const active=available(state);
+        if(state.visible && !state.entered && !document.hidden && !blockedOverlay()) {
+          state.entered=true;
+          if(!disabled()) {assembly(state);continue;}
+        }
+        for(const animation of state.assembly) active?animation.play():animation.pause();
+        for(const animation of state.flow) active&&state.requested?animation.play():animation.pause();
+        const wasDisabled=state.replay.disabled;
+        state.replay.disabled=disabled();
+        if(wasDisabled && !state.replay.disabled && !state.assembly.length && !state.flow.length) state.status.textContent='Motion available. Replay controls are ready.';
+        state.toggle.disabled=disabled() || state.assembly.length>0;
+        state.flowReplay.disabled=state.toggle.disabled;
+        state.toggle.textContent=state.flow.length ? state.requested?'Pause explanatory flow':'Resume explanatory flow' : 'Play explanatory flow';
+        if(disabled())state.status.textContent='Motion disabled. The complete diagram and text remain available.';
+      }
+      for(const marker of markers) {
+        if(disabled()) {marker.animation?.cancel();marker.animation=null;}
+        if(marker.visible && !marker.entered && !document.hidden && !blockedOverlay()) {
+          marker.entered=true;
+          if(!disabled()) {
+            const animation=marker.node.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing:'ease-out'});
+            marker.animation=animation;
+            animation.finished.then(()=>{if(marker.animation===animation)marker.animation=null;}).catch(()=>{});
+          }
+        }
+        if(marker.animation) marker.visible&&!document.hidden&&!blockedOverlay()?marker.animation.play():marker.animation.pause();
+      }
+    }
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        const state=states.find(state=>state.svg===entry.target) || markers.find(marker=>marker.node===entry.target);
+        state.visible=entry.isIntersecting;
+      }
+      reconcile();
+    },{threshold:0});
+    for(const state of states) {
+      state.replay.addEventListener('click',()=>{if(available(state))assembly(state);});
+      state.toggle.addEventListener('click',()=>{
+        if(!state.flow.length)flow(state);
+        else {state.requested=!state.requested;state.status.textContent=state.requested?'Explanatory flow resumed.':'Explanatory flow paused.';reconcile();}
+      });
+      state.flowReplay.addEventListener('click',()=>flow(state));
+      const supportsFlow=CSS.supports('offset-path','path("M0 0L1 1")');
+      state.toggle.hidden=state.flowReplay.hidden=!supportsFlow;
+      state.controls.hidden=false;
+      observer.observe(state.svg);
+    }
+    markers.forEach(marker=>observer.observe(marker.node));
+    document.addEventListener('portfolio:motion',reconcile);
+    document.addEventListener('visibilitychange',reconcile);
+    printing.addEventListener('change',reconcile);
+    const finish = () => {
+      states.forEach(state=>{clearAssembly(state);clearFlow(state);});
+      markers.forEach(marker=>{marker.animation?.cancel();marker.animation=null;});
+    };
+    addEventListener('beforeprint',finish);
+    addEventListener('pagehide',finish);
+    addEventListener('pageshow',reconcile);
+    new MutationObserver(reconcile).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','hidden','open']});
+    reconcile();
+  }
+
   chapters();
   architectureExplorer();
   benchmarkExplorer();
   processGallery();
+  sectionLinks();
+  relatedEntry();
+  if(window.portfolioMotion) technicalMotion();
+  else document.addEventListener('DOMContentLoaded',technicalMotion,{once:true});
 })();

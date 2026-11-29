@@ -48,23 +48,32 @@ html {
   translate: 0 var(--cinema-depth, 0px);
 }
 .project-card .project-visual {
-  view-transition-name: var(--v8-vt-name);
+  view-transition-name: none;
 }
 .project-card .project-title {
-  view-transition-name: var(--project-title-name);
+  view-transition-name: none;
 }
 .cp-hero h1 {
-  view-transition-name: var(--project-title-name);
+  view-transition-name: none;
 }
+.cp-hero-art { view-transition-name: none !important; }
 ::view-transition-group(*) {
-  animation-duration: 280ms;
+  animation-duration: 400ms;
   animation-timing-function: var(--motion-ease);
 }
 ::view-transition-old(root) {
-  animation: motion-out 140ms ease both;
+  animation: none;
 }
 ::view-transition-new(root) {
-  animation: motion-in 220ms var(--motion-ease) both;
+  animation: none;
+}
+::view-transition-group(root) {
+  animation: none;
+}
+html:not(.continuity-active)::view-transition-group(*),
+html:not(.continuity-active)::view-transition-old(*),
+html:not(.continuity-active)::view-transition-new(*) {
+  animation: none !important;
 }
 @keyframes motion-out {
   to {

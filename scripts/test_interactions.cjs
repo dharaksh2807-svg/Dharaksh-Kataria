@@ -762,10 +762,11 @@ async function verifyIntegration(open, state, checks, browser) {
   });
   await casePage.waitForFunction(old => {
     const width = document.querySelector('.cp-chapters-progress').style.width;
-    return width !== old && width === (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1) + '%';
+    const expected = Number((scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1));
+    return parseFloat(width) !== parseFloat(old) && parseFloat(width) === expected;
   }, oldWidth);
   await casePage.evaluate(() => document.getElementById('auditLateContent').remove());
-  await casePage.waitForFunction(() => document.querySelector('.cp-chapters-progress').style.width === (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1) + '%');
+  await casePage.waitForFunction(() => parseFloat(document.querySelector('.cp-chapters-progress').style.width) === Number((scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1)));
   assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
   await casePage.close();
   checks.push('Integration existing reading progress responds to document-height changes outside the article without scroll input');

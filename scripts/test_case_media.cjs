@@ -14,6 +14,8 @@ const publicSlugs = ['srmedu', 'projectmatch', 'oodp', 'revalue', 'postpro', 'mi
 const manifest = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'assets/media/manifest.js'), 'utf8'), manifest);
 const media = manifest.window.V8_MEDIA_MAP;
+const evidence = JSON.parse(fs.readFileSync(path.join(site,'evidence-records.json'),'utf8'));
+const architectureCount = slug => evidence.projects.find(project=>project.id===slug).graphics?.blueprint?.nodes.length || 3;
 const results = [];
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4', '.svg': 'image/svg+xml' };
 const server = http.createServer((request, response) => {
@@ -52,7 +54,7 @@ const server = http.createServer((request, response) => {
           assert.equal(response.status(), 200);
           for (const heading of ['Problem', 'Solution', 'Implementation', 'Result', 'Engineering challenge', 'Trade-offs', 'Limitations & verification'])
             assert.equal(await page.getByRole('heading', { name: heading, exact: true }).count(), 1);
-          assert.equal(await page.locator('.cp-architecture li').count(), 3);
+          assert.equal(await page.locator('.cp-architecture li').count(), architectureCount(slug));
           assert.equal(await page.locator('.cp-gallery-open').count(), (media[slug] || []).filter(item => item.type === 'image').length);
           await page.locator('#cpCaptures').scrollIntoViewIfNeeded();
           for (const image of await page.locator('.cp-gallery img').all()) {
@@ -159,7 +161,7 @@ const server = http.createServer((request, response) => {
         await page.goto(`${origin}/projects/metro.html`);
         assert.equal(await page.locator('h1').innerText(), 'Metro Runner 3D');
         assert.match(await page.locator('#cpCaptures').innerText(), /Enable JavaScript/);
-        assert.equal(await page.locator('.cp-architecture li').count(), 3);
+        assert.equal(await page.locator('.cp-architecture li').count(), architectureCount('metro'));
       } finally { await page.close(); }
     });
     await test('opt-in live preview includes fallback and can be unloaded', async () => {

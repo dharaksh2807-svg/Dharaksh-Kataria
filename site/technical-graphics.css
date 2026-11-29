@@ -1,0 +1,83 @@
+/* Shared static figures and the existing case-media inspector. */
+.tg-figure { margin: 32px 0; color: #292722; scroll-margin-top: calc(var(--cp-chapters-height, 96px) + 24px); }
+.tg-heading { display: flex; align-items: center; gap: 20px; margin: 0 0 20px; }
+.tg-heading p { font: 12px/1.6 'DM Mono', monospace; color: #80512f; margin: 0; }
+.tg-heading span { display: block; font: 14px/1.7 'DM Sans', sans-serif; color: #615b51; }
+.tg-identity { flex: 0 0 64px; display: block; width: 64px; height: 64px; }
+.tg-scroll { width: 100%; overflow-x: auto; border: 1px solid #a69b87; background: #eee8dc; }
+.tg-scroll img { display: block; width: 100%; min-width: 760px; height: auto; }
+.tg-scroll > .tg-blueprint { display: block; width: 100%; min-width: 760px; height: auto; }
+.tg-motion-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.tg-motion-controls[hidden] { display: none; }
+.tg-motion-controls button { min-height: 44px; padding: 10px 14px; background: #eee8dc; color: #292722; border: 1px solid #80512f; font: 14px/1.5 'DM Sans', sans-serif; cursor: pointer; }
+.tg-motion-controls button:disabled { opacity: .65; cursor: default; }
+.tg-motion-controls button:focus-visible { outline: 3px solid #80512f; outline-offset: 4px; }
+.tg-motion-controls .tg-motion-status, .tg-flow-caption { font-size: 14px; line-height: 1.8; color: #615b51; }
+.tg-motion-status { flex-basis: 100%; margin: 0 !important; }
+.tg-motion-status:empty { display: none; }
+.tg-flow-signal { fill: #80512f; stroke: #eee8dc; stroke-width: 2; offset-rotate: 0deg; pointer-events: none; }
+.cp-rail { position: relative; }
+.cp-rail:before { content: ''; position: absolute; top: 0; left: 0; width: 36px; height: 1px; background: currentColor; }
+.cp-chapter-number { font-family: 'Instrument Serif', serif; font-size: 18px; line-height: 0; }
+html.motion-off .tg-blueprint [data-node-id], html.motion-off .tg-blueprint [data-flow-from], html.motion-off .cp-rail, html.motion-off .cp-media-head > span {
+  opacity: 1 !important; transform: none !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important;
+}
+html.motion-off .tg-flow-signal { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tg-blueprint [data-node-id], .tg-blueprint [data-flow-from], .cp-rail, .cp-media-head > span {
+    opacity: 1 !important; transform: none !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important;
+  }
+  .tg-flow-signal { display: none; }
+}
+.tg-scroll:focus-visible, .tg-actions :focus-visible { outline: 3px solid #80512f; outline-offset: 4px; }
+.tg-figure figcaption { margin: 16px 0; color: #615b51; font-size: 14px; line-height: 1.8; }
+.tg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 16px 0; }
+.tg-actions a, .tg-sources a, .tg-source { text-decoration: underline; text-underline-offset: 4px; font-size: 14px; line-height: 1.8; }
+.tg-actions a { display: inline-block; padding-block: 8px; }
+.tg-inspect { min-height: 44px; padding: 10px 16px; border: 1px solid #80512f; background: #eee8dc; color: #292722; cursor: pointer; font: 14px/1.5 'DM Sans', sans-serif; }
+.cp-architecture.tg-equivalent { display: block; padding-left: 24px; margin: 28px 0; list-style: decimal; }
+.tg-equivalent li { padding: 16px 0; border-top: 1px solid #b9b2a2; }
+.tg-equivalent li p { margin: 8px 0 0; font-size: 16px; }
+.tg-relationship { color: #615b51; font-size: 14px !important; }
+.tg-sources, .tg-deferred { font-size: 14px; line-height: 1.8; }
+.tg-chart { margin: 24px 0; min-width: 0; }
+.tg-chart[hidden], .tg-figure [hidden] { display: none; }
+.tg-chart table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 20px; scroll-margin-top: calc(var(--cp-chapters-height, 96px) + 24px); }
+.tg-chart caption { text-align: left; font-weight: 600; padding-bottom: 14px; }
+.tg-chart th, .tg-chart td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #a69b87; line-height: 1.6; }
+.tg-chart th { font-weight: 500; }
+.tg-chart td { font-variant-numeric: tabular-nums; }
+.tg-equivalent { scroll-margin-top: calc(var(--cp-chapters-height, 96px) + 24px); }
+.cp-benchmark.tg-figure { margin-top: 32px; }
+.cp-inspection-viewport { width: 100%; height: min(60dvh, 640px); overflow: auto; border: 1px solid #799481; margin: 16px 0; background: #eee8dc; touch-action: none; overscroll-behavior: contain; }
+.cp-inspection-stage { display: grid; place-items: center; width: max-content; min-width: 100%; min-height: 100%; }
+.cp-inspection-viewport .cp-lightbox-image { max-width: none; max-height: none; margin: 0; flex-shrink: 0; }
+.cp-inspection-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cp-inspection-tools[hidden], .cp-inspection-viewport[hidden] { display: none; }
+.cp-inspection-tools a { display: inline-block; padding: 10px 12px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.cp-inspection-tools output { font-size: 14px; min-width: 74px; text-align: center; }
+.cp-inspection-hint { font-size: 14px; line-height: 1.6; }
+.cp-lightbox.cp-inspecting { width: min(1400px, 96vw); }
+.cp-inspecting .cp-lightbox-controls { margin-top: 16px; }
+@media (max-width: 640px) {
+  .tg-chart .tg-scroll img { min-width: 0; }
+  .tg-chart th, .tg-chart td { font-size: 14px; padding-inline: 4px; }
+  .tg-heading { gap: 12px; }
+  .cp-inspection-viewport { height: 48dvh; }
+  .cp-inspection-tools button { padding: 10px; font-size: 13px; }
+}
+@media (forced-colors: active) {
+  .tg-inspect, .tg-scroll, .cp-inspection-viewport { border-color: CanvasText; }
+  .tg-actions :focus-visible, .tg-scroll:focus-visible { outline-color: Highlight; }
+}
+@media print {
+  .tg-scroll { overflow: visible; border: 0; }
+  .tg-scroll img { min-width: 0; width: 100%; }
+  .tg-scroll > .tg-blueprint { min-width: 0; width: 100%; }
+  .tg-inspect { display: none; }
+  .tg-motion-controls, .tg-flow-signal { display: none; }
+  .tg-blueprint [data-node-id], .tg-blueprint [data-flow-from], .cp-rail, .cp-media-head > span {
+    opacity: 1 !important; transform: none !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important;
+  }
+  .tg-chart, .tg-scroll { break-inside: avoid; }
+}

@@ -248,7 +248,7 @@ const server = http.createServer((req, res) => {
         await page.close();
       }
     });
-    await test("project navigation uses shared names and restores keyboard focus on Back", async () => {
+    await test("project navigation excludes unsuitable visual sharing and restores keyboard focus on Back", async () => {
       const page = await pageFor();
       try {
         await page.addInitScript(() => {
@@ -270,12 +270,12 @@ const server = http.createServer((req, res) => {
         const name = await card.locator(".project-visual").evaluate(
           (node) => getComputedStyle(node).viewTransitionName
         );
-        assert.equal(name, "project-srmedu");
+        assert.equal(name, "none");
         await card.locator(".project-case-open").click();
         await page.waitForURL("**/projects/srmedu.html");
 
-        // Navigation and the matching names are required on every browser,
-        // regardless of whether it exposes or plays a native transition.
+        // A screenshot and a conceptual canvas retain independent visual identities.
+        // The technical-motion suite verifies eligible matching hero headings.
         assert.equal(
           await page.locator("#cpHeroArt").evaluate(
             (node) => getComputedStyle(node).viewTransitionName
@@ -284,7 +284,7 @@ const server = http.createServer((req, res) => {
         assert.equal(
           await page.locator(".cp-hero h1").evaluate(
             (node) => getComputedStyle(node).viewTransitionName
-          ), "project-title-srmedu"
+          ), "none"
         );
 
         // Native cross-document transitions are progressive enhancement.
@@ -373,7 +373,24 @@ const server = http.createServer((req, res) => {
     await test("Legacy project artwork still draws SVG paths with scroll progress", async () => {
       const page = await pageFor();
       try {
-        // Project records predating screenshot metadata retain the system artwork.
+        // Older records must generate matching initial HTML as well as runtime data.
+        const legacyCards = await page.locator('#projectsGrid').evaluate(grid =>
+          PORTFOLIO.projects.map(project => {
+            const legacy = {...project};
+            delete legacy.preview;
+            const card = grid.querySelector(`[data-project="${project.id}"]`).cloneNode(false);
+            card.innerHTML = PORTFOLIO_RENDER.projectCard(legacy);
+            return card.outerHTML;
+          }).join('\n')
+        );
+        await page.route(url => ['/', '/index.html'].includes(new URL(url).pathname), async route => {
+          const response = await route.fetch();
+          const body = (await response.text()).replace(
+            /<!-- GENERATED PROJECTS START -->[\s\S]*?<!-- GENERATED PROJECTS END -->/,
+            () => `<!-- GENERATED PROJECTS START -->${legacyCards}<!-- GENERATED PROJECTS END -->`
+          );
+          await route.fulfill({response, body});
+        });
         await page.route(/\/projects\.js(?:\?.*)?$/, async route => {
           const response = await route.fetch();
           const body = (await response.text()).replace(/preview: \{[^}]+\}, /g, "");
