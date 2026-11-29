@@ -5,7 +5,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;',
 const href = url => url?.startsWith('assets/') ? '../' + url : url;
 const plain = html => html.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
 function tools(id, title) {
-  return `<span class="cp-section-tools" data-section-link="${escape(id)}" data-section-label="${escape(title)}"><a href="#${escape(id)}" aria-label="Link to ${escape(title)} section">Section link</a></span>`;
+  return `<span class="cp-section-tools" data-section-link="${escape(id)}" data-section-label="${escape(title)}"><a href="#${escape(id)}" aria-label="Section link — ${escape(title)}">Section link</a></span>`;
 }
 function provenance(project, kinds) {
   return `<details class="cp-provenance" id="cp-provenance"><summary>Sources &amp; measurement details <span>${escape(kinds[project.records[0].kind])}</span></summary>

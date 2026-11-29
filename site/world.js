@@ -192,7 +192,7 @@ sectors.forEach((sector,index)=>{
   button.type='button';
   button.className='world-marker';
   button.innerHTML=`<i></i><span>0${index+1} ${sector.label.toUpperCase()}</span>`;
-  button.setAttribute('aria-label','Focus '+sector.label+' district');
+  button.setAttribute('aria-label','0'+(index+1)+' '+sector.label+' — focus district');
   button.addEventListener('click',()=>select(index));
   button.addEventListener('focus',()=>setTour(false));
   button.addEventListener('blur',()=>requestFrame());

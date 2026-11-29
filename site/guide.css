@@ -235,7 +235,7 @@
   #kioGuide.kio-peek[data-view="project"] .kio-secondary-actions { margin-top: 4px; }
 }
 @media (min-width: 761px) and (min-height: 481px) {
-  #kioGuide.kio-peek .kio-panel { height: 428px; }
+  #kioGuide.kio-peek .kio-panel { height: 440px; }
   #kioGuide.kio-peek .kio-panel-scroll { position: relative; }
   #kioGuide.kio-peek .kio-character-hero { position: absolute; left: 8px; top: 18px; width: 104px; height: 128px; padding: 0; display: block; }
   #kioGuide.kio-peek .kio-character-slot, #kioGuide.kio-peek .kio-launch { height: 128px; }

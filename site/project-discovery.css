@@ -83,3 +83,5 @@
 
 .directory-filter-details{margin-top:16px}.directory-filter-details>summary{cursor:pointer;min-height:44px;padding-block:12px;font:11px/1.8 var(--font-mono);color:#526459}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(forced-colors:active){body,body *{color:CanvasText!important;border-color:CanvasText!important;text-shadow:none!important}body a{color:LinkText!important}body button,body input,body select{color:ButtonText!important;background:ButtonFace!important}body :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}}

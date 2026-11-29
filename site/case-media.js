@@ -284,7 +284,7 @@
     figures.forEach((item,index)=>{
       const button=element('button','tg-inspect','Inspect figure');
       button.type='button';button.setAttribute('aria-haspopup','dialog');
-      button.setAttribute('aria-label','Inspect '+item.alt);
+      button.setAttribute('aria-label','Inspect figure — '+item.alt);
       button.addEventListener('click',()=>{
         opener=button;inspecting=true;viewing=figures;show(index);
         dialog.showModal();fit();close.focus();

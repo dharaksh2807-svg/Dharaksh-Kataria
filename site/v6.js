@@ -28,7 +28,7 @@
   const semesters=[20,10,16,14,4,3];
   const grid=$('#proofSubjectGrid'), bars=$('#proofSubjectBars'), choices=$('#proofSemesterChoices');
   semesters.forEach((n,i)=>{
-    const btn=document.createElement('button');btn.type='button';btn.textContent=String(i+1).padStart(2,'0');btn.setAttribute('aria-label',`Semester ${i+1}: ${n} subjects`);btn.dataset.semester=String(i);choices.append(btn);
+    const btn=document.createElement('button');btn.type='button';btn.textContent=String(i+1).padStart(2,'0');btn.setAttribute('aria-label',`${String(i+1).padStart(2,'0')} — Semester ${i+1}: ${n} subjects`);btn.dataset.semester=String(i);choices.append(btn);
     const bar=document.createElement('span');bar.dataset.sem=String(i+1);bar.style.height=`${Math.round(n/20*100)}%`;bars.append(bar);
   });
   for(let i=0;i<67;i++){const span=document.createElement('i');span.dataset.semester=String(semesters.findIndex((_,j)=>i<semesters.slice(0,j+1).reduce((a,b)=>a+b,0)));grid.append(span)}

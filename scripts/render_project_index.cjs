@@ -20,7 +20,7 @@ function graph(model) {
 module.exports = function projectIndex(model,kinds) {
   const {projects,capabilities}=model;
   const evidenceKinds=[...new Set(projects.flatMap(project=>project.evidence))].sort();
-  return `<header class="directory-header"><a class="directory-mark" href="index.html" aria-label="Dharaksh Kataria — full portfolio">D/K</a><nav aria-label="Portfolio editions"><a href="profile.html">Recruiter profile</a><a href="index.html">Full cinematic portfolio ↗</a></nav></header>
+  return `<header class="directory-header"><a class="directory-mark" href="index.html" aria-label="D/K — Dharaksh Kataria full portfolio">D/K</a><nav aria-label="Portfolio editions"><a href="profile.html">Recruiter profile</a><a href="index.html">Full cinematic portfolio ↗</a></nav></header>
   <main id="directory">
     <div class="directory-intro"><p class="directory-kicker">PROJECT RECORDS / TECHNICAL CONNECTIONS</p><h1>Project <em>index.</em></h1><p>Explore the builds, research and prototypes through their technologies, engineering context and available evidence.</p><a href="#technical-dna">Explore Technical DNA ↓</a></div>
     <p class="directory-fallback">All ${projects.length} project records are available below. Browser Find can locate titles and technologies. JavaScript enables combined filters and shareable filter state.</p>
