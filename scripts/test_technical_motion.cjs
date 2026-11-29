@@ -14,7 +14,12 @@ async function pageFor(browser,options={}) {
     if(page.interruptingTransition && knownCancellation) page.transitionCancellations.push({url:page.url(),name:error.name,message:error.message});
     else page.errors.push(error.message);
   });
-  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+  await page.route('**/*',async route=>{
+    if(!route.request().url().startsWith(origin))return route.abort();
+    // Exercise reveal before an external motion sheet can supply the opt-in or overrides.
+    if(new URL(route.request().url()).pathname.endsWith('/motion-system.css'))await new Promise(resolve=>setTimeout(resolve,150));
+    return route.continue();
+  });
   return page;
 }
 async function ready(page) {
@@ -38,7 +43,9 @@ async function stableDiagram(page) {
     try{
       const page=await pageFor(browser);
       await page.addInitScript(()=>{
-        window.motionAudit={reveals:[],animationCalls:[]};
+        window.motionAudit={reveals:[],revealSettled:false,animationCalls:[]};
+        // BFCache restores this object. Discard observations from the previous visit.
+        addEventListener('pagehide',()=>{motionAudit.reveals=[];motionAudit.revealSettled=false;});
         const animate=Element.prototype.animate;
         Element.prototype.animate=function(frames,timing){
           if(this.closest?.('.tg-blueprint')||this.matches?.('.cp-rail,.cp-media-head>span'))window.motionAudit.animationCalls.push({node:this.dataset.nodeId,edge:this.dataset.flowFrom,marker:this.matches('.cp-rail,.cp-media-head>span')?this.textContent:null,duration:timing.duration,delay:timing.delay||0});
@@ -46,10 +53,10 @@ async function stableDiagram(page) {
         };
         addEventListener('pagereveal',event=>{
           const reveals=window.motionAudit.reveals=[];
-          if(!event.viewTransition){reveals.push({result:'unsupported-or-no-transition'});return;}
+          if(!event.viewTransition){reveals.push({result:'unsupported-or-no-transition'});motionAudit.revealSettled=true;return;}
           event.viewTransition.ready.then(()=>{
             reveals.push({result:'ready',names:[...document.querySelectorAll('[style]')].filter(node=>node.style.viewTransitionName&&getComputedStyle(node).viewTransitionName!=='none').map(node=>node.style.viewTransitionName),animations:document.getAnimations().filter(animation=>animation.effect?.pseudoElement).map(animation=>({pseudo:animation.effect.pseudoElement,duration:animation.effect.getTiming().duration}))});
-          },()=>reveals.push({result:'skipped'}));
+          },()=>reveals.push({result:'skipped'})).then(()=>{motionAudit.revealSettled=true;});
         });
       });
       await page.goto(origin+'/projects/kv.html#cp-architecture-flow');
@@ -157,11 +164,12 @@ async function stableDiagram(page) {
       page.interruptingTransition=true;
       await page.goForward();await page.waitForURL('**/projects/kv.html');
       await page.goBack();await page.waitForFunction(()=>document.activeElement?.classList.contains('project-visual'));
+      page.interruptingTransition=false;
       await page.locator('#projectsGrid [data-project="kv"] .project-case-open').scrollIntoViewIfNeeded();
       assert((await page.locator('#projectsGrid [data-project="kv"] .project-title').boundingBox()).y<0);
       await page.locator('#projectsGrid [data-project="kv"] .project-case-open').click();
       await page.waitForURL('**/projects/kv.html');await page.waitForFunction(()=>window.portfolioMotion);
-      await page.waitForTimeout(100);
+      if(await page.evaluate(()=> 'onpagereveal' in window))await page.waitForFunction(()=>motionAudit.revealSettled);
       const unpaired=await page.evaluate(()=>motionAudit.reveals);
       assert(unpaired.every(record=>record.result!=='ready'||record.names.length===0),'Off-screen source headings retain ordinary navigation');
       await page.goBack();await page.waitForFunction(()=>document.activeElement?.classList.contains('project-case-open'));
@@ -230,6 +238,6 @@ async function stableDiagram(page) {
     }
   }finally{await browser.close();}
   checks.push('Policy/controller load failure, URL Motion OFF and document visibility preserve static content and bounded animation work');
-  fs.writeFileSync(out+'/report.json',JSON.stringify({checks,engines,limitations:['Visibility lifecycle uses a controlled document-hidden event fixture.','Native transition eligibility requires a visible matching heading at both ends. Screenshot-to-conceptual-hero morphing is excluded.','Chromium can report InvalidStateError when a native transition is deliberately interrupted. The same cancellation reproduces on approved HEAD, and only that stress phase classifies it separately.','Physical-device and screen-reader review remain owner checks.']},null,2)+'\n');
+  fs.writeFileSync(out+'/report.json',JSON.stringify({checks,engines,limitations:['Visibility lifecycle uses a controlled document-hidden event fixture.','Native transition eligibility requires a visible matching heading at both ends. Screenshot-to-conceptual-hero morphing is excluded.','Deliberately interrupted native transitions are recorded separately during the explicit history stress phase. Ordinary navigation retains a strict unexpected-error assertion, including delayed motion stylesheet loading.','Physical-device and screen-reader review remain owner checks.']},null,2)+'\n');
   console.log(JSON.stringify({checks,engines},null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;});
