@@ -7,7 +7,7 @@
   const forced = matchMedia('(forced-colors: active)');
   if (!window.PointerEvent || !Element.prototype.animate || !CSS.supports('cursor', 'none') || getComputedStyle(root).getPropertyValue('--signature-input-ready').trim() !== '1') return;
   const urlMotionOff = new URLSearchParams(location.search).get('motion') === 'off';
-  const excluded = '.intro,#nameOpening,#journeySticky,#universe,#dimensions,#prooflab,#signalStage,canvas,#kioGuide,.project-xray,dialog,[role="dialog"],[role="slider"],[role="combobox"],[draggable="true"],input,textarea,select,[contenteditable],summary,iframe,video,audio';
+  const excluded = '.intro,#nameOpening,#journeySticky,#universe,#dimensions,#prooflab,#signalStage,canvas,#kioGuide,.project-xray,.cp-annotated-frame,dialog,[role="dialog"],[role="slider"],[role="combobox"],[draggable="true"],input,textarea,select,[contenteditable],summary,iframe,video,audio';
   const controls = 'a[href],button,[role="button"],.project-visual';
   const existingPulse = '.hero-action,.rift-mode,.filter-button,.project-case-open,.nav-availability,.copy-button';
   const modal = 'dialog[open],#caseOverlay:not([hidden]),#commandPalette:not([hidden]),#mobileMenu:not([hidden])';
@@ -169,44 +169,15 @@
   }
   // CSS object-position percentages resolve against the spare space, which
   // is negative for cover. Unsupported math falls back to the VIEW indicator.
-  function imagePosition(position, spareX, spareY) {
-    let tokens = position.match(/calc\([^)]*\)|\S+/g) || [];
-    if (tokens.length === 1) tokens.push('50%');
-    if (tokens.length === 2 && /^(top|bottom)$/.test(tokens[0])) tokens.reverse();
-    const resolve = (token, spare) => {
-      const keywords = { left: 0, top: 0, center: .5, right: 1, bottom: 1 };
-      if (token in keywords) return keywords[token] * spare;
-      const expression = token.replace(/^calc\((.*)\)$/, '$1').replace(/\s+/g, '');
-      if (!/^[+-]?[\d.]+(?:px|%)(?:[+-][\d.]+(?:px|%))*$/.test(expression)) return NaN;
-      return [...expression.matchAll(/([+-]?[\d.]+)(px|%)/g)].reduce((sum, match) => sum + Number(match[1]) * (match[2] === '%' ? spare / 100 : 1), 0);
-    };
-    if (tokens.length === 2) return [resolve(tokens[0], spareX), resolve(tokens[1], spareY)];
-    const offsets = [spareX / 2, spareY / 2];
-    for (let i = 0; i < tokens.length; i++) {
-      const edge = tokens[i];
-      const axis = /^(left|right)$/.test(edge) ? 0 : /^(top|bottom)$/.test(edge) ? 1 : -1;
-      if (axis < 0) return [NaN, NaN];
-      const spare = axis === 0 ? spareX : spareY;
-      let offset = 0;
-      if (tokens[i + 1] && !/^(left|right|top|bottom|center)$/.test(tokens[i + 1])) offset = resolve(tokens[++i], spare);
-      offsets[axis] = /^(right|bottom)$/.test(edge) ? spare - offset : offset;
-    }
-    return offsets;
-  }
   function measureOptics(image) {
     const visual = image.closest('.project-visual');
     visual.classList.add('signature-optical-active');
     const box = image.getBoundingClientRect();
     const clip = visual.getBoundingClientRect();
     const style = getComputedStyle(image);
-    const fit = style.objectFit;
-    const ratios = [box.width / image.naturalWidth, box.height / image.naturalHeight];
-    let scale = 1;
-    if (fit === 'cover') scale = Math.max(...ratios);
-    else if (fit === 'contain' || fit === 'scale-down') scale = Math.min(...ratios, fit === 'scale-down' ? 1 : Infinity);
-    const width = fit === 'fill' ? box.width : image.naturalWidth * scale;
-    const height = fit === 'fill' ? box.height : image.naturalHeight * scale;
-    const [offsetX, offsetY] = imagePosition(style.objectPosition, box.width - width, box.height - height);
+    const object = window.portfolioImageGeometry?.objectRect(box.width,box.height,image.naturalWidth,image.naturalHeight,style.objectFit,style.objectPosition);
+    if (!object) return null;
+    const {offsetX,offsetY,width,height} = object;
     const left = box.left + offsetX;
     const top = box.top + offsetY;
     const headerBottom = document.getElementById('siteHeader')?.getBoundingClientRect().bottom || 0;

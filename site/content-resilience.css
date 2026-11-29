@@ -1,0 +1,30 @@
+/* Static HTML is readable until optional controllers successfully enhance it. */
+.content-fallback-links {
+  position: relative;
+  z-index: 201;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 26px;
+  background: var(--paper, #eee8dc);
+  color: var(--ink, #292722);
+}
+html.content-enhanced:not(.content-fallback) .content-fallback-links { display: none; }
+html:not(.content-enhanced) .reveal,
+html.content-fallback .reveal { opacity: 1; transform: none; }
+html:not(.js-active) .rift-home .intro,
+html.content-fallback .rift-home .intro { display: none; }
+html:not(.js-active) .rift-home #work,
+html.content-fallback .rift-home #work {
+  margin-top: 0;
+  visibility: visible;
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+html:not(.js-active) .rift-home #work > .wrap,
+html.content-fallback .rift-home #work > .wrap { transform: none; }
+html:not(.content-enhanced) :is(.filter-row, .archive-toolbar, #allProjectsButton, .xray-toolbar, .xray-node),
+html.content-fallback :is(.filter-row, .archive-toolbar, #allProjectsButton) { display: none; }
+/* The component map's labels remain useful without its interactive buttons. */
+html:not(.content-enhanced) .xray-node { display: block; pointer-events: none; }

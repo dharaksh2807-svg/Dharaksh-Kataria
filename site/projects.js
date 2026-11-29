@@ -4,10 +4,10 @@ window.PORTFOLIO = {
     {
       id: 'srmedu',
       systemFlow: { layout: 'branches', nodes: [
-        { name: 'Study interface', layer: 'Vanilla JavaScript', detail: 'The modular academic workspace brings the subject catalogue, exam intelligence and study tools together.', connects: [1, 2, 3] },
-        { name: 'Offline access', layer: 'PWA caching', detail: 'Offline-first caching reduces network dependence for eligible study content. Online tools still require their configured services.', connects: [] },
-        { name: 'Accounts & progress', layer: 'Firebase Auth / Firestore', detail: 'Firebase modules support authentication and account-linked progress. Cloud features can vary by production rollout.', connects: [] },
-        { name: 'Documents & tutor', layer: 'Drive / BYOK providers', detail: 'Cloud document integration and a subject-aware, multi-model tutor extend the study workspace. These integrations depend on configured external services.', connects: [] }
+        { id: 'study-interface', name: 'Study interface', layer: 'Vanilla JavaScript', detail: 'The modular academic workspace brings the subject catalogue, exam intelligence and study tools together.', connects: [1, 2, 3] },
+        { id: 'offline-access', name: 'Offline access', layer: 'PWA caching', detail: 'Offline-first caching reduces network dependence for eligible study content. Online tools still require their configured services.', connects: [] },
+        { id: 'accounts-progress', name: 'Accounts & progress', layer: 'Firebase Auth / Firestore', detail: 'Firebase modules support authentication and account-linked progress. Cloud features can vary by production rollout.', connects: [] },
+        { id: 'documents-tutor', name: 'Documents & tutor', layer: 'Drive / BYOK providers', detail: 'Cloud document integration and a subject-aware, multi-model tutor extend the study workspace. These integrations depend on configured external services.', connects: [] }
       ] },
       decision: "Offline content access reduces network dependence. Account, document and tutor features still depend on their configured services.",
       preview: { src: 'assets/media/srmedu-dashboard-provided-20261121.jpg', alt: 'SRM Smart Study Hub dashboard showing the semester catalogue and study tools', label: 'OWNER-SUPPLIED DASHBOARD · 21 NOV 2026', width: 1024, height: 666 }, num: '01', title: 'SRM Smart Study Hub', short: 'Course resources, exam intelligence and study tools in one academic workspace.',
@@ -23,8 +23,8 @@ window.PORTFOLIO = {
         kind: 'owner-analytics', label: 'Owner-reported analytics',
         period: '2 Oct–10 Nov 2026', scope: 'GA4 figures reported in the résumé.',
         metrics: [
-          { value: '802', label: 'active users' },
-          { value: '7,853', label: 'events' }
+          { id: 'active-users', value: '802', label: 'active users' },
+          { id: 'events', value: '7,853', label: 'events' }
         ],
         limitation: 'Owner-reported figures. Raw analytics exports are unavailable in this portfolio.',
         source: { label: 'Résumé · analytics record', href: 'assets/Dharaksh_Kataria_Resume.pdf#page=1' }
@@ -40,10 +40,10 @@ window.PORTFOLIO = {
     {
       id: 'kv',
       systemFlow: { layout: 'pipeline', nodes: [
-        { name: 'Model & context', layer: 'Qwen2.5-1.5B', detail: 'PyTorch and Hugging Face Transformers provide the model used in the documented long-context experiments.', connects: [1] },
-        { name: 'Select retained states', layer: 'Observation-guided retention', detail: 'Record-aware selection is compared against sliding-window, StreamingLLM-style and static H2O-style baselines.', connects: [2] },
-        { name: 'Decode within budget', layer: 'KV budget / absolute RoPE', detail: 'Exact post-decode KV budget enforcement and absolute RoPE positions address decoding correctness.', connects: [3] },
-        { name: 'Evaluate & compare', validation: true, layer: 'Reproducible artifacts', detail: 'Reproducible seeds and independently checked benchmark artifacts support the corrected 60-question experiment. General reliability remains unestablished.', connects: [] }
+        { id: 'model-context', name: 'Model & context', layer: 'Qwen2.5-1.5B', detail: 'PyTorch and Hugging Face Transformers provide the model used in the documented long-context experiments.', connects: [1] },
+        { id: 'retained-states', name: 'Select retained states', layer: 'Observation-guided retention', detail: 'Record-aware selection is compared against sliding-window, StreamingLLM-style and static H2O-style baselines.', connects: [2] },
+        { id: 'decode-budget', name: 'Decode within budget', layer: 'KV budget / absolute RoPE', detail: 'Exact post-decode KV budget enforcement and absolute RoPE positions address decoding correctness.', connects: [3] },
+        { id: 'evaluation', name: 'Evaluate & compare', validation: true, layer: 'Reproducible artifacts', detail: 'Reproducible seeds and independently checked benchmark artifacts support the corrected 60-question experiment. General reliability remains unestablished.', connects: [] }
       ] },
       decision: "Retaining fewer KV states lowers retained-cache size. The documented recall difference and unresolved consistency issues constrain the result.",
       num: '02', title: 'Less memory. More context.', short: 'Researching KV-cache compression for long-context LLMs.',
@@ -59,8 +59,8 @@ window.PORTFOLIO = {
         period: 'Report dated 31 Oct 2026',
         scope: 'V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.',
         metrics: [
-          { value: '42.53 → 7.11 MiB', label: 'mean retained KV · full → compressed' },
-          { value: '83.3% → 80.0%', label: 'all-facts recall · full → compressed' }
+          { id: 'retained-kv-memory', value: '42.53 → 7.11 MiB', label: 'mean retained KV · full → compressed' },
+          { id: 'all-facts-recall', value: '83.3% → 80.0%', label: 'all-facts recall · full → compressed' }
         ],
         limitation: 'The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.',
         source: { label: 'Phase 3 report · V2 results', href: 'https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails' }
@@ -76,10 +76,10 @@ window.PORTFOLIO = {
     {
       id: 'projectmatch',
       systemFlow: { layout: 'pipeline', nodes: [
-        { name: 'Collaboration UI', layer: 'Next.js / TypeScript', detail: 'Project and skill profiles, role applications and messaging form the collaboration interface.', connects: [1] },
-        { name: 'Application workflows', layer: 'NextAuth / weighted matching', detail: 'Authenticated workflows coordinate weighted compatibility, recruitment, messaging and configurable AI provider calls.', connects: [2] },
-        { name: 'Relational persistence', layer: 'Prisma / PostgreSQL', detail: 'The repository confirms 28 Prisma schema models for the project’s relational data.', connects: [3] },
-        { name: 'Test infrastructure', validation: true, layer: 'Vitest / Playwright', detail: 'The documented test stack covers application behavior. Performance and ranking claims still depend on their test or organizer evidence.', connects: [] }
+        { id: 'collaboration-ui', name: 'Collaboration UI', layer: 'Next.js / TypeScript', detail: 'Project and skill profiles, role applications and messaging form the collaboration interface.', connects: [1] },
+        { id: 'application-workflows', name: 'Application workflows', layer: 'NextAuth / weighted matching', detail: 'Authenticated workflows coordinate weighted compatibility, recruitment, messaging and configurable AI provider calls.', connects: [2] },
+        { id: 'relational-persistence', name: 'Relational persistence', layer: 'Prisma / PostgreSQL', detail: 'The repository confirms 28 Prisma schema models for the project’s relational data.', connects: [3] },
+        { id: 'test-infrastructure', name: 'Test infrastructure', validation: true, layer: 'Vitest / Playwright', detail: 'The documented test stack covers application behavior. Performance and ranking claims still depend on their test or organizer evidence.', connects: [] }
       ] },
       decision: "Weighted compatibility makes ranking explicit. Its usefulness still needs evaluation with real teams and configured provider services.",
       preview: { src: 'assets/media/projectmatch-capture-01.webp', alt: 'ProjectMatch public collaboration platform', label: 'PUBLIC INTERFACE · 19 NOV 2026', width: 1280, height: 800 }, num: '03', title: 'ProjectMatch', short: 'Skills-based team matching and project collaboration.',
@@ -93,7 +93,7 @@ window.PORTFOLIO = {
       impact: {
         kind: 'repository-structure', label: 'Repository-supported engineering',
         period: 'Repository revision · 24 Oct 2026 UTC', scope: 'Model declarations counted in prisma/schema.prisma.',
-        metrics: [{ value: '28', label: 'Prisma model declarations' }],
+        metrics: [{ id: 'prisma-models', value: '28', label: 'Prisma model declarations' }],
         limitation: 'Schema scope is documented. Ranking quality and performance claims require separate evidence.',
         source: { label: 'Prisma schema · pinned revision', href: 'https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/prisma/schema.prisma' }
       },
@@ -107,10 +107,10 @@ window.PORTFOLIO = {
     {
       id: 'metro',
       systemFlow: { layout: 'pipeline', nodes: [
-        { name: 'Generated track', layer: 'Procedural generation', detail: 'Procedural tracks and obstacles create the runner’s changing environment.', connects: [1] },
-        { name: 'Movement & collision', layer: 'TypeScript / game systems', detail: 'Three-lane movement, train-roof traversal and collisions must stay synchronized as the game speeds up.', connects: [2] },
-        { name: 'World & feedback', layer: 'Three.js / WebGL / Web Audio', detail: 'Real-time rendering and audio present the dynamic world, collectibles and powers.', connects: [3] },
-        { name: 'Gameplay regression', validation: true, layer: 'Tests in development', detail: 'Automated gameplay regression tests are in development. Solvability and collision behavior need evidence across generated sequences.', connects: [] }
+        { id: 'generated-track', name: 'Generated track', layer: 'Procedural generation', detail: 'Procedural tracks and obstacles create the runner’s changing environment.', connects: [1] },
+        { id: 'movement-collision', name: 'Movement & collision', layer: 'TypeScript / game systems', detail: 'Three-lane movement, train-roof traversal and collisions must stay synchronized as the game speeds up.', connects: [2] },
+        { id: 'world-feedback', name: 'World & feedback', layer: 'Three.js / WebGL / Web Audio', detail: 'Real-time rendering and audio present the dynamic world, collectibles and powers.', connects: [3] },
+        { id: 'gameplay-regression', name: 'Gameplay regression', validation: true, layer: 'Tests in development', detail: 'Automated gameplay regression tests are in development. Solvability and collision behavior need evidence across generated sequences.', connects: [] }
       ] },
       decision: "Procedural generation creates variety. Solvability and collision behavior need gameplay regression evidence across generated sequences.",
       num: '04', title: 'Metro Runner 3D', short: 'An endless runner built from geometry, systems and timing.',
@@ -129,10 +129,10 @@ window.PORTFOLIO = {
     {
       id: 'oodp',
       systemFlow: { layout: 'branches', nodes: [
-        { name: 'Learning interface', layer: 'HTML / CSS / JavaScript', detail: 'An interactive learning site organizes five teaching units, 30+ topics and 100+ code examples.', connects: [1, 2, 3] },
-        { name: 'Runtime explanations', layer: 'Visual learning models', detail: 'Visual explanations and dry runs cover memory behavior, dispatch, exception flow, pitfalls and practice.', connects: [] },
-        { name: 'Run C++ examples', layer: 'Embedded execution', detail: 'Embedded C++ execution supports experimentation with examples. Compiler integration introduces an external service dependency.', connects: [] },
-        { name: 'Revision & assistance', layer: 'Study workflows / AI support', detail: 'Revision workflows and AI support complement the teaching material. AI integration depends on its external services.', connects: [] }
+        { id: 'learning-interface', name: 'Learning interface', layer: 'HTML / CSS / JavaScript', detail: 'An interactive learning site organizes five teaching units, 30+ topics and 100+ code examples.', connects: [1, 2, 3] },
+        { id: 'runtime-explanations', name: 'Runtime explanations', layer: 'Visual learning models', detail: 'Visual explanations and dry runs cover memory behavior, dispatch, exception flow, pitfalls and practice.', connects: [] },
+        { id: 'cpp-execution', name: 'Run C++ examples', layer: 'Embedded execution', detail: 'Embedded C++ execution supports experimentation with examples. Compiler integration introduces an external service dependency.', connects: [] },
+        { id: 'revision-assistance', name: 'Revision & assistance', layer: 'Study workflows / AI support', detail: 'Revision workflows and AI support complement the teaching material. AI integration depends on its external services.', connects: [] }
       ] },
       decision: "Embedded execution supports experimentation. External compiler and AI integrations introduce service dependencies.",
       preview: { src: 'assets/media/oodp-capture-01.webp', alt: 'OODP Mastery public learning interface', label: 'PUBLIC INTERFACE · 19 NOV 2026', width: 1280, height: 800 }, num: '05', title: 'OODP Mastery', short: 'C++ learning through explanations, runtime models and executable examples.',
@@ -147,8 +147,8 @@ window.PORTFOLIO = {
         kind: 'owner-analytics', label: 'Owner-reported analytics',
         period: '1–28 May 2026', scope: 'GA4 figures reported in the résumé.',
         metrics: [
-          { value: '2,765', label: 'active users' },
-          { value: '71,726', label: 'events' }
+          { id: 'active-users', value: '2,765', label: 'active users' },
+          { id: 'events', value: '71,726', label: 'events' }
         ],
         limitation: 'Owner-reported figures. Raw analytics exports are unavailable in this portfolio.',
         source: { label: 'Résumé · analytics record', href: 'assets/Dharaksh_Kataria_Resume.pdf#page=1' }
@@ -164,10 +164,10 @@ window.PORTFOLIO = {
     {
       id: 'fairshift',
       systemFlow: { layout: 'pipeline', nodes: [
-        { name: 'Worker & employer', layer: 'Next.js dashboards', detail: 'Separate dashboards expose attendance transitions, wage discrepancies and structured disputes.', connects: [1] },
-        { name: 'Authorized records', layer: 'Supabase / PostgreSQL RLS', detail: 'Row-level security centralizes access constraints around the prototype’s database records.', connects: [2] },
-        { name: 'Transactional pay rules', layer: 'SQL / integer-paise arithmetic', detail: 'Transactional SQL functions and integer-paise arithmetic support sector-specific pay calculations.', connects: [3] },
-        { name: 'Focused validation', validation: true, layer: 'App / SQL audit', detail: 'The repository pre-submission audit records 62 passing focused app/SQL tests. Production readiness remains unverified.', connects: [] }
+        { id: 'worker-employer', name: 'Worker & employer', layer: 'Next.js dashboards', detail: 'Separate dashboards expose attendance transitions, wage discrepancies and structured disputes.', connects: [1] },
+        { id: 'authorized-records', name: 'Authorized records', layer: 'Supabase / PostgreSQL RLS', detail: 'Row-level security centralizes access constraints around the prototype’s database records.', connects: [2] },
+        { id: 'pay-rules', name: 'Transactional pay rules', layer: 'SQL / integer-paise arithmetic', detail: 'Transactional SQL functions and integer-paise arithmetic support sector-specific pay calculations.', connects: [3] },
+        { id: 'focused-validation', name: 'Focused validation', validation: true, layer: 'App / SQL audit', detail: 'The repository pre-submission audit records 62 passing focused app/SQL tests. Production readiness remains unverified.', connects: [] }
       ] },
       decision: "Database transactions and row-level security centralize correctness constraints. The documented local tests leave production readiness unverified.",
       num: '06', title: 'FairShift', short: 'Making work hours, wages and disputes easier to understand.',
@@ -181,7 +181,7 @@ window.PORTFOLIO = {
       impact: {
         kind: 'repository-audit', label: 'Repository audit · prototype',
         period: 'Audit dated 27 Oct 2026', scope: 'Focused local app/SQL suite · PGlite Auth shim · 0 failed.',
-        metrics: [{ value: '62 passed · 1 skipped', label: 'local app/SQL tests' }],
+        metrics: [{ id: 'app-sql-tests', value: '62 passed · 1 skipped', label: 'local app/SQL tests' }],
         limitation: 'Repository-reported run. Real Supabase preflight failed. Production readiness remains unverified.',
         source: { label: 'Pre-submission audit · exact checks', href: 'https://github.com/dharaksh2807-svg/hackathon/blob/7b0cceb2b361af7b69f494ba9b473546ca41de1d/docs/AUDIT_REPORT.md' }
       },

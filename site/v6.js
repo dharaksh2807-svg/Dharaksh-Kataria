@@ -19,6 +19,7 @@
   tabs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.proof)));
   const tabbar=$('.proof-tabbar');
   tabbar.addEventListener('keydown',e=>{
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey) return;
     const i=tabOrder.indexOf(active);
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(tabOrder[(i+(e.key==='ArrowRight'?1:-1)+3)%3],true)}
     else if(e.key==='Home'){e.preventDefault();select('study',true)}

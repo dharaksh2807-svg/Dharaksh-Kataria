@@ -11,121 +11,20 @@
   let toastTimeout = null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function artFor(type) {
-    switch (type) {
-      case 'study': return `<div class="visual-content"><div class="study-dashboard" aria-hidden="true"><aside class="study-sidebar"><div class="study-side-logo">SMART / STUDY</div><div class="study-side-item active">⌑ OVERVIEW</div><div class="study-side-item">≋ SUBJECTS</div><div class="study-side-item">⌗ PYQ ANALYTICS</div><div class="study-side-item">⌁ FORMULAS</div></aside><div class="study-main"><div class="study-header"><span>ACADEMIC INTELLIGENCE / 2026</span><i></i></div><h4>Know what matters.</h4><div class="study-sub">TOPIC FREQUENCY — CONCEPT DIAGRAM</div><div class="study-chart">${[44,72,90,56,84,68,97,50].map((h,i)=>`<span style="height:${h}%;animation-delay:${i*.08}s"></span>`).join('')}</div><div class="study-stats"><div><strong>67</strong>SUBJECTS</div><div><strong>06</strong>SEMESTERS</div><div><strong>AI</strong>STUDY TOOLS</div></div></div></div><div class="study-floating">STUDY SIGNAL<strong>↑</strong></div></div>`;
-      case 'kv': return `<div class="visual-content"><div class="kv-art"><div class="kv-title">Context has<br><i>a memory cost.</i></div><div class="kv-labels"><span>FULL CONTEXT</span><span>MORE RETAINED STATE</span></div><div class="kv-cells">${Array.from({length:20},(_,i)=>`<span class="${i%7===0?'warm':''}"></span>`).join('')}</div><div class="kv-divider"></div><div class="kv-labels"><span>SELECTIVE RETENTION</span><strong>260-TOKEN BUDGET</strong></div><div class="kv-cells">${Array.from({length:20},(_,i)=>`<span class="${[0,1,9,10,18,19].includes(i)?'warm':'dim'}"></span>`).join('')}</div><div class="kv-result"><strong>7.11 MiB</strong> RETAINED KV / STUDY</div></div></div>`;
-      case 'match': return `<div class="visual-content"><div class="match-graphic"><div class="match-grid"></div><svg viewBox="0 0 600 370" role="presentation"><g class="match-edges"><path d="M300 180 L118 85 L184 273 L300 180 L450 90 L500 251 L300 180 M118 85 L450 90 M184 273 L500 251"/></g><g class="node"><circle cx="118" cy="85" r="27"/><text x="118" y="88" text-anchor="middle">DEV</text></g><g class="node"><circle cx="184" cy="273" r="32"/><text x="184" y="277" text-anchor="middle">UX</text></g><g class="node central"><circle cx="300" cy="180" r="50"/><text x="300" y="184" text-anchor="middle">MATCH</text></g><g class="node"><circle cx="450" cy="90" r="31"/><text x="450" y="94" text-anchor="middle">AI</text></g><g class="node"><circle cx="500" cy="251" r="28"/><text x="500" y="255" text-anchor="middle">OPS</text></g></svg><div class="match-bubble">SKILLS <span>↗</span> TEAMS</div><div class="match-annotation">CONNECTED BY CAPABILITY / NOT PROXIMITY</div></div></div>`;
-      case 'metro': return `<div class="visual-content"><svg class="metro-svg" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="metSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#203a3c"/><stop offset="1" stop-color="#50746b"/></linearGradient><linearGradient id="metRail" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#111e1d"/><stop offset="1" stop-color="#566a61"/></linearGradient><linearGradient id="metTrain" x1="0" x2="1"><stop offset="0" stop-color="#e4b28d"/><stop offset=".55" stop-color="#d47f62"/><stop offset="1" stop-color="#b65d4d"/></linearGradient></defs><rect width="960" height="470" fill="url(#metSky)"/><circle cx="710" cy="105" r="62" fill="#e2a77d" opacity=".5"/><g fill="#254542"><rect x="0" y="104" width="92" height="246"/><rect x="88" y="70" width="81" height="276"/><rect x="166" y="130" width="66" height="206"/><rect x="735" y="100" width="55" height="255"/><rect x="785" y="45" width="89" height="300"/><rect x="875" y="85" width="85" height="290"/></g><g stroke="#77a0a0" opacity=".36"><path d="M0 350 H960 M0 320 H960 M0 295 H960"/><path d="M0 0V335 M85 0V340 M165 0V340 M785 0V340 M880 0V340"/></g><path d="M385 235 L575 235 L1020 470 H-55Z" fill="url(#metRail)"/><path d="M421 235 L336 470 M539 235 L635 470" stroke="#a7ada0" stroke-width="8"/><path d="M456 235 L445 470 M503 235 L520 470" stroke="#7c847b" stroke-width="6"/><g class="metro-track" stroke="#b1a896" opacity=".6" stroke-width="5"><path d="M365 247 H600 M350 271 H623 M330 301 H654 M295 343 H704 M250 408 H793"/></g><path d="M505 260 L615 268 L766 470 H512Z" fill="url(#metTrain)" stroke="#f3c39b" stroke-width="2"/><path d="M525 275 L600 279 L628 336 L532 328Z" fill="#23373b"/><path d="M540 283 L570 286 L583 317 L541 313Z" fill="#719c9c"/><path d="M581 287 L597 289 L614 318 L593 315Z" fill="#719c9c"/><path d="M546 351 L672 365" stroke="#8c4c46" stroke-width="7"/><path d="M513 283 L524 287 L535 324 L523 321Z" fill="#ffd5a2"/><g transform="translate(421 316)"><ellipse cx="26" cy="115" rx="46" ry="12" fill="#0c1e21" opacity=".4"/><circle cx="24" cy="2" r="16" fill="#f0c59d"/><path d="M10 18 Q24 10 40 20 L46 71 L5 70Z" fill="#e97650"/><path d="M12 69 L5 114 M40 70 L49 114" fill="none" stroke="#1a2527" stroke-width="12" stroke-linecap="round"/><path d="M7 30 L-8 57 M43 28 L56 53" stroke="#eab38e" stroke-width="10" stroke-linecap="round"/></g><path d="M0 395 L230 286 M960 411 L745 284" stroke="#a1baab" stroke-width="9" opacity=".55"/></svg><div class="metro-title-card">BUILT TO<br><span>keep moving.</span></div><div class="metro-overlay"><span class="metro-square"></span>PROCEDURAL WORLD / IN DEVELOPMENT</div></div>`;
-      case 'oodp': return `<div class="visual-content"><div class="code-window"><div class="code-top"><i></i><i></i><i></i><span>main.cpp — UNDERSTANDING OVER MEMORIZATION</span></div><div class="code-body"><div><span class="ln">01</span><span class="keyword">class</span> <span class="type">Idea</span> {</div><div><span class="ln">02</span>  <span class="keyword">public:</span></div><div><span class="ln">03</span>  <span class="keyword">virtual</span> <span class="type">void</span> build() {</div><div><span class="ln">04</span>    understand();</div><div><span class="ln">05</span>    experiment();</div><div><span class="ln">06</span>  }</div><div><span class="ln">07</span>};</div><div><span class="ln">08</span><span class="type">Idea</span>* learning = <span class="keyword">new</span> <span class="type">Practice</span>();</div><div><span class="ln">09</span>learning-&gt;build(); <span class="string">// actually understand</span></div></div><div class="code-foot">5 UNITS &nbsp;·&nbsp; 100+ EXAMPLES &nbsp;·&nbsp; C++</div></div></div>`;
-      case 'fair': return `<div class="visual-content"><div class="fair-dashboard"><div class="fair-head"><strong>FAIR / SHIFT</strong><span>PAY TRANSPARENCY</span></div><div class="fair-dash-title">A clearer workday.</div><div class="fair-subtitle">EXAMPLE WORKFLOW · NO REAL PAYROLL DATA</div><div class="fair-table"><div class="fair-row"><span>Hours recorded</span><strong>CHECKED</strong></div><div class="fair-row"><span>Breaks & overtime</span><strong>CALCULATED</strong></div><div class="fair-row"><span>Wage discrepancy</span><strong>REVIEWABLE</strong></div><div class="fair-row"><span>Dispute status</span><strong>TRACKABLE</strong></div></div><div class="fair-total"><span>YOUR WORK, EXPLAINED.</span><strong>↗</strong></div></div><div class="fair-stamp">WORK / WAGES / TRUST</div></div>`;
-      default: return '<div class="visual-content"></div>';
-    }
-  }
+  const { artFor, impactSnapshot, detailUrl } = window.PORTFOLIO_RENDER;
   const projects = data.projects;
-  const detailUrl=(p)=>`projects/${encodeURIComponent(p.id)}.html`;
-  const navigateToDetail = project => { if (project) window.portfolioMotion.navigate(detailUrl(project), project.id); };
-  // Cards hold the complete snapshot. Quick View keeps a short, attributed
-  // reading with the research trade-off always visible beside retained memory.
-  function impactSnapshot(project, compact = false) {
-    const impact = project.impact;
-    if (!impact) return '';
-    const metrics = compact && impact.kind !== 'experimental' ? impact.metrics.slice(0, 1) : impact.metrics;
-    return `<div class="impact-snapshot ${compact ? 'impact-snapshot-brief' : ''}" data-evidence-kind="${escape(impact.kind)}">
-      <p class="impact-kind">${escape(impact.label)}</p>
-      <dl class="impact-metrics">
-        ${metrics.map(metric => `<div><dt>${escape(metric.label)}</dt><dd>${escape(metric.value)}</dd></div>`).join('')}
-      </dl>
-      <p class="impact-period">${escape(impact.period)}</p>
-      ${!compact || impact.kind === 'experimental' ? `<p class="impact-scope">${escape(impact.scope)}</p>` : ''}
-      <p class="impact-limitation">${escape(impact.limitation)}</p>
-      ${compact ? '' : `<a class="impact-source" href="${escape(impact.source.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(project.title)} — ${escape(impact.source.label)}">${escape(impact.source.label)}</a>`}
-    </div>`;
-  }
-  function engineeringInspector(p) {
-    const lenses = [
-      ['challenge', 'Challenge', p.problem],
-      ['architecture', 'Architecture', p.architecture],
-      ['tradeoff', 'Trade-off', p.decision || p.solution],
-      ['evidence', 'Evidence', p.proof]
-    ];
-    return `<details class="project-decisions project-xray" data-project-xray="${escape(p.id)}" ${p.size === 'wide' ? 'open' : ''}>
-      <summary>
-        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
-        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
-        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
-        <span class="project-xray-chevron" aria-hidden="true">＋</span>
-      </summary>
-      <div class="project-xray-content" data-lens="architecture">
-        <div class="xray-toolbar" role="tablist" aria-label="Inspect ${escape(p.title)}">
-          ${lenses.map(([id, label]) => `<button type="button" role="tab" id="xray-${p.id}-${id}" aria-controls="xray-${p.id}-${id}-panel" aria-selected="${id === 'architecture'}" tabindex="${id === 'architecture' ? 0 : -1}" data-lens="${id}">${label}</button>`).join('')}
-        </div>
-        <div class="xray-workbench">
-          <div class="xray-system">
-            <p class="xray-map-label">${escape(p.categories[0])} <span>COMPONENT MAP</span></p>
-            <div class="xray-map is-${p.systemFlow.layout}" role="group" aria-label="${escape(p.title)} documented components">
-              <svg class="xray-connectors" aria-hidden="true"></svg>
-              ${p.systemFlow.nodes.map((node, i) => `<button type="button" class="xray-node" data-node="${i}" aria-pressed="${i === 0}" aria-controls="xray-${p.id}-component"><span class="xray-node-layer">${escape(node.layer)}</span><strong>${escape(node.name)}</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>`).join('')}
-            </div>
-            <p class="xray-map-caption">Select a component to inspect its role. ${p.systemFlow.nodes.some(node => node.validation) ? 'Dashed paths mark validation.' : 'Simplified relationships from project documentation.'}</p>
-          </div>
-          <div class="xray-inspection">
-            ${lenses.map(([id, label, body]) => `<div class="xray-pane" role="tabpanel" id="xray-${p.id}-${id}-panel" aria-labelledby="xray-${p.id}-${id}" tabindex="0" ${id !== 'architecture' ? 'hidden' : ''}>
-              <span class="xray-pane-label">${escape(p.status)} / ${label.toUpperCase()}</span>
-              <h4>${{challenge:'The problem to solve', architecture:'How the system fits', tradeoff:'The engineering choice', evidence:'What the record shows'}[id]}</h4>
-              <p>${escape(body)}</p>
-              ${id === 'architecture' ? `<div class="xray-component" id="xray-${p.id}-component" aria-live="polite"><h5>${escape(p.systemFlow.nodes[0].name)}</h5><p>${escape(p.systemFlow.nodes[0].detail)}</p></div>` : ''}
-              ${id === 'evidence' ? `<p class="project-scope">${escape(p.note)}</p>` : ''}
-            </div>`).join('')}
-          </div>
-        </div>
-        <div class="xray-footer"><span>DOCUMENTED SYSTEM / ${escape(p.year)}</span><a class="project-evidence-link" href="${detailUrl(p)}#cp-chapter-cp-results">Read evidence and limitations</a></div>
-      </div>
-    </details>`;
-  }
+  const navigateToDetail = project => {
+    if (!project) return;
+    if (window.portfolioMotion?.navigate) window.portfolioMotion.navigate(detailUrl(project), project.id);
+    else location.href = detailUrl(project);
+  };
   const grid = $('#projectsGrid');
   const cards = projects.map((p) => {
-    const card = document.createElement('article');
-    card.className = `project-card ${p.size === 'wide' ? 'is-wide is-featured' : p.size === 'compact' ? 'is-compact' : ''} reveal`;
-    card.dataset.category = p.category;
-    card.dataset.project = p.id;
-    const live = external(p.link);
-    const source = external(p.source);
-    const same = live && live === source;
-    const linkHtml = live ? `<a class="project-direct project-live" href="${escape(live)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(p.title)} external website">${p.category === 'research' ? 'RESEARCH' : 'LIVE WEBSITE'} <span>↗</span></a>` : '';
-    const sourceHtml = source && !same ? `<a class="project-direct project-source" href="${escape(source)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escape(p.title)} source code">GITHUB <span>↗</span></a>` : '';
-    card.style.setProperty('--v8-vt-name',`project-${p.id}`);
-    card.style.setProperty('--project-title-name',`project-title-${p.id}`);
-    const preview = p.preview;
-    const visual = preview ? `<img class="project-screenshot" src="${escape(preview.src)}" alt="${escape(preview.alt)}" width="${preview.width}" height="${preview.height}" loading="${p.id === 'srmedu' ? 'eager' : 'lazy'}" decoding="async">` : artFor(p.theme);
-    const visualLabel = preview ? preview.label : p.id === 'metro' ? 'ORIGINAL CONCEPT ART · IN DEVELOPMENT' : 'ORIGINAL SYSTEM VISUAL';
-    card.innerHTML = `
-      ${p.size === 'wide' ? `<header class="project-editorial-heading"><div class="project-num">FEATURED BUILD <span>${escape(p.status)} · ${escape(p.year)}</span></div><h3 class="project-title">${escape(p.title)}</h3><p>${escape(p.lead)}</p></header>` : ''}
-      <figure class="project-media">
-        <a class="project-visual visual-${escape(p.theme)}" href="${detailUrl(p)}" aria-label="Read ${escape(p.title)} case study">
-          ${visual}
-          <span class="project-preview-hint" aria-hidden="true">View case study</span>
-        </a>
-        <figcaption class="project-visual-tag">${escape(visualLabel)}</figcaption>
-      </figure>
-      <div class="project-info">
-        <div class="project-info-left">
-          ${p.size === 'wide' ? '' : `<div class="project-num">${escape(p.num)} — ${escape(p.status)}</div><h3 class="project-title">${escape(p.title)}</h3>`}
-          <p class="project-summary">${escape(p.short)}</p>
-          ${p.size === 'wide' ? `<p class="project-role">${escape(p.role)}</p>` : ''}
-          ${p.highlights ? `<dl class="project-highlights">${p.highlights.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>` : `<div class="project-stack">${p.technologies.slice(0, 4).map(technology => `<span>${escape(technology)}</span>`).join('')}</div>`}
-          ${impactSnapshot(p)}
-        </div>
-        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
-      </div>
-      ${engineeringInspector(p)}
-      <div class="project-linkbar">
-        <a class="project-case-open" href="${detailUrl(p)}" aria-label="Read ${escape(p.title)} case study">Read case study</a>
-        ${linkHtml}${sourceHtml}${!live&&!source?'<span class="private-pill">NO PUBLIC DEMO</span>':''}
-      </div>`;
+    const card = grid.querySelector(`[data-project="${p.id}"]`);
     card.addEventListener('click', event => {
       const link=event.target.closest('.project-case-open,.project-evidence-link,.project-visual');
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!window.portfolioMotion?.navigate) return;
       event.preventDefault();
       window.portfolioMotion.navigate(link.getAttribute('href'),p.id,
         link.classList.contains('project-evidence-link')?'project-evidence-link':link.classList.contains('project-visual')?'project-visual':'project-case-open');
@@ -187,6 +86,7 @@
     tabs.forEach((tab,index)=>{
       tab.addEventListener('click',()=>selectLens(tab.dataset.lens));
       tab.addEventListener('keydown',event=>{
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return;
         const keys={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
         if(!(event.key in keys))return;
         event.preventDefault();
@@ -215,7 +115,6 @@
       fallback.textContent='Interface capture unavailable. Open the case study for project documentation.';
       $('.project-visual',card).replaceChildren(fallback);
     },{once:true});
-    grid.appendChild(card);
     return card;
   });
 
@@ -229,7 +128,7 @@
       if(show){
         visible++;
         card.classList.add('in-view');
-        if(!window.portfolioMotion.disabled)media.animate([
+        if(window.portfolioMotion && !window.portfolioMotion.disabled)media.animate([
           {opacity:.55,transform:'translateY(8px)'},
           {opacity:1,transform:'translateY(0)'}
         ],{duration:280,easing:'cubic-bezier(.22,.7,.2,1)'});
@@ -243,18 +142,18 @@
 
   const archive = $('#archiveList');
   const archiveCards = data.archive.map((a, i) => {
-    const live=external(a.live),source=external(a.source);
-    const node=document.createElement('article');
-    node.className='archive-row reveal archive-card';
-    node.dataset.search=`${a.name} ${a.kind} ${a.stack} ${a.status} ${a.technologies.join(' ')}`.toLowerCase();
-    node.innerHTML=`<span class="archive-index">${escape(a.num||String(i+7).padStart(2,'0'))}</span><div class="archive-main"><span class="archive-kind">${escape(a.kind)}</span><h3 class="archive-name">${escape(a.name)}</h3><p class="archive-summary">${escape(a.lead)}</p><span class="archive-status">${escape(a.status)}</span></div><span class="archive-stack">${escape(a.stack)}</span><div class="archive-actions"><button type="button" class="archive-open">STORY ↗</button>${live?`<a href="${escape(live)}" target="_blank" rel="noopener noreferrer">WEBSITE ↗</a>`:''}${source?`<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>`:''}${!live&&!source?'<span>PRIVATE / CONCEPT</span>':''}</div>`;
-    $('.archive-open',node).addEventListener('click',()=>navigateToDetail(a));
-    archive.appendChild(node);
+    const node = archive.querySelector(`[data-project="${a.id}"]`);
+    $('.archive-open', node).addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !window.portfolioMotion?.navigate) return;
+      event.preventDefault();
+      navigateToDetail(a);
+    });
     return node;
   });
   function filterArchive(q){let count=0;const query=q.trim().toLowerCase();archiveCards.forEach(n=>{let show=n.dataset.search.includes(query);n.hidden=!show;if(show){count++;n.classList.add('in-view')}});$('#archiveCount').textContent=`${count} / ${archiveCards.length} PROJECTS`}
   $('#archiveSearch').addEventListener('input',e=>filterArchive(e.target.value));
   filterArchive('');
+  document.documentElement.classList.add('content-enhanced');
   const credentials=$('#credentialGrid');
   function evidenceLink(entry){
     const evidence=entry.evidence;
@@ -304,6 +203,7 @@
   $('#timelinePrev').addEventListener('click',()=>moveTimeline(-1));
   $('#timelineNext').addEventListener('click',()=>moveTimeline(1));
   timelineRail.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return;
     if(event.target!==timelineRail)return;
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
     event.preventDefault();
@@ -355,7 +255,7 @@
     if (updateUrl) {const url=new URL(location.href);url.searchParams.set('project',p.id);history.pushState({project:p.id},'',url);}
     const share = document.createElement('button');
     share.type='button'; share.className='case-share-action'; share.textContent='COPY CASE STUDY LINK ↗';
-    share.addEventListener('click',async()=>{const url=new URL(location.href);url.searchParams.set('project',p.id);try{await navigator.clipboard.writeText(url.toString());share.textContent='LINK COPIED ✓';}catch{window.prompt('Copy the project link:',url.toString())}});
+    share.addEventListener('click',async()=>{const url=new URL(location.href);url.searchParams.set('project',p.id);if(await window.portfolioClipboard?.copy(url.toString()))share.textContent='LINK COPIED ✓';else window.prompt('Copy the project link:',url.toString())});
     $('#caseContent').querySelector('.case-quicklinks').append(share);
   }
   function closeCase({ updateUrl = true } = {}) { overlay.hidden = true; openUI = null; document.body.style.overflow = ''; document.querySelector('main').inert = false; document.querySelector('header').inert = false; $('#caseContent').innerHTML = ''; document.dispatchEvent(new CustomEvent('portfolio:case-close')); if(updateUrl && new URL(location.href).searchParams.has('project')){const url=new URL(location.href);url.searchParams.delete('project');history.replaceState({},'',url);} lastFocus?.focus?.({preventScroll:true}); }
@@ -454,6 +354,8 @@
   }
   document.addEventListener('keydown',(e)=>{
     if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    const nativeDialog = e.target.closest?.('dialog');
+    if (nativeDialog?.open && nativeDialog !== quickView) return;
     const specialized = e.target.closest?.('#kioGuide,#universe,#dimensions,#prooflab,#journeySticky,.project-xray,.intro,#nameOpening,#signalStage,#timelineRail,canvas');
     const editing = e.target.closest?.('input,textarea,select,[contenteditable],[role="textbox"],[role="combobox"],[role="slider"],[role="spinbutton"]');
     if ((e.metaKey||e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase()==='k') {
@@ -492,21 +394,7 @@
   const quickViewTriggers = $$('[data-quick-view]');
   let quickViewReturnFocus = null;
   let quickViewOverflow = '';
-  const quickViewStories = [
-    {
-      id: 'srmedu',
-      value: 'Bringing academic resources and study tools into a modular workspace, with offline-first content access and configured cloud integrations.'
-    },
-    {
-      id: 'kv',
-      title: 'KV-cache Research',
-      value: 'Building and evaluating observation-guided cache retention, with exact decode-budget enforcement, reproducible benchmarks and failure analysis.'
-    },
-    {
-      id: 'projectmatch',
-      value: 'Connecting skills-based compatibility with authenticated project workflows, messaging and relational data modeling.'
-    }
-  ];
+  const quickViewStories = data.recruiterStories;
   $('#quickViewProjects').innerHTML = quickViewStories.map(story => {
     const project = projects.find(project => project.id === story.id);
     const title = story.title || project.title;
@@ -615,20 +503,8 @@
     copyPending = true;
     clearTimeout(copyTimer);
     emailCopy.classList.remove('signature-copied');
-    const email='dharaksh2807@gmail.com';let copied=false;
-    try { if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(email);copied=true} } catch {}
-    if (!copied) {
-      const focused = document.activeElement;
-      const field = document.createElement('textarea');
-      field.value = email;
-      field.style.cssText = 'position:fixed;left:-10000px;top:0';
-      document.body.appendChild(field);
-      field.focus({ preventScroll: true });
-      field.select();
-      try { copied = document.execCommand('copy'); } catch {}
-      field.remove();
-      focused?.focus({ preventScroll: true });
-    }
+    const email='dharaksh2807@gmail.com';
+    const copied = await window.portfolioClipboard?.copy(email) || false;
     copyPending = false;
     if (copied) {
       emailCopy.classList.add('signature-copied');

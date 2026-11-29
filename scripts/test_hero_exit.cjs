@@ -63,7 +63,7 @@ function clear(actual) {
           thread: document.querySelector('.hero-exit-thread path').getAttribute('d'),
           first: getComputedStyle(document.querySelector('.name-opening-line')).translate,
         })));
-        await page.screenshot({ path: path.join(output, `${width}x${height}-${Math.round(value * 100)}.png`) });
+        if (process.env.PORTFOLIO_SCREENSHOTS !== '0') await page.screenshot({ path: path.join(output, `${width}x${height}-${Math.round(value * 100)}.png`) });
       }
       clear(await state(page));
       await seek(page, 0);

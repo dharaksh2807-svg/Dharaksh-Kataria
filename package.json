@@ -8,7 +8,20 @@
     "test:interactions": "node scripts/test_interactions.cjs",
     "test:upgrades": "node scripts/test_upgrades.cjs",
     "test:visuals": "node scripts/test_visuals.cjs",
-    "test:rift-home": "node scripts/qa_rift_home.cjs"
+    "test:rift-home": "node scripts/qa_rift_home.cjs",
+    "test:static": "npm run check:generated && node scripts/test_static_content.cjs",
+    "generate:home": "node scripts/generate_home.cjs",
+    "check:generated": "node scripts/generate_home.cjs --check",
+    "test:profile": "npm run check:generated && node scripts/test_profile.cjs",
+    "test:accessibility": "node scripts/test_accessibility.cjs",
+    "test:evidence": "npm run check:generated && node scripts/test_evidence.cjs",
+    "test:discovery": "npm run check:generated && node scripts/test_discovery.cjs",
+    "preview:journal": "node scripts/generate_home.cjs --preview-journal",
+    "test:journal": "npm run check:generated && node scripts/test_journal.cjs",
+    "test:graphics": "npm run check:generated && node scripts/test_graphics.cjs",
+    "test:walkthroughs": "npm run check:generated && node scripts/test_walkthroughs.cjs",
+    "test:technical-motion": "npm run check:generated && node scripts/test_technical_motion.cjs",
+    "test:reading": "npm run check:generated && node scripts/test_reading_tools.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

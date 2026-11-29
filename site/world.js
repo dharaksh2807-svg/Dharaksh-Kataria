@@ -458,6 +458,7 @@ host.addEventListener('pointercancel',endPointer);
 host.addEventListener('lostpointercapture',()=>{pointer=null;});
 host.addEventListener('wheel',event=>{if(!event.altKey)return;event.preventDefault();zoom(Math.sign(event.deltaY)*1.5);},{passive:false});
 host.addEventListener('keydown',event=>{
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return;
   if(event.target!==host)return;
   if(['1','2','3','4'].includes(event.key)){event.preventDefault();select(Number(event.key)-1);return;}
   if(event.key==='Enter' || event.key===' '){event.preventDefault();activate();return;}

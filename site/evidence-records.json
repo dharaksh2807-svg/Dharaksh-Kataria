@@ -1,0 +1,2025 @@
+{
+  "schemaVersion": 1,
+  "kinds": {
+    "documented-experiment": "Documented experiment",
+    "repository-fact": "Repository-backed fact",
+    "owner-analytics": "Owner-reported analytics",
+    "local-test-result": "Source-reported local test result",
+    "independently-verified": "Independently verified evidence",
+    "conceptual-illustration": "Conceptual illustration",
+    "owner-supplied-capture": "Owner-supplied capture",
+    "reviewed-capture": "Reviewed interface capture",
+    "missing-evidence": "Missing evidence",
+    "known-limitation": "Known limitation",
+    "project-documentation": "Project documentation"
+  },
+  "projects": [
+    {
+      "id": "srmedu",
+      "route": "projects/srmedu.html",
+      "summary": "Reported 802 active users and 7,853 events during 2 Oct–10 Nov 2026. Analytics figures are owner-reported.",
+      "limitation": "Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.",
+      "records": [
+        {
+          "id": "srmedu-impact",
+          "projectId": "srmedu",
+          "kind": "owner-analytics",
+          "label": "Owner-reported analytics",
+          "source": {
+            "label": "Résumé · analytics record",
+            "href": "assets/Dharaksh_Kataria_Resume.pdf#page=1"
+          },
+          "sourceRevision": null,
+          "period": "2 Oct–10 Nov 2026",
+          "conditions": "GA4 figures reported in the résumé.",
+          "limitation": "Owner-reported figures. Raw analytics exports are unavailable in this portfolio.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "active-users",
+              "value": "802",
+              "label": "active users",
+              "definition": "Active-user count as reported in the résumé. The underlying analytics configuration and raw export are unavailable."
+            },
+            {
+              "id": "events",
+              "value": "7,853",
+              "label": "events",
+              "definition": "Event count as reported in the résumé, for the stated reporting window. Event definitions and raw export are unavailable."
+            }
+          ],
+          "section": "cp-chapter-cp-results"
+        },
+        {
+          "id": "srmedu-concept",
+          "projectId": "srmedu",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "srmedu-limitations",
+          "projectId": "srmedu",
+          "kind": "known-limitation",
+          "description": "Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "srmedu-architecture-source-1",
+          "projectId": "srmedu",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Public dashboard source",
+            "href": "https://www.srmedu.in/"
+          },
+          "sourceRevision": null,
+          "observedAt": "2026-11-29",
+          "contentSha256": "1d92f7d224fa0da1286f7ae2ed23b49cbeb768824574a7571e54ff98c5da4ea5",
+          "conditions": "Public client interface, service-worker caching and Firebase account/progress modules. The document/tutor integration path awaits supporting technical documentation.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "srmedu-architecture-source-2",
+          "projectId": "srmedu",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Public service-worker source",
+            "href": "https://www.srmedu.in/sw.js"
+          },
+          "sourceRevision": null,
+          "observedAt": "2026-11-29",
+          "contentSha256": "46f61f152582e8b868dfabfc57accd42fdd420a9ebef4b16ddd037fa717e80a9",
+          "conditions": "Public client interface, service-worker caching and Firebase account/progress modules. The document/tutor integration path awaits supporting technical documentation.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "srmedu-architecture-source-3",
+          "projectId": "srmedu",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Public account module source",
+            "href": "https://www.srmedu.in/shared/auth-manager.js?v=3"
+          },
+          "sourceRevision": null,
+          "observedAt": "2026-11-29",
+          "contentSha256": "4853dd2d5f0e498e3a54faf082afd6fd8a8d5372b74ba907c400801834163217",
+          "conditions": "Public client interface, service-worker caching and Firebase account/progress modules. The document/tutor integration path awaits supporting technical documentation.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "srmedu-srmedu-capture-01",
+          "projectId": "srmedu",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/srmedu-capture-01.webp",
+          "description": "Public subject catalogue, semesters 1–3.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://www.srmedu.in/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "63e88992fb652c527b337607937530cc7b6ccb707e09ea82647fcaa6846a45f0",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "srmedu-srmedu-capture-02",
+          "projectId": "srmedu",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/srmedu-capture-02.webp",
+          "description": "Public semesters 4–6 and the application’s upcoming-feature notices.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://www.srmedu.in/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "a17fdf4d57cb7c380c491f442d0c3c8254a8f55b1da6f9f7765f7aeca9fc2e5f",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "srmedu-srmedu-walkthrough",
+          "projectId": "srmedu",
+          "kind": "reviewed-capture",
+          "mediaType": "video",
+          "file": "assets/media/srmedu-walkthrough.mp4",
+          "description": "Silent public-interface walkthrough. Public-page browsing and visual behavior.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://www.srmedu.in/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "a578f03d7368a0d3c288380cc7f4bc03a4f6c2c912d03598d70b4a2d6580eac3",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "srmedu-owner-preview",
+          "projectId": "srmedu",
+          "kind": "owner-supplied-capture",
+          "mediaType": "image",
+          "file": "assets/media/srmedu-dashboard-provided-20261121.jpg",
+          "description": "SRM Smart Study Hub dashboard showing the semester catalogue and study tools",
+          "period": "OWNER-SUPPLIED DASHBOARD · 21 NOV 2026",
+          "source": null,
+          "sourceRevision": null,
+          "capturedAt": null,
+          "sha256": null,
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "srmedu-missing",
+          "projectId": "srmedu",
+          "kind": "missing-evidence",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/srmedu-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/srmedu-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Public client interface, service-worker caching and Firebase account/progress modules. The document/tutor integration path awaits supporting technical documentation.",
+          "evidenceRefs": [
+            "srmedu-architecture-source-1",
+            "srmedu-architecture-source-2",
+            "srmedu-architecture-source-3"
+          ],
+          "nodes": [
+            {
+              "id": "srmedu-node-study-interface",
+              "projectNodeIndex": 0,
+              "projectNodeId": "study-interface",
+              "assemblyStage": 0
+            },
+            {
+              "id": "srmedu-node-offline-access",
+              "projectNodeIndex": 1,
+              "projectNodeId": "offline-access",
+              "assemblyStage": 1
+            },
+            {
+              "id": "srmedu-node-accounts-progress",
+              "projectNodeIndex": 2,
+              "projectNodeId": "accounts-progress",
+              "assemblyStage": 1
+            }
+          ],
+          "edges": [
+            {
+              "from": "srmedu-node-study-interface",
+              "to": "srmedu-node-offline-access"
+            },
+            {
+              "from": "srmedu-node-study-interface",
+              "to": "srmedu-node-accounts-progress"
+            }
+          ]
+        },
+        "charts": [],
+        "deferred": null
+      },
+      "walkthrough": {
+        "scope": "Public catalogue browsing across two recorded frames.",
+        "limitation": "Subject destinations, sign-in, synchronized progress and tutor interactions need additional approved media.",
+        "steps": [
+          {
+            "id": "catalogue-overview",
+            "media": "srmedu-capture-01.webp",
+            "reviewedSha256": "63e88992fb652c527b337607937530cc7b6ccb707e09ea82647fcaa6846a45f0",
+            "action": "Open the public dashboard and review the semester groups.",
+            "explanation": "The public client groups its catalogue into semester cards. The frame records their overview state.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "semester-group",
+                "x": 0.1875,
+                "y": 0.4875,
+                "label": "Semester grouping",
+                "explanation": "A semester card groups its subject catalogue in the public JavaScript interface.",
+                "evidenceRefs": [
+                  "srmedu-architecture-source-1"
+                ]
+              },
+              {
+                "id": "subject-summary",
+                "x": 0.3515625,
+                "y": 0.6625,
+                "label": "Subject summary",
+                "explanation": "Topic chips summarize the second semester in this recorded dashboard view.",
+                "evidenceRefs": [
+                  "srmedu-architecture-source-1"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-srmedu-capture-01",
+            "mediaEvidenceRef": "srmedu-srmedu-capture-01"
+          },
+          {
+            "id": "later-semesters",
+            "media": "srmedu-capture-02.webp",
+            "reviewedSha256": "a17fdf4d57cb7c380c491f442d0c3c8254a8f55b1da6f9f7765f7aeca9fc2e5f",
+            "action": "Scroll to the later semesters and read the feature notices.",
+            "explanation": "The second frame records later catalogue groups and the application’s planned-feature panel.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "later-catalogue",
+                "x": 0.1875,
+                "y": 0.4625,
+                "label": "Later-semester catalogue",
+                "explanation": "The overview continues with later-semester groups, using the same public catalogue interface.",
+                "evidenceRefs": [
+                  "srmedu-architecture-source-1"
+                ]
+              },
+              {
+                "id": "planned-features",
+                "x": 0.5,
+                "y": 0.6625,
+                "label": "Planned-feature notice",
+                "explanation": "The panel is labeled Upcoming Features in this capture. Its cloud-sync and discussion text describes announced scope.",
+                "evidenceRefs": []
+              }
+            ],
+            "captureId": "cp-capture-srmedu-capture-02",
+            "mediaEvidenceRef": "srmedu-srmedu-capture-02"
+          }
+        ]
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-srmedu-capture-01",
+        "cp-capture-srmedu-capture-01-annotations",
+        "cp-capture-srmedu-capture-02",
+        "cp-capture-srmedu-capture-02-annotations",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "kv",
+      "route": "projects/kv.html",
+      "summary": "One corrected 60-question experiment: 42.53 → 7.11 MiB mean retained KV; 83.3% → 80.0% all-facts recall (full-cache → compressed).",
+      "limitation": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+      "records": [
+        {
+          "id": "kv-impact",
+          "projectId": "kv",
+          "kind": "documented-experiment",
+          "label": "Experimental research measurement",
+          "source": {
+            "label": "Phase 3 report · V2 results",
+            "href": "https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails"
+          },
+          "sourceRevision": "f12dea89688bd021b75adefa8d549819b30db531",
+          "period": "Report dated 31 Oct 2026",
+          "conditions": "V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.",
+          "limitation": "The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "retained-kv-memory",
+              "value": "42.53 → 7.11 MiB",
+              "label": "mean retained KV · full → compressed",
+              "definition": "Mean retained key/value cache size, full-cache baseline to compressed retention. This is not peak process memory.",
+              "comparison": {
+                "baseline": 42.53,
+                "compressed": 7.11,
+                "unit": "MiB"
+              }
+            },
+            {
+              "id": "all-facts-recall",
+              "value": "83.3% → 80.0%",
+              "label": "all-facts recall · full → compressed",
+              "definition": "All-facts recall, full-cache baseline to compressed retention, on the documented synthetic held-out questions.",
+              "comparison": {
+                "baseline": 83.3,
+                "compressed": 80,
+                "unit": "%"
+              }
+            }
+          ],
+          "section": "cp-experiment"
+        },
+        {
+          "id": "kv-concept",
+          "projectId": "kv",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "kv-limitations",
+          "projectId": "kv",
+          "kind": "known-limitation",
+          "description": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "kv-missing",
+          "projectId": "kv",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/kv-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/kv-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Documented retention and evaluation sequence for the corrected experiment. General long-context reliability remains unestablished.",
+          "evidenceRefs": [
+            "kv-impact"
+          ],
+          "nodes": [
+            {
+              "id": "kv-node-model-context",
+              "projectNodeIndex": 0,
+              "projectNodeId": "model-context",
+              "assemblyStage": 0
+            },
+            {
+              "id": "kv-node-retained-states",
+              "projectNodeIndex": 1,
+              "projectNodeId": "retained-states",
+              "assemblyStage": 1
+            },
+            {
+              "id": "kv-node-decode-budget",
+              "projectNodeIndex": 2,
+              "projectNodeId": "decode-budget",
+              "assemblyStage": 2
+            },
+            {
+              "id": "kv-node-evaluation",
+              "projectNodeIndex": 3,
+              "projectNodeId": "evaluation",
+              "assemblyStage": 3
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv-node-model-context",
+              "to": "kv-node-retained-states"
+            },
+            {
+              "from": "kv-node-retained-states",
+              "to": "kv-node-decode-budget"
+            }
+          ]
+        },
+        "charts": [
+          {
+            "id": "retained-kv-memory",
+            "file": "assets/graphics/kv-retained-kv-memory.svg",
+            "mobileFile": "assets/graphics/kv-retained-kv-memory-portrait.svg",
+            "evidenceRefs": [
+              "kv-impact"
+            ],
+            "unit": "MiB",
+            "rows": [
+              {
+                "id": "baseline",
+                "value": 42.53
+              },
+              {
+                "id": "compressed",
+                "value": 7.11
+              }
+            ]
+          },
+          {
+            "id": "all-facts-recall",
+            "file": "assets/graphics/kv-all-facts-recall.svg",
+            "mobileFile": "assets/graphics/kv-all-facts-recall-portrait.svg",
+            "evidenceRefs": [
+              "kv-impact"
+            ],
+            "unit": "%",
+            "rows": [
+              {
+                "id": "baseline",
+                "value": 83.3
+              },
+              {
+                "id": "compressed",
+                "value": 80
+              }
+            ]
+          }
+        ],
+        "deferred": null
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-experiment",
+        "cp-research-charts",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "projectmatch",
+      "route": "projects/projectmatch.html",
+      "summary": "28 Prisma schema models confirmed in repository. Hackathon ranking and performance metrics remain organizer / test-evidence dependent.",
+      "limitation": "Development is ongoing. Features depend on application configuration and external service availability.",
+      "records": [
+        {
+          "id": "projectmatch-impact",
+          "projectId": "projectmatch",
+          "kind": "repository-fact",
+          "label": "Repository-supported engineering",
+          "source": {
+            "label": "Prisma schema · pinned revision",
+            "href": "https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/prisma/schema.prisma"
+          },
+          "sourceRevision": "5aef8e85f786382ca7dbf42311092e6d4c7eb9c3",
+          "period": "Repository revision · 24 Oct 2026 UTC",
+          "conditions": "Model declarations counted in prisma/schema.prisma.",
+          "limitation": "Schema scope is documented. Ranking quality and performance claims require separate evidence.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "prisma-models",
+              "value": "28",
+              "label": "Prisma model declarations",
+              "definition": "Number of Prisma model declarations counted in the linked schema revision. This does not measure ranking quality or performance."
+            }
+          ],
+          "section": "cp-chapter-cp-results"
+        },
+        {
+          "id": "projectmatch-concept",
+          "projectId": "projectmatch",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "projectmatch-limitations",
+          "projectId": "projectmatch",
+          "kind": "known-limitation",
+          "description": "Development is ongoing. Features depend on application configuration and external service availability.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "projectmatch-architecture-source-1",
+          "projectId": "projectmatch",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Application and test dependencies",
+            "href": "https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/package.json"
+          },
+          "sourceRevision": "5aef8e85f786382ca7dbf42311092e6d4c7eb9c3",
+          "observedAt": null,
+          "contentSha256": null,
+          "conditions": "Documented application components and separate test tooling. Service deployment and ranking performance require separate evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "projectmatch-architecture-source-2",
+          "projectId": "projectmatch",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Matching implementation",
+            "href": "https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/src/lib/matching.ts"
+          },
+          "sourceRevision": "5aef8e85f786382ca7dbf42311092e6d4c7eb9c3",
+          "observedAt": null,
+          "contentSha256": null,
+          "conditions": "Documented application components and separate test tooling. Service deployment and ranking performance require separate evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "projectmatch-architecture-source-3",
+          "projectId": "projectmatch",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Application authentication",
+            "href": "https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/src/lib/auth.ts"
+          },
+          "sourceRevision": "5aef8e85f786382ca7dbf42311092e6d4c7eb9c3",
+          "observedAt": null,
+          "contentSha256": null,
+          "conditions": "Documented application components and separate test tooling. Service deployment and ranking performance require separate evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "projectmatch-projectmatch-capture-01",
+          "projectId": "projectmatch",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/projectmatch-capture-01.webp",
+          "description": "Public landing page with the application’s illustrative role-listing preview.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://projectmatch-phi.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "f737dd7184df9943bad30ef4aac1bde8804afd2657ac38e28da7ed69759cb51c",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "projectmatch-projectmatch-capture-02",
+          "projectId": "projectmatch",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/projectmatch-capture-02.webp",
+          "description": "Public example role and explanation of the matching workflow. The example is labeled illustrative by the application.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://projectmatch-phi.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "6ac60778e093d0fd08993eea6c1a5c096d5c5f79f1f2209c2bd37d90db57ad11",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "projectmatch-projectmatch-walkthrough",
+          "projectId": "projectmatch",
+          "kind": "reviewed-capture",
+          "mediaType": "video",
+          "file": "assets/media/projectmatch-walkthrough.mp4",
+          "description": "Silent public-interface walkthrough. Public-page browsing and visual behavior.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://projectmatch-phi.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "3e74522280c3dfcc55224c08d8885c4250393650abccdadbcd8684c88bde45bc",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "projectmatch-missing",
+          "projectId": "projectmatch",
+          "kind": "missing-evidence",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/projectmatch-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/projectmatch-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Documented application components and separate test tooling. Service deployment and ranking performance require separate evidence.",
+          "evidenceRefs": [
+            "projectmatch-impact",
+            "projectmatch-architecture-source-1",
+            "projectmatch-architecture-source-2",
+            "projectmatch-architecture-source-3"
+          ],
+          "nodes": [
+            {
+              "id": "projectmatch-node-collaboration-ui",
+              "projectNodeIndex": 0,
+              "projectNodeId": "collaboration-ui",
+              "assemblyStage": 0
+            },
+            {
+              "id": "projectmatch-node-application-workflows",
+              "projectNodeIndex": 1,
+              "projectNodeId": "application-workflows",
+              "assemblyStage": 1
+            },
+            {
+              "id": "projectmatch-node-relational-persistence",
+              "projectNodeIndex": 2,
+              "projectNodeId": "relational-persistence",
+              "assemblyStage": 2
+            },
+            {
+              "id": "projectmatch-node-test-infrastructure",
+              "projectNodeIndex": 3,
+              "projectNodeId": "test-infrastructure",
+              "assemblyStage": 3
+            }
+          ],
+          "edges": [
+            {
+              "from": "projectmatch-node-collaboration-ui",
+              "to": "projectmatch-node-application-workflows"
+            },
+            {
+              "from": "projectmatch-node-application-workflows",
+              "to": "projectmatch-node-relational-persistence"
+            }
+          ]
+        },
+        "charts": [],
+        "deferred": null
+      },
+      "walkthrough": {
+        "scope": "Public landing page, illustrative role preview and workflow explanation.",
+        "limitation": "Authenticated profiles, applications, matching outcomes and chat require approved recordings. The example compatibility badge is illustrative.",
+        "steps": [
+          {
+            "id": "public-entry",
+            "media": "projectmatch-capture-01.webp",
+            "reviewedSha256": "f737dd7184df9943bad30ef4aac1bde8804afd2657ac38e28da7ed69759cb51c",
+            "action": "Open the landing page and review its discovery entry points.",
+            "explanation": "The project records document a Next.js interface. This frame shows its public discovery and team-creation entry points.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "discovery-entry",
+                "x": 0.43125,
+                "y": 0.5875,
+                "label": "Project-discovery entry",
+                "explanation": "The public interface offers a project-discovery action. Its destination state needs a separate approved capture.",
+                "evidenceRefs": [
+                  "projectmatch-architecture-source-1"
+                ]
+              },
+              {
+                "id": "platform-description",
+                "x": 0.64453125,
+                "y": 0.46625,
+                "label": "Matching description",
+                "explanation": "The landing copy describes skills, availability and experience. Repository matching code supplies separate implementation context.",
+                "evidenceRefs": [
+                  "projectmatch-architecture-source-2"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-projectmatch-capture-01",
+            "mediaEvidenceRef": "projectmatch-projectmatch-capture-01"
+          },
+          {
+            "id": "example-and-explainer",
+            "media": "projectmatch-capture-02.webp",
+            "reviewedSha256": "6ac60778e093d0fd08993eea6c1a5c096d5c5f79f1f2209c2bd37d90db57ad11",
+            "action": "Scroll to the example role and the workflow explanation.",
+            "explanation": "The page presents an illustrative role and a description of profile, discovery and collaboration stages.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "example-skills",
+                "x": 0.390625,
+                "y": 0.2875,
+                "label": "Illustrative role skills",
+                "explanation": "These technology chips belong to the page’s example role. Ranking quality remains unevaluated in the recorded frames.",
+                "evidenceRefs": [
+                  "projectmatch-architecture-source-2"
+                ]
+              },
+              {
+                "id": "workflow-description",
+                "x": 0.5,
+                "y": 0.775,
+                "label": "Public workflow explanation",
+                "explanation": "The cards describe intended profile, discovery and collaboration steps. Authenticated execution awaits approved media.",
+                "evidenceRefs": [
+                  "projectmatch-architecture-source-3"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-projectmatch-capture-02",
+            "mediaEvidenceRef": "projectmatch-projectmatch-capture-02"
+          }
+        ]
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-projectmatch-capture-01",
+        "cp-capture-projectmatch-capture-01-annotations",
+        "cp-capture-projectmatch-capture-02",
+        "cp-capture-projectmatch-capture-02-annotations",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "metro",
+      "route": "projects/metro.html",
+      "summary": "Technical systems and tests are in development. Public release and final visual-quality certification are not claimed.",
+      "limitation": "Metro Runner is in private development. No playable deployment or source repository is linked from this portfolio; visuals are original conceptual art.",
+      "records": [
+        {
+          "id": "metro-documentation",
+          "projectId": "metro",
+          "kind": "project-documentation",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": null,
+          "limitation": "Metro Runner is in private development. No playable deployment or source repository is linked from this portfolio; visuals are original conceptual art.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "metro-concept",
+          "projectId": "metro",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "metro-limitations",
+          "projectId": "metro",
+          "kind": "known-limitation",
+          "description": "Metro Runner is in private development. No playable deployment or source repository is linked from this portfolio; visuals are original conceptual art.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "metro-missing",
+          "projectId": "metro",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/metro-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": null,
+        "charts": [],
+        "deferred": "An architectural blueprint awaits approved implementation documentation. The existing conceptual summary and decorative domain identity remain available."
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "oodp",
+      "route": "projects/oodp.html",
+      "summary": "Reported 2,765 active users, 71,726 events during 1–28 May 2026; analytics source documented in the résumé.",
+      "limitation": "Analytics figures are self-reported in provided career records. They are not independent third-party certification.",
+      "records": [
+        {
+          "id": "oodp-impact",
+          "projectId": "oodp",
+          "kind": "owner-analytics",
+          "label": "Owner-reported analytics",
+          "source": {
+            "label": "Résumé · analytics record",
+            "href": "assets/Dharaksh_Kataria_Resume.pdf#page=1"
+          },
+          "sourceRevision": null,
+          "period": "1–28 May 2026",
+          "conditions": "GA4 figures reported in the résumé.",
+          "limitation": "Owner-reported figures. Raw analytics exports are unavailable in this portfolio.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "active-users",
+              "value": "2,765",
+              "label": "active users",
+              "definition": "Active-user count as reported in the résumé. The underlying analytics configuration and raw export are unavailable."
+            },
+            {
+              "id": "events",
+              "value": "71,726",
+              "label": "events",
+              "definition": "Event count as reported in the résumé, for the stated reporting window. Event definitions and raw export are unavailable."
+            }
+          ],
+          "section": "cp-chapter-cp-results"
+        },
+        {
+          "id": "oodp-concept",
+          "projectId": "oodp",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "oodp-limitations",
+          "projectId": "oodp",
+          "kind": "known-limitation",
+          "description": "Analytics figures are self-reported in provided career records. They are not independent third-party certification.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "oodp-architecture-source-1",
+          "projectId": "oodp",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Learning interface documentation",
+            "href": "https://github.com/dharaksh2807-svg/oops-mastery./blob/38e30212fd83561ed6488e9b5ffaa9069ddb57a1/README.md"
+          },
+          "sourceRevision": "38e30212fd83561ed6488e9b5ffaa9069ddb57a1",
+          "observedAt": null,
+          "contentSha256": null,
+          "conditions": "Learning-interface capabilities documented in the project README. Provider internals and deployment topology remain unrecorded.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "oodp-oodp-capture-01",
+          "projectId": "oodp",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/oodp-capture-01.webp",
+          "description": "Public overview and learning-unit cards.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://oops-mastery.netlify.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "d86acf779784320ccd24fc186452066f7047c1f3764a029f1f8122b849b9201c",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "oodp-oodp-capture-02",
+          "projectId": "oodp",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/oodp-capture-02.webp",
+          "description": "Public unit cards, revision and emergency study entry points.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://oops-mastery.netlify.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "09bf268e26b9674bea78f16e3c7f2ddc1b6a6359d5612faf0a6837d9b286fdf8",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "oodp-oodp-walkthrough",
+          "projectId": "oodp",
+          "kind": "reviewed-capture",
+          "mediaType": "video",
+          "file": "assets/media/oodp-walkthrough.mp4",
+          "description": "Silent public-interface walkthrough. Public-page browsing and visual behavior.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://oops-mastery.netlify.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "36f4e58daee2568ba805e27436293497e34ae1cb700ede05ab2e34f0ed90a7dc",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "oodp-missing",
+          "projectId": "oodp",
+          "kind": "missing-evidence",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/oodp-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/oodp-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Learning-interface capabilities documented in the project README. Provider internals and deployment topology remain unrecorded.",
+          "evidenceRefs": [
+            "oodp-architecture-source-1"
+          ],
+          "nodes": [
+            {
+              "id": "oodp-node-learning-interface",
+              "projectNodeIndex": 0,
+              "projectNodeId": "learning-interface",
+              "assemblyStage": 0
+            },
+            {
+              "id": "oodp-node-runtime-explanations",
+              "projectNodeIndex": 1,
+              "projectNodeId": "runtime-explanations",
+              "assemblyStage": 1
+            },
+            {
+              "id": "oodp-node-cpp-execution",
+              "projectNodeIndex": 2,
+              "projectNodeId": "cpp-execution",
+              "assemblyStage": 1
+            },
+            {
+              "id": "oodp-node-revision-assistance",
+              "projectNodeIndex": 3,
+              "projectNodeId": "revision-assistance",
+              "assemblyStage": 1
+            }
+          ],
+          "edges": [
+            {
+              "from": "oodp-node-learning-interface",
+              "to": "oodp-node-runtime-explanations"
+            },
+            {
+              "from": "oodp-node-learning-interface",
+              "to": "oodp-node-cpp-execution"
+            },
+            {
+              "from": "oodp-node-learning-interface",
+              "to": "oodp-node-revision-assistance"
+            }
+          ]
+        },
+        "charts": [],
+        "deferred": null
+      },
+      "walkthrough": {
+        "scope": "Public learning overview, unit cards and revision entry points.",
+        "limitation": "Compiler execution, AI responses and the linked lesson/revision destinations require additional approved captures.",
+        "steps": [
+          {
+            "id": "learning-overview",
+            "media": "oodp-capture-01.webp",
+            "reviewedSha256": "d86acf779784320ccd24fc186452066f7047c1f3764a029f1f8122b849b9201c",
+            "action": "Open the study guide and review the curriculum overview.",
+            "explanation": "The project README documents unit-based learning material and the compiler/AI entry point visible in this overview.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "unit-card",
+                "x": 0.2109375,
+                "y": 0.8125,
+                "label": "Curriculum card",
+                "explanation": "The first unit card introduces classes and foundational C++ concepts in the documented learning interface.",
+                "evidenceRefs": [
+                  "oodp-architecture-source-1"
+                ]
+              },
+              {
+                "id": "overview-summary",
+                "x": 0.5546875,
+                "y": 0.45625,
+                "label": "Learning-material summary",
+                "explanation": "The overview presents a summary of its learning material. The frame establishes the displayed interface.",
+                "evidenceRefs": [
+                  "oodp-architecture-source-1"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-oodp-capture-01",
+            "mediaEvidenceRef": "oodp-oodp-capture-01"
+          },
+          {
+            "id": "revision-entry",
+            "media": "oodp-capture-02.webp",
+            "reviewedSha256": "09bf268e26b9674bea78f16e3c7f2ddc1b6a6359d5612faf0a6837d9b286fdf8",
+            "action": "Scroll to the later units and emergency revision entry point.",
+            "explanation": "The public guide separates later-unit material from its revision route, as described in the project README.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "topic-checklist",
+                "x": 0.2109375,
+                "y": 0.7625,
+                "label": "Topic checklist",
+                "explanation": "The unit card lists templates and exception topics within the documented curriculum.",
+                "evidenceRefs": [
+                  "oodp-architecture-source-1"
+                ]
+              },
+              {
+                "id": "revision-route",
+                "x": 0.78125,
+                "y": 0.6,
+                "label": "Revision entry point",
+                "explanation": "The emergency-study card advertises revision material. Its destination experience awaits approved media.",
+                "evidenceRefs": [
+                  "oodp-architecture-source-1"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-oodp-capture-02",
+            "mediaEvidenceRef": "oodp-oodp-capture-02"
+          }
+        ]
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-oodp-capture-01",
+        "cp-capture-oodp-capture-01-annotations",
+        "cp-capture-oodp-capture-02",
+        "cp-capture-oodp-capture-02-annotations",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "fairshift",
+      "route": "projects/fairshift.html",
+      "summary": "Repository pre-submission audit records 62 passed · 1 skipped in the focused local app/SQL suite. Live deployment readiness was not established.",
+      "limitation": "This is a hackathon prototype; not a live payroll or payment-processing service.",
+      "records": [
+        {
+          "id": "fairshift-impact",
+          "projectId": "fairshift",
+          "kind": "local-test-result",
+          "label": "Repository audit · prototype",
+          "source": {
+            "label": "Pre-submission audit · exact checks",
+            "href": "https://github.com/dharaksh2807-svg/hackathon/blob/7b0cceb2b361af7b69f494ba9b473546ca41de1d/docs/AUDIT_REPORT.md"
+          },
+          "sourceRevision": "7b0cceb2b361af7b69f494ba9b473546ca41de1d",
+          "period": "Audit dated 27 Oct 2026",
+          "conditions": "Focused local app/SQL suite · PGlite Auth shim · 0 failed.",
+          "limitation": "Repository-reported run. Real Supabase preflight failed. Production readiness remains unverified.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "app-sql-tests",
+              "value": "62 passed · 1 skipped",
+              "label": "local app/SQL tests",
+              "definition": "Pass/skip counts reported by the linked focused local application/SQL audit. This is not a production readiness measure."
+            }
+          ],
+          "section": "cp-chapter-cp-results"
+        },
+        {
+          "id": "fairshift-concept",
+          "projectId": "fairshift",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "fairshift-limitations",
+          "projectId": "fairshift",
+          "kind": "known-limitation",
+          "description": "This is a hackathon prototype; not a live payroll or payment-processing service.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "fairshift-missing",
+          "projectId": "fairshift",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/fairshift-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/fairshift-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Prototype application, database pay rules and a separate focused local validation boundary. The live Supabase preflight failed.",
+          "evidenceRefs": [
+            "fairshift-impact"
+          ],
+          "nodes": [
+            {
+              "id": "fairshift-node-worker-employer",
+              "projectNodeIndex": 0,
+              "projectNodeId": "worker-employer",
+              "assemblyStage": 0
+            },
+            {
+              "id": "fairshift-node-authorized-records",
+              "projectNodeIndex": 1,
+              "projectNodeId": "authorized-records",
+              "assemblyStage": 1
+            },
+            {
+              "id": "fairshift-node-pay-rules",
+              "projectNodeIndex": 2,
+              "projectNodeId": "pay-rules",
+              "assemblyStage": 2
+            },
+            {
+              "id": "fairshift-node-focused-validation",
+              "projectNodeIndex": 3,
+              "projectNodeId": "focused-validation",
+              "assemblyStage": 3
+            }
+          ],
+          "edges": [
+            {
+              "from": "fairshift-node-worker-employer",
+              "to": "fairshift-node-authorized-records"
+            },
+            {
+              "from": "fairshift-node-authorized-records",
+              "to": "fairshift-node-pay-rules"
+            }
+          ]
+        },
+        "charts": [
+          {
+            "id": "app-sql-tests",
+            "file": "assets/graphics/fairshift-app-sql-tests.svg",
+            "mobileFile": "assets/graphics/fairshift-app-sql-tests-portrait.svg",
+            "evidenceRefs": [
+              "fairshift-impact"
+            ],
+            "unit": "tests",
+            "rows": [
+              {
+                "id": "passed",
+                "value": 62
+              },
+              {
+                "id": "skipped",
+                "value": 1
+              },
+              {
+                "id": "failed",
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "deferred": null
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-research-charts",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "regula",
+      "route": "projects/regula.html",
+      "summary": "Repository benchmark describes 20 simulated sessions, 95% early retrieval and 90% multi-intent detection.",
+      "limitation": "The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.",
+      "records": [
+        {
+          "id": "regula-documentation",
+          "projectId": "regula",
+          "kind": "documented-experiment",
+          "source": {
+            "label": "Project repository",
+            "href": "https://github.com/dharaksh2807-svg/samsung-prisma"
+          },
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Repository benchmark describes 20 simulated sessions, 95% early retrieval and 90% multi-intent detection.",
+          "limitation": "The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "regula-concept",
+          "projectId": "regula",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "regula-limitations",
+          "projectId": "regula",
+          "kind": "known-limitation",
+          "description": "The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "regula-missing",
+          "projectId": "regula",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "revalue",
+      "route": "projects/revalue.html",
+      "summary": "Owner-provided records describe an interactive feature registry. Backend and infrastructure work remains proposed.",
+      "limitation": "The backend, IoT infrastructure and trading settlement remain proposed. The public source link is currently unavailable.",
+      "records": [
+        {
+          "id": "revalue-documentation",
+          "projectId": "revalue",
+          "kind": "project-documentation",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": null,
+          "limitation": "The backend, IoT infrastructure and trading settlement remain proposed. The public source link is currently unavailable.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "revalue-concept",
+          "projectId": "revalue",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "revalue-limitations",
+          "projectId": "revalue",
+          "kind": "known-limitation",
+          "description": "The backend, IoT infrastructure and trading settlement remain proposed. The public source link is currently unavailable.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "revalue-revalue-capture-01",
+          "projectId": "revalue",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/revalue-capture-01.webp",
+          "description": "Public sign-in screen with empty credentials. Authenticated operations require owner-approved captures.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://revalue-gray.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "10134ffe9102f54973ca932d730046cd33766a912d18da8bf01b731e4b381d08",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "revalue-missing",
+          "projectId": "revalue",
+          "kind": "missing-evidence",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "postpro",
+      "route": "projects/postpro.html",
+      "summary": "A working application and public showcase README are documented.",
+      "limitation": "Satire and prompt-engineering exploration; not an enterprise writing tool.",
+      "records": [
+        {
+          "id": "postpro-documentation",
+          "projectId": "postpro",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Project repository",
+            "href": "https://github.com/dharaksh2807-svg/linkedinpost."
+          },
+          "sourceRevision": null,
+          "period": null,
+          "conditions": null,
+          "limitation": "Satire and prompt-engineering exploration; not an enterprise writing tool.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "postpro-concept",
+          "projectId": "postpro",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "postpro-limitations",
+          "projectId": "postpro",
+          "kind": "known-limitation",
+          "description": "Satire and prompt-engineering exploration; not an enterprise writing tool.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "postpro-postpro-capture-01",
+          "projectId": "postpro",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/postpro-capture-01.webp",
+          "description": "Public translator interface before entering text.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://linkedinpostpro.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "ac5a39e46060f878fa337f6832348145bc1d28c821aac5d00b1a936b47faf993",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "postpro-postpro-capture-02",
+          "projectId": "postpro",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/postpro-capture-02.webp",
+          "description": "Public translator with a generic sample entered. Generated output remains empty.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://linkedinpostpro.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "04a566aa1b5eb4c7c473087dd4030504493bcc33bb85808e32aa724c62a1dfad",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "postpro-postpro-walkthrough",
+          "projectId": "postpro",
+          "kind": "reviewed-capture",
+          "mediaType": "video",
+          "file": "assets/media/postpro-walkthrough.mp4",
+          "description": "Silent public-interface walkthrough. Generic sample entry only; generated output is empty.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://linkedinpostpro.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "12988c9bed558a4853de16c164fceb2492fb285fdef757d92dcc62b172f7e71b",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "postpro-missing",
+          "projectId": "postpro",
+          "kind": "missing-evidence",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "walkthrough": {
+        "scope": "Public translator interface before and after entering a generic sample.",
+        "limitation": "The output pane is empty in both frames. A successful model response requires approved output evidence.",
+        "steps": [
+          {
+            "id": "empty-translator",
+            "media": "postpro-capture-01.webp",
+            "reviewedSha256": "ac5a39e46060f878fa337f6832348145bc1d28c821aac5d00b1a936b47faf993",
+            "action": "Open the translator and review its input and context fields.",
+            "explanation": "The project records describe a React client with a Next.js provider route. This frame records the empty public interface.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "plain-input",
+                "x": 0.2734375,
+                "y": 0.275,
+                "label": "Plain-language input",
+                "explanation": "The client separates the input field from the output pane. Provider execution is outside this frame.",
+                "evidenceRefs": [
+                  "postpro-documentation"
+                ]
+              },
+              {
+                "id": "optional-context",
+                "x": 0.2734375,
+                "y": 0.52875,
+                "label": "Optional context",
+                "explanation": "An optional context field supplies a separate place for additional input.",
+                "evidenceRefs": [
+                  "postpro-documentation"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-postpro-capture-01",
+            "mediaEvidenceRef": "postpro-postpro-capture-01"
+          },
+          {
+            "id": "sample-entry",
+            "media": "postpro-capture-02.webp",
+            "reviewedSha256": "04a566aa1b5eb4c7c473087dd4030504493bcc33bb85808e32aa724c62a1dfad",
+            "action": "Enter the recorded generic sample and review the available action.",
+            "explanation": "The second frame records entered sample text while the output pane remains empty.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "entered-sample",
+                "x": 0.2734375,
+                "y": 0.25,
+                "label": "Entered sample",
+                "explanation": "Generic text is present in the React input field in this approved capture.",
+                "evidenceRefs": [
+                  "postpro-documentation"
+                ]
+              },
+              {
+                "id": "empty-output",
+                "x": 0.703125,
+                "y": 0.25,
+                "label": "Output awaiting a response",
+                "explanation": "The output placeholder is still visible. Successful generation needs an approved result capture.",
+                "evidenceRefs": []
+              }
+            ],
+            "captureId": "cp-capture-postpro-capture-02",
+            "mediaEvidenceRef": "postpro-postpro-capture-02"
+          }
+        ]
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-postpro-capture-01",
+        "cp-capture-postpro-capture-01-annotations",
+        "cp-capture-postpro-capture-02",
+        "cp-capture-postpro-capture-02-annotations",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "micchami",
+      "route": "projects/micchami.html",
+      "summary": "The public showcase documents the experience and its content gallery.",
+      "limitation": "Payment integration is documented in source; live payment processing has not been independently verified.",
+      "records": [
+        {
+          "id": "micchami-documentation",
+          "projectId": "micchami",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Project repository",
+            "href": "https://github.com/dharaksh2807-svg/Micchami-Dukkadam."
+          },
+          "sourceRevision": null,
+          "period": null,
+          "conditions": null,
+          "limitation": "Payment integration is documented in source; live payment processing has not been independently verified.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "micchami-concept",
+          "projectId": "micchami",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "micchami-limitations",
+          "projectId": "micchami",
+          "kind": "known-limitation",
+          "description": "Payment integration is documented in source; live payment processing has not been independently verified.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "micchami-micchami-capture-01",
+          "projectId": "micchami",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/micchami-capture-01.webp",
+          "description": "Public greeting after choosing Begin Silently.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://micchami-dukkadam.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "2be017ab98870786f4e413ce3308532aaaaa2e79d4872060be78a4c5e8710cb0",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "micchami-micchami-capture-02",
+          "projectId": "micchami",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/micchami-capture-02.webp",
+          "description": "Public greeting text and visual effects after scrolling.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://micchami-dukkadam.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "435553b0a6b4ba9f573d3d97241d7d065f10b77d152d445e8f3a7b35ef6ac0d2",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "micchami-micchami-walkthrough",
+          "projectId": "micchami",
+          "kind": "reviewed-capture",
+          "mediaType": "video",
+          "file": "assets/media/micchami-walkthrough.mp4",
+          "description": "Silent public-interface walkthrough. Public-page browsing and visual behavior.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://micchami-dukkadam.vercel.app/"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-11-19",
+          "sha256": "18df4d789c2694126d58bb7d38e1ae94e3fbd049d25b1b935369f84b07f54c1e",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "micchami-missing",
+          "projectId": "micchami",
+          "kind": "missing-evidence",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "walkthrough": {
+        "scope": "The greeting after the recorded Begin Silently entry, followed by a scrolled view.",
+        "limitation": "These frames show visual appearance and partial reveal states. Audio playback, personalization and payment processing need separate approved evidence.",
+        "steps": [
+          {
+            "id": "greeting-entry",
+            "media": "micchami-capture-01.webp",
+            "reviewedSha256": "2be017ab98870786f4e413ce3308532aaaaa2e79d4872060be78a4c5e8710cb0",
+            "action": "Choose Begin Silently and review the recorded greeting.",
+            "explanation": "The capture registry records this frame after the silent entry. Project documentation describes a vanilla JavaScript presentation.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "greeting-heading",
+                "x": 0.5,
+                "y": 0.225,
+                "label": "Greeting heading",
+                "explanation": "The title forms the greeting’s visible typographic hierarchy. The documented presentation uses HTML, CSS and JavaScript.",
+                "evidenceRefs": [
+                  "micchami-documentation"
+                ]
+              },
+              {
+                "id": "reveal-panel",
+                "x": 0.5,
+                "y": 0.4875,
+                "label": "Partial text reveal",
+                "explanation": "This recorded frame contains an incomplete text reveal. A still image establishes its appearance at capture time.",
+                "evidenceRefs": [
+                  "micchami-documentation"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-micchami-capture-01",
+            "mediaEvidenceRef": "micchami-micchami-capture-01"
+          },
+          {
+            "id": "scrolled-greeting",
+            "media": "micchami-capture-02.webp",
+            "reviewedSha256": "435553b0a6b4ba9f573d3d97241d7d065f10b77d152d445e8f3a7b35ef6ac0d2",
+            "action": "Scroll through the greeting and review its recorded visual details.",
+            "explanation": "The second frame records additional greeting text and decorative effects in the presentation.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "greeting-text",
+                "x": 0.5078125,
+                "y": 0.4125,
+                "label": "Greeting text",
+                "explanation": "The scrolled capture records a later partial text state in the presentation.",
+                "evidenceRefs": [
+                  "micchami-documentation"
+                ]
+              },
+              {
+                "id": "decorative-field",
+                "x": 0.6875,
+                "y": 0.65375,
+                "label": "Decorative effects",
+                "explanation": "The visible ornaments accompany the greeting. The project records document SVG and Canvas effects.",
+                "evidenceRefs": [
+                  "micchami-documentation"
+                ]
+              }
+            ],
+            "captureId": "cp-capture-micchami-capture-02",
+            "mediaEvidenceRef": "micchami-micchami-capture-02"
+          }
+        ]
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-micchami-capture-01",
+        "cp-capture-micchami-capture-01-annotations",
+        "cp-capture-micchami-capture-02",
+        "cp-capture-micchami-capture-02-annotations",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "alarm",
+      "route": "projects/alarm.html",
+      "summary": "Discussed development prototype; no verified production release or device-level reliability test.",
+      "limitation": "Final project name, background alarm permissions and actual device reliability remain unconfirmed.",
+      "records": [
+        {
+          "id": "alarm-documentation",
+          "projectId": "alarm",
+          "kind": "project-documentation",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": null,
+          "limitation": "Final project name, background alarm permissions and actual device reliability remain unconfirmed.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "alarm-concept",
+          "projectId": "alarm",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "alarm-limitations",
+          "projectId": "alarm",
+          "kind": "known-limitation",
+          "description": "Final project name, background alarm permissions and actual device reliability remain unconfirmed.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "alarm-missing",
+          "projectId": "alarm",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "toll",
+      "route": "projects/toll.html",
+      "summary": "Classroom project notes exist; public GitHub repository was empty at last check.",
+      "limitation": "Functional completeness and database integration are not yet verified.",
+      "records": [
+        {
+          "id": "toll-documentation",
+          "projectId": "toll",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Project repository",
+            "href": "https://github.com/dharaksh2807-svg/Smart-Toll-Plaza"
+          },
+          "sourceRevision": null,
+          "period": null,
+          "conditions": null,
+          "limitation": "Functional completeness and database integration are not yet verified.",
+          "section": "cp-implementation"
+        },
+        {
+          "id": "toll-concept",
+          "projectId": "toll",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "toll-limitations",
+          "projectId": "toll",
+          "kind": "known-limitation",
+          "description": "Functional completeness and database integration are not yet verified.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "toll-missing",
+          "projectId": "toll",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-decisions",
+        "cp-engineering-challenge",
+        "cp-tradeoffs",
+        "cp-limitations",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
+        "cp-evidence-limitations",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    }
+  ]
+}

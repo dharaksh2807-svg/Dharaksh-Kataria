@@ -24,21 +24,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script src="v8.js?v=production-review-20261121-2"></script>
+  <script src="v8.js?v=technical-motion-20261129-1"></script>
   <link rel="stylesheet" href="styles.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="motion.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="immersive.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="v4-motion.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="v6.css?v=production-review-20261121-2">
   <link rel="stylesheet" href="v7.css?v=production-review-20261121-2">
-  <link rel="stylesheet" href="v8.css?v=production-review-20261121-2">
-  <link rel="stylesheet" href="motion-system.css?v=signature-selected-20261124-1">
+  <link rel="stylesheet" href="v8.css?v=technical-motion-20261129-1">
+  <link rel="stylesheet" href="motion-system.css?v=technical-motion-20261129-1">
   <link rel="stylesheet" href="visual-polish.css?v=certificate-links-20261122-8">
   <link rel="stylesheet" href="rift-home.css?v=signature-audit-20261124-2">
   <script src="opening.js?v=entry-release-20261124-1"></script>
   <link rel="stylesheet" href="signature-chapters.css?v=signature-chapters-20261122-1">
   <link rel="stylesheet" href="guide.css?v=entry-release-20261124-1">
-  <link rel="stylesheet" href="homepage-polish.css?v=signature-audit-20261124-2">
+  <link rel="stylesheet" href="homepage-polish.css?v=project-discovery-20261128-1">
   <link rel="stylesheet" href="impact.css?v=evidence-impact-20261123-1">
   <link rel="stylesheet" href="quick-view.css?v=recruiter-quick-view-20261123-1">
   <link rel="stylesheet" href="hero-exit.css?v=signature-break-20261124-1">
@@ -46,7 +46,10 @@
   <script defer src="hero-exit.js?v=signature-break-20261124-1"></script>
   <script defer src="projects.js?v=evidence-impact-20261123-1"></script>
   <script defer src="content-extra.js?v=evidence-impact-20261123-1"></script>
-  <script defer src="main.js?v=signature-audit-20261124-2"></script>
+  <script defer src="project-renderer.js"></script>
+  <script defer src="content-resilience.js"></script>
+  <script defer src="clipboard.js"></script>
+  <script defer src="main.js?v=reading-tools-20261129-1"></script>
   <script defer src="experience.js?v=production-review-20261121-2"></script>
   <script defer src="immersive.js?v=signature-chapters-20261122-1"></script>
   <script defer src="v4-motion.js?v=signature-audit-20261124-2"></script>
@@ -55,7 +58,8 @@
   <script defer src="v6.js?v=production-review-20261121-2"></script>
   <script defer src="world.js?v=production-review-20261121-2"></script>
   <script defer src="world-continuity.js?v=production-review-20261121-2"></script>
-  <script defer src="interaction-system.js?v=signature-audit-20261124-2"></script>
+  <script defer src="image-geometry.js?v=20261129-1"></script>
+  <script defer src="interaction-system.js?v=walkthrough-geometry-20261129-1"></script>
 
   <script type="application/ld+json">
 {
@@ -70,8 +74,12 @@
   ]
 }
   </script>
-</head>
+  <link rel="stylesheet" href="content-resilience.css">
+<!-- GENERATED READING ASSETS START --><link rel="stylesheet" href="reading-tools.css"><script defer src="reading-documents.js"></script><script defer src="reading-tools.js"></script><!-- GENERATED READING ASSETS END --></head>
 <body class="portfolio-home">
+  <nav class="content-fallback-links" aria-label="Essential portfolio links">
+    <a href="#work">Work</a><a href="assets/Dharaksh_Kataria_Resume.pdf" download>Résumé</a><a href="#contact">Contact</a>
+  </nav>
   <a class="skip-link" href="#work">Skip to content</a>
   <button type="button" class="name-opening-skip" id="nameOpeningSkip" hidden>Skip to work</button>
   <button type="button" class="rift-forward-control" id="riftReturnToHero" hidden>Return to Name Hero</button>
@@ -169,7 +177,497 @@
             <div class="filter-list" id="projectFilters"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All work <span>06</span></button><button class="filter-button" type="button" data-filter="product" aria-pressed="false">Products</button><button class="filter-button" type="button" data-filter="research" aria-pressed="false">Research</button><button class="filter-button" type="button" data-filter="interactive" aria-pressed="false">Interactive</button></div>
             <span class="filter-count mono" id="filterCount" aria-live="polite">SHOWING 06 / 06</span>
           </div>
-          <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+          <div class="projects-grid" id="projectsGrid" aria-live="polite"><!-- GENERATED PROJECTS START -->
+<article class="project-card is-wide is-featured reveal" data-category="product" data-project="srmedu" style="--v8-vt-name:project-srmedu;--project-title-name:project-title-srmedu">
+      <header class="project-editorial-heading"><div class="project-num">FEATURED BUILD <span>LIVE PRODUCT · 2026</span></div><h3 class="project-title">SRM Smart Study Hub</h3><p>Making university learning less fragmented, more focused, and actually useful.</p></header>
+      <figure class="project-media">
+        <a class="project-visual visual-study" href="projects/srmedu.html" aria-label="Read SRM Smart Study Hub case study">
+          <img class="project-screenshot" src="assets/media/srmedu-dashboard-provided-20261121.jpg" alt="SRM Smart Study Hub dashboard showing the semester catalogue and study tools" width="1024" height="666" loading="eager" decoding="async">
+          <span class="project-preview-hint" aria-hidden="true">View case study</span>
+        </a>
+        <figcaption class="project-visual-tag">OWNER-SUPPLIED DASHBOARD · 21 NOV 2026</figcaption>
+      </figure>
+      <div class="project-info">
+        <div class="project-info-left">
+
+          <p class="project-summary">Course resources, exam intelligence and study tools in one academic workspace.</p>
+          <p class="project-role">Independent creator &amp; developer</p>
+          <dl class="project-highlights"><div><dt>Content</dt><dd>67 subjects · 6 semesters</dd></div><div><dt>Delivery</dt><dd>Offline-first PWA</dd></div><div><dt>Integrations</dt><dd>Firebase · Drive · BYOK tutor</dd></div></dl>
+          <div class="impact-snapshot " data-evidence-kind="owner-analytics">
+      <p class="impact-kind">Owner-reported analytics</p>
+      <dl class="impact-metrics">
+        <div><dt>active users</dt><dd>802</dd></div><div><dt>events</dt><dd>7,853</dd></div>
+      </dl>
+      <p class="impact-period">2 Oct–10 Nov 2026</p>
+      <p class="impact-scope">GA4 figures reported in the résumé.</p>
+      <p class="impact-limitation">Owner-reported figures. Raw analytics exports are unavailable in this portfolio.</p>
+      <a class="impact-source" href="assets/Dharaksh_Kataria_Resume.pdf#page=1" target="_blank" rel="noopener noreferrer" aria-label="SRM Smart Study Hub — Résumé · analytics record">Résumé · analytics record</a>
+    </div>
+        </div>
+        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
+      </div>
+      <details class="project-decisions project-xray" data-project-xray="srmedu" open>
+      <summary>
+        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
+        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
+        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
+        <span class="project-xray-chevron" aria-hidden="true">＋</span>
+      </summary>
+      <div class="project-xray-content" data-lens="architecture">
+        <div class="xray-toolbar" role="tablist" aria-label="Inspect SRM Smart Study Hub">
+          <button type="button" role="tab" id="xray-srmedu-challenge" aria-controls="xray-srmedu-challenge-panel" aria-selected="false" tabindex="-1" data-lens="challenge">Challenge</button><button type="button" role="tab" id="xray-srmedu-architecture" aria-controls="xray-srmedu-architecture-panel" aria-selected="true" tabindex="0" data-lens="architecture">Architecture</button><button type="button" role="tab" id="xray-srmedu-tradeoff" aria-controls="xray-srmedu-tradeoff-panel" aria-selected="false" tabindex="-1" data-lens="tradeoff">Trade-off</button><button type="button" role="tab" id="xray-srmedu-evidence" aria-controls="xray-srmedu-evidence-panel" aria-selected="false" tabindex="-1" data-lens="evidence">Evidence</button>
+        </div>
+        <div class="xray-workbench">
+          <div class="xray-system">
+            <p class="xray-map-label">EDTECH <span>COMPONENT MAP</span></p>
+            <div class="xray-map is-branches" role="group" aria-label="SRM Smart Study Hub documented components">
+              <svg class="xray-connectors" aria-hidden="true"></svg>
+              <button type="button" class="xray-node" data-node="0" aria-pressed="true" aria-controls="xray-srmedu-component"><span class="xray-node-layer">Vanilla JavaScript</span><strong>Study interface</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="1" aria-pressed="false" aria-controls="xray-srmedu-component"><span class="xray-node-layer">PWA caching</span><strong>Offline access</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="2" aria-pressed="false" aria-controls="xray-srmedu-component"><span class="xray-node-layer">Firebase Auth / Firestore</span><strong>Accounts &amp; progress</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="3" aria-pressed="false" aria-controls="xray-srmedu-component"><span class="xray-node-layer">Drive / BYOK providers</span><strong>Documents &amp; tutor</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>
+            </div>
+            <p class="xray-map-caption">Select a component to inspect its role. Simplified relationships from project documentation.</p>
+          </div>
+          <div class="xray-inspection">
+            <div class="xray-pane" role="tabpanel" id="xray-srmedu-challenge-panel" aria-labelledby="xray-srmedu-challenge" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE PRODUCT / CHALLENGE</span>
+              <h4>The problem to solve</h4>
+              <p>Notes, slides, exam papers and study tools often live in disconnected folders and apps. Finding the right material — and figuring out what matters — takes time students do not have.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-srmedu-architecture-panel" aria-labelledby="xray-srmedu-architecture" tabindex="0" >
+              <span class="xray-pane-label">LIVE PRODUCT / ARCHITECTURE</span>
+              <h4>How the system fits</h4>
+              <p>Modular vanilla JavaScript, offline-first PWA caching, Firebase Auth / Firestore modules, cloud document integration and a BYOK multi-model tutor. Some cloud features may vary by production rollout.</p>
+              <div class="xray-component" id="xray-srmedu-component" aria-live="polite"><h5>Study interface</h5><p>The modular academic workspace brings the subject catalogue, exam intelligence and study tools together.</p></div>
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-srmedu-tradeoff-panel" aria-labelledby="xray-srmedu-tradeoff" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE PRODUCT / TRADE-OFF</span>
+              <h4>The engineering choice</h4>
+              <p>Offline content access reduces network dependence. Account, document and tutor features still depend on their configured services.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-srmedu-evidence-panel" aria-labelledby="xray-srmedu-evidence" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE PRODUCT / EVIDENCE</span>
+              <h4>What the record shows</h4>
+              <p>Reported 802 active users and 7,853 events during 2 Oct–10 Nov 2026. Analytics figures are owner-reported.</p>
+
+              <p class="project-scope">Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xray-footer"><span>DOCUMENTED SYSTEM / 2026</span><a class="project-evidence-link" href="projects/srmedu.html#cp-chapter-cp-results">Read evidence and limitations</a></div>
+      </div>
+    </details>
+      <div class="project-linkbar">
+        <a class="project-case-open" href="projects/srmedu.html" aria-label="Read SRM Smart Study Hub case study">Read case study</a>
+        <a class="project-direct project-live" href="https://www.srmedu.in/" target="_blank" rel="noopener noreferrer" aria-label="Open SRM Smart Study Hub external website">LIVE WEBSITE <span>↗</span></a>
+      </div></article>
+<article class="project-card  reveal" data-category="research" data-project="kv" style="--v8-vt-name:project-kv;--project-title-name:project-title-kv">
+
+      <figure class="project-media">
+        <a class="project-visual visual-kv" href="projects/kv.html" aria-label="Read Less memory. More context. case study">
+          <div class="visual-content"><div class="kv-art"><div class="kv-title">Context has<br><i>a memory cost.</i></div><div class="kv-labels"><span>FULL CONTEXT</span><span>MORE RETAINED STATE</span></div><div class="kv-cells"><span class="warm"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="warm"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="warm"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><div class="kv-divider"></div><div class="kv-labels"><span>SELECTIVE RETENTION</span><strong>260-TOKEN BUDGET</strong></div><div class="kv-cells"><span class="warm"></span><span class="warm"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="warm"></span><span class="warm"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="warm"></span><span class="warm"></span></div><div class="kv-result"><strong>7.11 MiB</strong> RETAINED KV / STUDY</div></div></div>
+          <span class="project-preview-hint" aria-hidden="true">View case study</span>
+        </a>
+        <figcaption class="project-visual-tag">ORIGINAL SYSTEM VISUAL</figcaption>
+      </figure>
+      <div class="project-info">
+        <div class="project-info-left">
+          <div class="project-num">02 — EXPERIMENTAL</div><h3 class="project-title">Less memory. More context.</h3>
+          <p class="project-summary">Researching KV-cache compression for long-context LLMs.</p>
+
+          <div class="project-stack"><span>Python</span><span>PyTorch</span><span>Transformers</span><span>Qwen2.5</span></div>
+          <div class="impact-snapshot " data-evidence-kind="experimental">
+      <p class="impact-kind">Experimental research measurement</p>
+      <dl class="impact-metrics">
+        <div><dt>mean retained KV · full → compressed</dt><dd>42.53 → 7.11 MiB</dd></div><div><dt>all-facts recall · full → compressed</dt><dd>83.3% → 80.0%</dd></div>
+      </dl>
+      <p class="impact-period">Report dated 31 Oct 2026</p>
+      <p class="impact-scope">V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.</p>
+      <p class="impact-limitation">The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.</p>
+      <a class="impact-source" href="https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails" target="_blank" rel="noopener noreferrer" aria-label="Less memory. More context. — Phase 3 report · V2 results">Phase 3 report · V2 results</a>
+    </div>
+        </div>
+        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
+      </div>
+      <details class="project-decisions project-xray" data-project-xray="kv" >
+      <summary>
+        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
+        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
+        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
+        <span class="project-xray-chevron" aria-hidden="true">＋</span>
+      </summary>
+      <div class="project-xray-content" data-lens="architecture">
+        <div class="xray-toolbar" role="tablist" aria-label="Inspect Less memory. More context.">
+          <button type="button" role="tab" id="xray-kv-challenge" aria-controls="xray-kv-challenge-panel" aria-selected="false" tabindex="-1" data-lens="challenge">Challenge</button><button type="button" role="tab" id="xray-kv-architecture" aria-controls="xray-kv-architecture-panel" aria-selected="true" tabindex="0" data-lens="architecture">Architecture</button><button type="button" role="tab" id="xray-kv-tradeoff" aria-controls="xray-kv-tradeoff-panel" aria-selected="false" tabindex="-1" data-lens="tradeoff">Trade-off</button><button type="button" role="tab" id="xray-kv-evidence" aria-controls="xray-kv-evidence-panel" aria-selected="false" tabindex="-1" data-lens="evidence">Evidence</button>
+        </div>
+        <div class="xray-workbench">
+          <div class="xray-system">
+            <p class="xray-map-label">LLM SYSTEMS <span>COMPONENT MAP</span></p>
+            <div class="xray-map is-pipeline" role="group" aria-label="Less memory. More context. documented components">
+              <svg class="xray-connectors" aria-hidden="true"></svg>
+              <button type="button" class="xray-node" data-node="0" aria-pressed="true" aria-controls="xray-kv-component"><span class="xray-node-layer">Qwen2.5-1.5B</span><strong>Model &amp; context</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="1" aria-pressed="false" aria-controls="xray-kv-component"><span class="xray-node-layer">Observation-guided retention</span><strong>Select retained states</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="2" aria-pressed="false" aria-controls="xray-kv-component"><span class="xray-node-layer">KV budget / absolute RoPE</span><strong>Decode within budget</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="3" aria-pressed="false" aria-controls="xray-kv-component"><span class="xray-node-layer">Reproducible artifacts</span><strong>Evaluate &amp; compare</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>
+            </div>
+            <p class="xray-map-caption">Select a component to inspect its role. Dashed paths mark validation.</p>
+          </div>
+          <div class="xray-inspection">
+            <div class="xray-pane" role="tabpanel" id="xray-kv-challenge-panel" aria-labelledby="xray-kv-challenge" tabindex="0" hidden>
+              <span class="xray-pane-label">EXPERIMENTAL / CHALLENGE</span>
+              <h4>The problem to solve</h4>
+              <p>Autoregressive inference retains key/value states that grow with context length. Reducing retained states without collapsing recall requires careful selection and correct decoding.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-kv-architecture-panel" aria-labelledby="xray-kv-architecture" tabindex="0" >
+              <span class="xray-pane-label">EXPERIMENTAL / ARCHITECTURE</span>
+              <h4>How the system fits</h4>
+              <p>PyTorch + Hugging Face Transformers on Qwen2.5-1.5B. Exact post-decode KV budget enforcement, absolute RoPE positions, reproducible seeds and independently checked benchmark artifacts.</p>
+              <div class="xray-component" id="xray-kv-component" aria-live="polite"><h5>Model &amp; context</h5><p>PyTorch and Hugging Face Transformers provide the model used in the documented long-context experiments.</p></div>
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-kv-tradeoff-panel" aria-labelledby="xray-kv-tradeoff" tabindex="0" hidden>
+              <span class="xray-pane-label">EXPERIMENTAL / TRADE-OFF</span>
+              <h4>The engineering choice</h4>
+              <p>Retaining fewer KV states lowers retained-cache size. The documented recall difference and unresolved consistency issues constrain the result.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-kv-evidence-panel" aria-labelledby="xray-kv-evidence" tabindex="0" hidden>
+              <span class="xray-pane-label">EXPERIMENTAL / EVIDENCE</span>
+              <h4>What the record shows</h4>
+              <p>One corrected 60-question experiment: 42.53 → 7.11 MiB mean retained KV; 83.3% → 80.0% all-facts recall (full-cache → compressed).</p>
+
+              <p class="project-scope">Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xray-footer"><span>DOCUMENTED SYSTEM / 2026</span><a class="project-evidence-link" href="projects/kv.html#cp-chapter-cp-results">Read evidence and limitations</a></div>
+      </div>
+    </details>
+      <div class="project-linkbar">
+        <a class="project-case-open" href="projects/kv.html" aria-label="Read Less memory. More context. case study">Read case study</a>
+        <a class="project-direct project-live" href="https://github.com/dharaksh2807-svg/iitB/blob/main/PHASE3_RESEARCH_REPORT.md" target="_blank" rel="noopener noreferrer" aria-label="Open Less memory. More context. external website">RESEARCH <span>↗</span></a><a class="project-direct project-source" href="https://github.com/dharaksh2807-svg/iitB" target="_blank" rel="noopener noreferrer" aria-label="View Less memory. More context. source code">GITHUB <span>↗</span></a>
+      </div></article>
+<article class="project-card  reveal" data-category="product" data-project="projectmatch" style="--v8-vt-name:project-projectmatch;--project-title-name:project-title-projectmatch">
+
+      <figure class="project-media">
+        <a class="project-visual visual-match" href="projects/projectmatch.html" aria-label="Read ProjectMatch case study">
+          <img class="project-screenshot" src="assets/media/projectmatch-capture-01.webp" alt="ProjectMatch public collaboration platform" width="1280" height="800" loading="lazy" decoding="async">
+          <span class="project-preview-hint" aria-hidden="true">View case study</span>
+        </a>
+        <figcaption class="project-visual-tag">PUBLIC INTERFACE · 19 NOV 2026</figcaption>
+      </figure>
+      <div class="project-info">
+        <div class="project-info-left">
+          <div class="project-num">03 — LIVE DEMO</div><h3 class="project-title">ProjectMatch</h3>
+          <p class="project-summary">Skills-based team matching and project collaboration.</p>
+
+          <div class="project-stack"><span>Next.js</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span></div>
+          <div class="impact-snapshot " data-evidence-kind="repository-structure">
+      <p class="impact-kind">Repository-supported engineering</p>
+      <dl class="impact-metrics">
+        <div><dt>Prisma model declarations</dt><dd>28</dd></div>
+      </dl>
+      <p class="impact-period">Repository revision · 24 Oct 2026 UTC</p>
+      <p class="impact-scope">Model declarations counted in prisma/schema.prisma.</p>
+      <p class="impact-limitation">Schema scope is documented. Ranking quality and performance claims require separate evidence.</p>
+      <a class="impact-source" href="https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/prisma/schema.prisma" target="_blank" rel="noopener noreferrer" aria-label="ProjectMatch — Prisma schema · pinned revision">Prisma schema · pinned revision</a>
+    </div>
+        </div>
+        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
+      </div>
+      <details class="project-decisions project-xray" data-project-xray="projectmatch" >
+      <summary>
+        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
+        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
+        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
+        <span class="project-xray-chevron" aria-hidden="true">＋</span>
+      </summary>
+      <div class="project-xray-content" data-lens="architecture">
+        <div class="xray-toolbar" role="tablist" aria-label="Inspect ProjectMatch">
+          <button type="button" role="tab" id="xray-projectmatch-challenge" aria-controls="xray-projectmatch-challenge-panel" aria-selected="false" tabindex="-1" data-lens="challenge">Challenge</button><button type="button" role="tab" id="xray-projectmatch-architecture" aria-controls="xray-projectmatch-architecture-panel" aria-selected="true" tabindex="0" data-lens="architecture">Architecture</button><button type="button" role="tab" id="xray-projectmatch-tradeoff" aria-controls="xray-projectmatch-tradeoff-panel" aria-selected="false" tabindex="-1" data-lens="tradeoff">Trade-off</button><button type="button" role="tab" id="xray-projectmatch-evidence" aria-controls="xray-projectmatch-evidence-panel" aria-selected="false" tabindex="-1" data-lens="evidence">Evidence</button>
+        </div>
+        <div class="xray-workbench">
+          <div class="xray-system">
+            <p class="xray-map-label">FULL STACK <span>COMPONENT MAP</span></p>
+            <div class="xray-map is-pipeline" role="group" aria-label="ProjectMatch documented components">
+              <svg class="xray-connectors" aria-hidden="true"></svg>
+              <button type="button" class="xray-node" data-node="0" aria-pressed="true" aria-controls="xray-projectmatch-component"><span class="xray-node-layer">Next.js / TypeScript</span><strong>Collaboration UI</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="1" aria-pressed="false" aria-controls="xray-projectmatch-component"><span class="xray-node-layer">NextAuth / weighted matching</span><strong>Application workflows</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="2" aria-pressed="false" aria-controls="xray-projectmatch-component"><span class="xray-node-layer">Prisma / PostgreSQL</span><strong>Relational persistence</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="3" aria-pressed="false" aria-controls="xray-projectmatch-component"><span class="xray-node-layer">Vitest / Playwright</span><strong>Test infrastructure</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>
+            </div>
+            <p class="xray-map-caption">Select a component to inspect its role. Dashed paths mark validation.</p>
+          </div>
+          <div class="xray-inspection">
+            <div class="xray-pane" role="tabpanel" id="xray-projectmatch-challenge-panel" aria-labelledby="xray-projectmatch-challenge" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE DEMO / CHALLENGE</span>
+              <h4>The problem to solve</h4>
+              <p>Student teams commonly form through existing networks rather than aligning around complementary skills, time availability and project needs.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-projectmatch-architecture-panel" aria-labelledby="xray-projectmatch-architecture" tabindex="0" >
+              <span class="xray-pane-label">LIVE DEMO / ARCHITECTURE</span>
+              <h4>How the system fits</h4>
+              <p>Next.js + TypeScript, PostgreSQL with 28 Prisma models, NextAuth, provider SDKs, test infrastructure with Vitest and Playwright.</p>
+              <div class="xray-component" id="xray-projectmatch-component" aria-live="polite"><h5>Collaboration UI</h5><p>Project and skill profiles, role applications and messaging form the collaboration interface.</p></div>
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-projectmatch-tradeoff-panel" aria-labelledby="xray-projectmatch-tradeoff" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE DEMO / TRADE-OFF</span>
+              <h4>The engineering choice</h4>
+              <p>Weighted compatibility makes ranking explicit. Its usefulness still needs evaluation with real teams and configured provider services.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-projectmatch-evidence-panel" aria-labelledby="xray-projectmatch-evidence" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE DEMO / EVIDENCE</span>
+              <h4>What the record shows</h4>
+              <p>28 Prisma schema models confirmed in repository. Hackathon ranking and performance metrics remain organizer / test-evidence dependent.</p>
+
+              <p class="project-scope">Development is ongoing. Features depend on application configuration and external service availability.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xray-footer"><span>DOCUMENTED SYSTEM / 2026</span><a class="project-evidence-link" href="projects/projectmatch.html#cp-chapter-cp-results">Read evidence and limitations</a></div>
+      </div>
+    </details>
+      <div class="project-linkbar">
+        <a class="project-case-open" href="projects/projectmatch.html" aria-label="Read ProjectMatch case study">Read case study</a>
+        <a class="project-direct project-live" href="https://projectmatch-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open ProjectMatch external website">LIVE WEBSITE <span>↗</span></a><a class="project-direct project-source" href="https://github.com/dharaksh2807-svg/projectmatch" target="_blank" rel="noopener noreferrer" aria-label="View ProjectMatch source code">GITHUB <span>↗</span></a>
+      </div></article>
+<article class="project-card is-compact reveal" data-category="interactive" data-project="metro" style="--v8-vt-name:project-metro;--project-title-name:project-title-metro">
+
+      <figure class="project-media">
+        <a class="project-visual visual-metro" href="projects/metro.html" aria-label="Read Metro Runner 3D case study">
+          <div class="visual-content"><svg class="metro-svg" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="metSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#203a3c"/><stop offset="1" stop-color="#50746b"/></linearGradient><linearGradient id="metRail" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#111e1d"/><stop offset="1" stop-color="#566a61"/></linearGradient><linearGradient id="metTrain" x1="0" x2="1"><stop offset="0" stop-color="#e4b28d"/><stop offset=".55" stop-color="#d47f62"/><stop offset="1" stop-color="#b65d4d"/></linearGradient></defs><rect width="960" height="470" fill="url(#metSky)"/><circle cx="710" cy="105" r="62" fill="#e2a77d" opacity=".5"/><g fill="#254542"><rect x="0" y="104" width="92" height="246"/><rect x="88" y="70" width="81" height="276"/><rect x="166" y="130" width="66" height="206"/><rect x="735" y="100" width="55" height="255"/><rect x="785" y="45" width="89" height="300"/><rect x="875" y="85" width="85" height="290"/></g><g stroke="#77a0a0" opacity=".36"><path d="M0 350 H960 M0 320 H960 M0 295 H960"/><path d="M0 0V335 M85 0V340 M165 0V340 M785 0V340 M880 0V340"/></g><path d="M385 235 L575 235 L1020 470 H-55Z" fill="url(#metRail)"/><path d="M421 235 L336 470 M539 235 L635 470" stroke="#a7ada0" stroke-width="8"/><path d="M456 235 L445 470 M503 235 L520 470" stroke="#7c847b" stroke-width="6"/><g class="metro-track" stroke="#b1a896" opacity=".6" stroke-width="5"><path d="M365 247 H600 M350 271 H623 M330 301 H654 M295 343 H704 M250 408 H793"/></g><path d="M505 260 L615 268 L766 470 H512Z" fill="url(#metTrain)" stroke="#f3c39b" stroke-width="2"/><path d="M525 275 L600 279 L628 336 L532 328Z" fill="#23373b"/><path d="M540 283 L570 286 L583 317 L541 313Z" fill="#719c9c"/><path d="M581 287 L597 289 L614 318 L593 315Z" fill="#719c9c"/><path d="M546 351 L672 365" stroke="#8c4c46" stroke-width="7"/><path d="M513 283 L524 287 L535 324 L523 321Z" fill="#ffd5a2"/><g transform="translate(421 316)"><ellipse cx="26" cy="115" rx="46" ry="12" fill="#0c1e21" opacity=".4"/><circle cx="24" cy="2" r="16" fill="#f0c59d"/><path d="M10 18 Q24 10 40 20 L46 71 L5 70Z" fill="#e97650"/><path d="M12 69 L5 114 M40 70 L49 114" fill="none" stroke="#1a2527" stroke-width="12" stroke-linecap="round"/><path d="M7 30 L-8 57 M43 28 L56 53" stroke="#eab38e" stroke-width="10" stroke-linecap="round"/></g><path d="M0 395 L230 286 M960 411 L745 284" stroke="#a1baab" stroke-width="9" opacity=".55"/></svg><div class="metro-title-card">BUILT TO<br><span>keep moving.</span></div><div class="metro-overlay"><span class="metro-square"></span>PROCEDURAL WORLD / IN DEVELOPMENT</div></div>
+          <span class="project-preview-hint" aria-hidden="true">View case study</span>
+        </a>
+        <figcaption class="project-visual-tag">ORIGINAL CONCEPT ART · IN DEVELOPMENT</figcaption>
+      </figure>
+      <div class="project-info">
+        <div class="project-info-left">
+          <div class="project-num">04 — IN DEVELOPMENT</div><h3 class="project-title">Metro Runner 3D</h3>
+          <p class="project-summary">An endless runner built from geometry, systems and timing.</p>
+
+          <div class="project-stack"><span>Three.js</span><span>TypeScript</span><span>WebGL</span><span>Vite</span></div>
+
+        </div>
+        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
+      </div>
+      <details class="project-decisions project-xray" data-project-xray="metro" >
+      <summary>
+        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
+        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
+        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
+        <span class="project-xray-chevron" aria-hidden="true">＋</span>
+      </summary>
+      <div class="project-xray-content" data-lens="architecture">
+        <div class="xray-toolbar" role="tablist" aria-label="Inspect Metro Runner 3D">
+          <button type="button" role="tab" id="xray-metro-challenge" aria-controls="xray-metro-challenge-panel" aria-selected="false" tabindex="-1" data-lens="challenge">Challenge</button><button type="button" role="tab" id="xray-metro-architecture" aria-controls="xray-metro-architecture-panel" aria-selected="true" tabindex="0" data-lens="architecture">Architecture</button><button type="button" role="tab" id="xray-metro-tradeoff" aria-controls="xray-metro-tradeoff-panel" aria-selected="false" tabindex="-1" data-lens="tradeoff">Trade-off</button><button type="button" role="tab" id="xray-metro-evidence" aria-controls="xray-metro-evidence-panel" aria-selected="false" tabindex="-1" data-lens="evidence">Evidence</button>
+        </div>
+        <div class="xray-workbench">
+          <div class="xray-system">
+            <p class="xray-map-label">REAL-TIME 3D <span>COMPONENT MAP</span></p>
+            <div class="xray-map is-pipeline" role="group" aria-label="Metro Runner 3D documented components">
+              <svg class="xray-connectors" aria-hidden="true"></svg>
+              <button type="button" class="xray-node" data-node="0" aria-pressed="true" aria-controls="xray-metro-component"><span class="xray-node-layer">Procedural generation</span><strong>Generated track</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="1" aria-pressed="false" aria-controls="xray-metro-component"><span class="xray-node-layer">TypeScript / game systems</span><strong>Movement &amp; collision</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="2" aria-pressed="false" aria-controls="xray-metro-component"><span class="xray-node-layer">Three.js / WebGL / Web Audio</span><strong>World &amp; feedback</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="3" aria-pressed="false" aria-controls="xray-metro-component"><span class="xray-node-layer">Tests in development</span><strong>Gameplay regression</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>
+            </div>
+            <p class="xray-map-caption">Select a component to inspect its role. Dashed paths mark validation.</p>
+          </div>
+          <div class="xray-inspection">
+            <div class="xray-pane" role="tabpanel" id="xray-metro-challenge-panel" aria-labelledby="xray-metro-challenge" tabindex="0" hidden>
+              <span class="xray-pane-label">IN DEVELOPMENT / CHALLENGE</span>
+              <h4>The problem to solve</h4>
+              <p>Procedural runners are deceptively complex: movement, train geometry, collisions and generated obstacles must stay synchronized at increasingly high speeds.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-metro-architecture-panel" aria-labelledby="xray-metro-architecture" tabindex="0" >
+              <span class="xray-pane-label">IN DEVELOPMENT / ARCHITECTURE</span>
+              <h4>How the system fits</h4>
+              <p>Three.js, TypeScript, WebGL and Vite, with procedural track generation, collision systems, Web Audio, and automated gameplay regression tests.</p>
+              <div class="xray-component" id="xray-metro-component" aria-live="polite"><h5>Generated track</h5><p>Procedural tracks and obstacles create the runner’s changing environment.</p></div>
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-metro-tradeoff-panel" aria-labelledby="xray-metro-tradeoff" tabindex="0" hidden>
+              <span class="xray-pane-label">IN DEVELOPMENT / TRADE-OFF</span>
+              <h4>The engineering choice</h4>
+              <p>Procedural generation creates variety. Solvability and collision behavior need gameplay regression evidence across generated sequences.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-metro-evidence-panel" aria-labelledby="xray-metro-evidence" tabindex="0" hidden>
+              <span class="xray-pane-label">IN DEVELOPMENT / EVIDENCE</span>
+              <h4>What the record shows</h4>
+              <p>Technical systems and tests are in development. Public release and final visual-quality certification are not claimed.</p>
+
+              <p class="project-scope">Metro Runner is in private development. No playable deployment or source repository is linked from this portfolio; visuals are original conceptual art.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xray-footer"><span>DOCUMENTED SYSTEM / 2026</span><a class="project-evidence-link" href="projects/metro.html#cp-chapter-cp-results">Read evidence and limitations</a></div>
+      </div>
+    </details>
+      <div class="project-linkbar">
+        <a class="project-case-open" href="projects/metro.html" aria-label="Read Metro Runner 3D case study">Read case study</a>
+        <span class="private-pill">NO PUBLIC DEMO</span>
+      </div></article>
+<article class="project-card is-compact reveal" data-category="product" data-project="oodp" style="--v8-vt-name:project-oodp;--project-title-name:project-title-oodp">
+
+      <figure class="project-media">
+        <a class="project-visual visual-oodp" href="projects/oodp.html" aria-label="Read OODP Mastery case study">
+          <img class="project-screenshot" src="assets/media/oodp-capture-01.webp" alt="OODP Mastery public learning interface" width="1280" height="800" loading="lazy" decoding="async">
+          <span class="project-preview-hint" aria-hidden="true">View case study</span>
+        </a>
+        <figcaption class="project-visual-tag">PUBLIC INTERFACE · 19 NOV 2026</figcaption>
+      </figure>
+      <div class="project-info">
+        <div class="project-info-left">
+          <div class="project-num">05 — LIVE PRODUCT</div><h3 class="project-title">OODP Mastery</h3>
+          <p class="project-summary">C++ learning through explanations, runtime models and executable examples.</p>
+
+          <div class="project-stack"><span>C++</span><span>JavaScript</span><span>HTML / CSS</span><span>Compiler integration</span></div>
+          <div class="impact-snapshot " data-evidence-kind="owner-analytics">
+      <p class="impact-kind">Owner-reported analytics</p>
+      <dl class="impact-metrics">
+        <div><dt>active users</dt><dd>2,765</dd></div><div><dt>events</dt><dd>71,726</dd></div>
+      </dl>
+      <p class="impact-period">1–28 May 2026</p>
+      <p class="impact-scope">GA4 figures reported in the résumé.</p>
+      <p class="impact-limitation">Owner-reported figures. Raw analytics exports are unavailable in this portfolio.</p>
+      <a class="impact-source" href="assets/Dharaksh_Kataria_Resume.pdf#page=1" target="_blank" rel="noopener noreferrer" aria-label="OODP Mastery — Résumé · analytics record">Résumé · analytics record</a>
+    </div>
+        </div>
+        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
+      </div>
+      <details class="project-decisions project-xray" data-project-xray="oodp" >
+      <summary>
+        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
+        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
+        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
+        <span class="project-xray-chevron" aria-hidden="true">＋</span>
+      </summary>
+      <div class="project-xray-content" data-lens="architecture">
+        <div class="xray-toolbar" role="tablist" aria-label="Inspect OODP Mastery">
+          <button type="button" role="tab" id="xray-oodp-challenge" aria-controls="xray-oodp-challenge-panel" aria-selected="false" tabindex="-1" data-lens="challenge">Challenge</button><button type="button" role="tab" id="xray-oodp-architecture" aria-controls="xray-oodp-architecture-panel" aria-selected="true" tabindex="0" data-lens="architecture">Architecture</button><button type="button" role="tab" id="xray-oodp-tradeoff" aria-controls="xray-oodp-tradeoff-panel" aria-selected="false" tabindex="-1" data-lens="tradeoff">Trade-off</button><button type="button" role="tab" id="xray-oodp-evidence" aria-controls="xray-oodp-evidence-panel" aria-selected="false" tabindex="-1" data-lens="evidence">Evidence</button>
+        </div>
+        <div class="xray-workbench">
+          <div class="xray-system">
+            <p class="xray-map-label">EDTECH <span>COMPONENT MAP</span></p>
+            <div class="xray-map is-branches" role="group" aria-label="OODP Mastery documented components">
+              <svg class="xray-connectors" aria-hidden="true"></svg>
+              <button type="button" class="xray-node" data-node="0" aria-pressed="true" aria-controls="xray-oodp-component"><span class="xray-node-layer">HTML / CSS / JavaScript</span><strong>Learning interface</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="1" aria-pressed="false" aria-controls="xray-oodp-component"><span class="xray-node-layer">Visual learning models</span><strong>Runtime explanations</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="2" aria-pressed="false" aria-controls="xray-oodp-component"><span class="xray-node-layer">Embedded execution</span><strong>Run C++ examples</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="3" aria-pressed="false" aria-controls="xray-oodp-component"><span class="xray-node-layer">Study workflows / AI support</span><strong>Revision &amp; assistance</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>
+            </div>
+            <p class="xray-map-caption">Select a component to inspect its role. Simplified relationships from project documentation.</p>
+          </div>
+          <div class="xray-inspection">
+            <div class="xray-pane" role="tabpanel" id="xray-oodp-challenge-panel" aria-labelledby="xray-oodp-challenge" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE PRODUCT / CHALLENGE</span>
+              <h4>The problem to solve</h4>
+              <p>Many students study object-oriented programming as vocabulary, without grasping memory behavior, dispatch, exception flow or why a design works.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-oodp-architecture-panel" aria-labelledby="xray-oodp-architecture" tabindex="0" >
+              <span class="xray-pane-label">LIVE PRODUCT / ARCHITECTURE</span>
+              <h4>How the system fits</h4>
+              <p>An interactive HTML, CSS and JavaScript learning site with embedded C++ execution, visual explanations, revision workflows and AI support.</p>
+              <div class="xray-component" id="xray-oodp-component" aria-live="polite"><h5>Learning interface</h5><p>An interactive learning site organizes five teaching units, 30+ topics and 100+ code examples.</p></div>
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-oodp-tradeoff-panel" aria-labelledby="xray-oodp-tradeoff" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE PRODUCT / TRADE-OFF</span>
+              <h4>The engineering choice</h4>
+              <p>Embedded execution supports experimentation. External compiler and AI integrations introduce service dependencies.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-oodp-evidence-panel" aria-labelledby="xray-oodp-evidence" tabindex="0" hidden>
+              <span class="xray-pane-label">LIVE PRODUCT / EVIDENCE</span>
+              <h4>What the record shows</h4>
+              <p>Reported 2,765 active users, 71,726 events during 1–28 May 2026; analytics source documented in the résumé.</p>
+
+              <p class="project-scope">Analytics figures are self-reported in provided career records. They are not independent third-party certification.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xray-footer"><span>DOCUMENTED SYSTEM / 2026</span><a class="project-evidence-link" href="projects/oodp.html#cp-chapter-cp-results">Read evidence and limitations</a></div>
+      </div>
+    </details>
+      <div class="project-linkbar">
+        <a class="project-case-open" href="projects/oodp.html" aria-label="Read OODP Mastery case study">Read case study</a>
+        <a class="project-direct project-live" href="https://oops-mastery.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open OODP Mastery external website">LIVE WEBSITE <span>↗</span></a><a class="project-direct project-source" href="https://github.com/dharaksh2807-svg/oops-mastery." target="_blank" rel="noopener noreferrer" aria-label="View OODP Mastery source code">GITHUB <span>↗</span></a>
+      </div></article>
+<article class="project-card is-compact reveal" data-category="product" data-project="fairshift" style="--v8-vt-name:project-fairshift;--project-title-name:project-title-fairshift">
+
+      <figure class="project-media">
+        <a class="project-visual visual-fair" href="projects/fairshift.html" aria-label="Read FairShift case study">
+          <div class="visual-content"><div class="fair-dashboard"><div class="fair-head"><strong>FAIR / SHIFT</strong><span>PAY TRANSPARENCY</span></div><div class="fair-dash-title">A clearer workday.</div><div class="fair-subtitle">EXAMPLE WORKFLOW · NO REAL PAYROLL DATA</div><div class="fair-table"><div class="fair-row"><span>Hours recorded</span><strong>CHECKED</strong></div><div class="fair-row"><span>Breaks & overtime</span><strong>CALCULATED</strong></div><div class="fair-row"><span>Wage discrepancy</span><strong>REVIEWABLE</strong></div><div class="fair-row"><span>Dispute status</span><strong>TRACKABLE</strong></div></div><div class="fair-total"><span>YOUR WORK, EXPLAINED.</span><strong>↗</strong></div></div><div class="fair-stamp">WORK / WAGES / TRUST</div></div>
+          <span class="project-preview-hint" aria-hidden="true">View case study</span>
+        </a>
+        <figcaption class="project-visual-tag">ORIGINAL SYSTEM VISUAL</figcaption>
+      </figure>
+      <div class="project-info">
+        <div class="project-info-left">
+          <div class="project-num">06 — HACKATHON PROTOTYPE</div><h3 class="project-title">FairShift</h3>
+          <p class="project-summary">Making work hours, wages and disputes easier to understand.</p>
+
+          <div class="project-stack"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Supabase</span></div>
+          <div class="impact-snapshot " data-evidence-kind="repository-audit">
+      <p class="impact-kind">Repository audit · prototype</p>
+      <dl class="impact-metrics">
+        <div><dt>local app/SQL tests</dt><dd>62 passed · 1 skipped</dd></div>
+      </dl>
+      <p class="impact-period">Audit dated 27 Oct 2026</p>
+      <p class="impact-scope">Focused local app/SQL suite · PGlite Auth shim · 0 failed.</p>
+      <p class="impact-limitation">Repository-reported run. Real Supabase preflight failed. Production readiness remains unverified.</p>
+      <a class="impact-source" href="https://github.com/dharaksh2807-svg/hackathon/blob/7b0cceb2b361af7b69f494ba9b473546ca41de1d/docs/AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer" aria-label="FairShift — Pre-submission audit · exact checks">Pre-submission audit · exact checks</a>
+    </div>
+        </div>
+        <div class="project-arrow-wrap"><span class="project-open" aria-hidden="true">↗</span></div>
+      </div>
+      <details class="project-decisions project-xray" data-project-xray="fairshift" >
+      <summary>
+        <span class="project-xray-symbol" aria-hidden="true">⌖</span>
+        <span class="project-xray-label">Engineering X-Ray<small>Explore the system behind the interface</small></span>
+        <span class="project-xray-hint">INTERACTIVE INSPECTOR</span>
+        <span class="project-xray-chevron" aria-hidden="true">＋</span>
+      </summary>
+      <div class="project-xray-content" data-lens="architecture">
+        <div class="xray-toolbar" role="tablist" aria-label="Inspect FairShift">
+          <button type="button" role="tab" id="xray-fairshift-challenge" aria-controls="xray-fairshift-challenge-panel" aria-selected="false" tabindex="-1" data-lens="challenge">Challenge</button><button type="button" role="tab" id="xray-fairshift-architecture" aria-controls="xray-fairshift-architecture-panel" aria-selected="true" tabindex="0" data-lens="architecture">Architecture</button><button type="button" role="tab" id="xray-fairshift-tradeoff" aria-controls="xray-fairshift-tradeoff-panel" aria-selected="false" tabindex="-1" data-lens="tradeoff">Trade-off</button><button type="button" role="tab" id="xray-fairshift-evidence" aria-controls="xray-fairshift-evidence-panel" aria-selected="false" tabindex="-1" data-lens="evidence">Evidence</button>
+        </div>
+        <div class="xray-workbench">
+          <div class="xray-system">
+            <p class="xray-map-label">FULL STACK <span>COMPONENT MAP</span></p>
+            <div class="xray-map is-pipeline" role="group" aria-label="FairShift documented components">
+              <svg class="xray-connectors" aria-hidden="true"></svg>
+              <button type="button" class="xray-node" data-node="0" aria-pressed="true" aria-controls="xray-fairshift-component"><span class="xray-node-layer">Next.js dashboards</span><strong>Worker &amp; employer</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="1" aria-pressed="false" aria-controls="xray-fairshift-component"><span class="xray-node-layer">Supabase / PostgreSQL RLS</span><strong>Authorized records</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="2" aria-pressed="false" aria-controls="xray-fairshift-component"><span class="xray-node-layer">SQL / integer-paise arithmetic</span><strong>Transactional pay rules</strong><span class="xray-node-indicator" aria-hidden="true"></span></button><button type="button" class="xray-node" data-node="3" aria-pressed="false" aria-controls="xray-fairshift-component"><span class="xray-node-layer">App / SQL audit</span><strong>Focused validation</strong><span class="xray-node-indicator" aria-hidden="true"></span></button>
+            </div>
+            <p class="xray-map-caption">Select a component to inspect its role. Dashed paths mark validation.</p>
+          </div>
+          <div class="xray-inspection">
+            <div class="xray-pane" role="tabpanel" id="xray-fairshift-challenge-panel" aria-labelledby="xray-fairshift-challenge" tabindex="0" hidden>
+              <span class="xray-pane-label">HACKATHON PROTOTYPE / CHALLENGE</span>
+              <h4>The problem to solve</h4>
+              <p>Workers and employers need understandable records of shifts, overtime, breaks and disagreements over calculated wages.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-fairshift-architecture-panel" aria-labelledby="xray-fairshift-architecture" tabindex="0" >
+              <span class="xray-pane-label">HACKATHON PROTOTYPE / ARCHITECTURE</span>
+              <h4>How the system fits</h4>
+              <p>Next.js and Supabase/PostgreSQL with row-level security, transactional SQL functions and integer-paise financial arithmetic.</p>
+              <div class="xray-component" id="xray-fairshift-component" aria-live="polite"><h5>Worker &amp; employer</h5><p>Separate dashboards expose attendance transitions, wage discrepancies and structured disputes.</p></div>
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-fairshift-tradeoff-panel" aria-labelledby="xray-fairshift-tradeoff" tabindex="0" hidden>
+              <span class="xray-pane-label">HACKATHON PROTOTYPE / TRADE-OFF</span>
+              <h4>The engineering choice</h4>
+              <p>Database transactions and row-level security centralize correctness constraints. The documented local tests leave production readiness unverified.</p>
+
+
+            </div><div class="xray-pane" role="tabpanel" id="xray-fairshift-evidence-panel" aria-labelledby="xray-fairshift-evidence" tabindex="0" hidden>
+              <span class="xray-pane-label">HACKATHON PROTOTYPE / EVIDENCE</span>
+              <h4>What the record shows</h4>
+              <p>Repository pre-submission audit records 62 passed · 1 skipped in the focused local app/SQL suite. Live deployment readiness was not established.</p>
+
+              <p class="project-scope">This is a hackathon prototype; not a live payroll or payment-processing service.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xray-footer"><span>DOCUMENTED SYSTEM / 2026</span><a class="project-evidence-link" href="projects/fairshift.html#cp-chapter-cp-results">Read evidence and limitations</a></div>
+      </div>
+    </details>
+      <div class="project-linkbar">
+        <a class="project-case-open" href="projects/fairshift.html" aria-label="Read FairShift case study">Read case study</a>
+        <a class="project-direct project-source" href="https://github.com/dharaksh2807-svg/hackathon" target="_blank" rel="noopener noreferrer" aria-label="View FairShift source code">GITHUB <span>↗</span></a>
+      </div></article>
+<!-- GENERATED PROJECTS END --></div>
           <div class="work-footer reveal"><span class="work-footnote">INTERFACE CAPTURES AND ORIGINAL SYSTEM VISUALS ARE LABELED THROUGHOUT.</span><button id="allProjectsButton" type="button" class="text-link-button">See the complete project archive <span>↗</span></button></div>
         </div>
       </section>
@@ -362,7 +860,7 @@
           <span class="mono dimension-number" id="dimensionNumber">01 / 03 — PRODUCT SYSTEMS</span>
           <h3 id="dimensionHeading">Build for<br><em>actual people.</em></h3>
           <p id="dimensionDescription">Data models, reliable interfaces and useful tools — engineering that holds up after the first impression.</p>
-          <button class="dimension-flip" id="dimensionFlip" type="button" aria-label="Flip the three-dimensional core object">FLIP THE CORE <span aria-hidden="true">↻</span></button>
+          <button class="dimension-flip" id="dimensionFlip" type="button" aria-label="Flip the core object">FLIP THE CORE <span aria-hidden="true">↻</span></button>
           <div class="dimension-switcher" role="group" aria-label="Choose spatial discipline">
             <button type="button" data-dimension="product" aria-pressed="true">01 / PRODUCT</button>
             <button type="button" data-dimension="intelligence" aria-pressed="false">02 / AI</button>
@@ -386,9 +884,16 @@
     </section>
 
     <section class="archive-section section-light" id="archive" aria-labelledby="archiveTitle">
-      <div class="wrap"><div class="archive-heading reveal"><div><span class="eyebrow eyebrow-dark">[ 07 / CURATED ARCHIVE ]</span><h2 id="archiveTitle">Selected <em>archive.</em></h2></div><p>A focused collection of supporting builds, prototypes and experiments. Every entry has context and a clear status.</p></div>
+      <div class="wrap"><div class="archive-heading reveal"><div><span class="eyebrow eyebrow-dark">[ 07 / CURATED ARCHIVE ]</span><h2 id="archiveTitle">Selected <em>archive.</em></h2></div><p>A focused collection of supporting builds, prototypes and experiments. Every entry has context and a clear status. <a class="archive-index-link" href="projects.html">Browse the project index ↗</a></p></div>
       <div class="archive-toolbar reveal"><label for="archiveSearch">FIND A PROJECT <span>⌕</span></label><input type="search" id="archiveSearch" placeholder="Search by project, technology, domain…" autocomplete="off"><span id="archiveCount" class="mono" aria-live="polite">6 PROJECTS</span></div>
-      <div class="archive-list" id="archiveList"></div></div>
+      <div class="archive-list" id="archiveList"><!-- GENERATED ARCHIVE START -->
+<article class="archive-row reveal archive-card" data-project="regula" data-search="regulastream streaming rag / ai systems python · fastapi · websockets · rrf research prototype python fastapi react websockets bm25 gemini docker"><span class="archive-index">07</span><div class="archive-main"><span class="archive-kind">STREAMING RAG / AI SYSTEMS</span><h3 class="archive-name">RegulaStream</h3><p class="archive-summary">Retrieval before the question ends.</p><span class="archive-status">RESEARCH PROTOTYPE</span></div><span class="archive-stack">Python · FastAPI · WebSockets · RRF</span><div class="archive-actions"><a class="archive-open" href="projects/regula.html">STORY ↗</a><a href="https://github.com/dharaksh2807-svg/samsung-prisma" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div></article>
+<article class="archive-row reveal archive-card" data-project="revalue" data-search="revalue circular economy react 19 · vite · recharts · leaflet interactive prototype react vite leaflet recharts qr codes"><span class="archive-index">08</span><div class="archive-main"><span class="archive-kind">CIRCULAR ECONOMY</span><h3 class="archive-name">ReValue</h3><p class="archive-summary">Making material recovery systems understandable.</p><span class="archive-status">INTERACTIVE PROTOTYPE</span></div><span class="archive-stack">React 19 · Vite · Recharts · Leaflet</span><div class="archive-actions"><a class="archive-open" href="projects/revalue.html">STORY ↗</a><a href="https://revalue-gray.vercel.app/" target="_blank" rel="noopener noreferrer">WEBSITE ↗</a></div></article>
+<article class="archive-row reveal archive-card" data-project="postpro" data-search="linkedinpostpro generative ai / satire next.js · react · openai · groq documented deployment next.js react tailwind openai groq"><span class="archive-index">09</span><div class="archive-main"><span class="archive-kind">GENERATIVE AI / SATIRE</span><h3 class="archive-name">LinkedInPostPro</h3><p class="archive-summary">The internet has enough corporate buzzwords.</p><span class="archive-status">DOCUMENTED DEPLOYMENT</span></div><span class="archive-stack">Next.js · React · OpenAI · Groq</span><div class="archive-actions"><a class="archive-open" href="projects/postpro.html">STORY ↗</a><a href="https://linkedinpostpro.vercel.app/" target="_blank" rel="noopener noreferrer">WEBSITE ↗</a><a href="https://github.com/dharaksh2807-svg/linkedinpost." target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div></article>
+<article class="archive-row reveal archive-card" data-project="micchami" data-search="micchami dukkadam interactive storytelling html · css · canvas · svg · web audio documented deployment html css javascript svg canvas web audio"><span class="archive-index">10</span><div class="archive-main"><span class="archive-kind">INTERACTIVE STORYTELLING</span><h3 class="archive-name">Micchami Dukkadam</h3><p class="archive-summary">Personalized cultural storytelling for the browser.</p><span class="archive-status">DOCUMENTED DEPLOYMENT</span></div><span class="archive-stack">HTML · CSS · Canvas · SVG · Web Audio</span><div class="archive-actions"><a class="archive-open" href="projects/micchami.html">STORY ↗</a><a href="https://micchami-dukkadam.vercel.app/" target="_blank" rel="noopener noreferrer">WEBSITE ↗</a><a href="https://github.com/dharaksh2807-svg/Micchami-Dukkadam." target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div></article>
+<article class="archive-row reveal archive-card" data-project="alarm" data-search="nexus / alarmcluster mobile / productivity react · capacitor · android studio early prototype react vite capacitor android gradle"><span class="archive-index">11</span><div class="archive-main"><span class="archive-kind">MOBILE / PRODUCTIVITY</span><h3 class="archive-name">Nexus / AlarmCluster</h3><p class="archive-summary">An alarm that expects you to wake up.</p><span class="archive-status">EARLY PROTOTYPE</span></div><span class="archive-stack">React · Capacitor · Android Studio</span><div class="archive-actions"><a class="archive-open" href="projects/alarm.html">STORY ↗</a><span>PRIVATE / CONCEPT</span></div></article>
+<article class="archive-row reveal archive-card" data-project="toll" data-search="smart toll plaza python / desktop python · tkinter academic project python tkinter gui"><span class="archive-index">16</span><div class="archive-main"><span class="archive-kind">PYTHON / DESKTOP</span><h3 class="archive-name">Smart Toll Plaza</h3><p class="archive-summary">A practical GUI experiment for vehicle toll workflows.</p><span class="archive-status">ACADEMIC PROJECT</span></div><span class="archive-stack">Python · Tkinter</span><div class="archive-actions"><a class="archive-open" href="projects/toll.html">STORY ↗</a><a href="https://github.com/dharaksh2807-svg/Smart-Toll-Plaza" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div></article>
+<!-- GENERATED ARCHIVE END --></div></div>
     </section>
 
     <section class="recognition-section section-light" id="recognition" aria-labelledby="recognitionTitle">
@@ -422,7 +927,8 @@
             <p id="quickViewSummary">Computer Science and Engineering undergraduate at SRM Institute of Science and Technology, specializing in software engineering.</p>
             <p class="quick-view-focus">Building across education, full-stack applications, LLM systems and interactive graphics.</p>
             <dl class="quick-view-facts"><div><dt>Based in</dt><dd>Chennai, India</dd></div><div><dt>Education</dt><dd>B.Tech CSE · SRMIST<br>2025 — 2029</dd></div></dl>
-            <footer class="quick-view-footer"><div><p class="quick-view-kicker">CONTINUE THE CONVERSATION</p><a class="quick-view-email" id="quickViewEmail"></a></div><nav id="quickViewLinks" aria-label="Recruiter resources"></nav></footer>
+            <footer class="quick-view-footer"><div><p class="quick-view-kicker">CONTINUE THE CONVERSATION</p><a class="quick-view-email" id="quickViewEmail"></a></div><a class="quick-view-profile" href="profile.html">Shareable engineering profile ↗</a><a class="quick-view-profile" data-resume-preview href="assets/Dharaksh_Kataria_Resume.pdf">Preview résumé</a>
+      <nav id="quickViewLinks" aria-label="Recruiter resources"></nav></footer>
           </section>
           <section class="quick-view-work" aria-labelledby="quickViewWorkTitle"><p class="quick-view-kicker">SELECTED ENGINEERING</p><h3 id="quickViewWorkTitle">Three ways I build.</h3><div id="quickViewProjects"></div></section>
         </div>

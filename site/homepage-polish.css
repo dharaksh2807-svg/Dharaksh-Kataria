@@ -804,3 +804,29 @@ html.motion-off .portfolio-home #work .project-card .project-media,html.motion-o
     grid-template-columns:repeat(4,minmax(0,1fr))
   }
 }
+
+/* Measured text contrast corrections preserve the existing palette and layout. */
+.portfolio-home #work :is(.xray-pane-label,.xray-footer .project-evidence-link) { color:#80512f; }
+.portfolio-home #timeline .timeline-date { color:#71513a; }
+.portfolio-home #timeline :is(.eyebrow-dark,.timeline-controls > .mono,.timeline-head > p,.timeline-feature > p,.timeline-feature > button) { color:#526459; }
+.portfolio-home :is(#timeline,#archive,#recognition) h2 em { color:#a35c40; }
+.portfolio-home .disc-number { color:#616b5d; }
+.portfolio-home #archive :is(.archive-index,.archive-summary,.archive-status,.archive-stack) { color:#5c665b; }
+.portfolio-home #archive .archive-kind { color:#80512f; }
+/* Expand the narrow search glyph's hit area without moving the header. */
+.portfolio-home #searchTrigger { position:relative; }
+.portfolio-home #searchTrigger::before { content:'';position:absolute;left:50%;top:0;width:max(100%,24px);height:100%;transform:translateX(-50%); }
+/* Keep search results reachable at browser zoom and short viewport heights. */
+@media (max-height:600px) {
+  .palette { padding:12px 20px; }
+  .palette-dialog { display:flex;flex-direction:column;max-height:calc(100dvh - 24px);min-height:0; }
+  .palette-input-wrap,.palette-footer { flex-shrink:0; }
+  .palette-results { min-height:0;overflow-y:auto;padding:6px; }
+  .palette-footer { padding:8px 12px;gap:5px 10px;font-size:9px; }
+  .palette-footer > span { padding:0; }
+}
+.portfolio-home #timeline .timeline-feature > span { color:#80512f; }
+.portfolio-home #archive :is(.eyebrow-dark,.archive-toolbar label,#archiveCount,.archive-actions > span) { color:#526459; }
+.portfolio-home :is(#archive,#timeline,#recognition,#contact,#capabilities) :is(a,button,input,summary):focus-visible { outline-color:#80512f; }
+
+.portfolio-home #archive .archive-index-link{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:4px;color:#80512f}

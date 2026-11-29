@@ -1,0 +1,84 @@
+/* Static recruiter reading, using the portfolio's existing type and palette. */
+.recruiter-profile {
+  --paper: #eee8dc;
+  --ink: #292722;
+  --copper: #80512f;
+  --champagne: #d7b68a;
+  background: var(--paper);
+  color: var(--ink);
+}
+.recruiter-profile a { text-decoration: underline; text-underline-offset: 4px; }
+.recruiter-profile a:focus-visible { outline: 2px solid var(--copper); outline-offset: 5px; }
+.profile-header, .recruiter-profile main { width: min(1100px, calc(100% - 96px)); margin-inline: auto; }
+.profile-header { display: flex; justify-content: space-between; align-items: center; padding-block: 28px; border-bottom: 1px solid #cbbfae; gap: 24px; font-size: 13px; }
+.profile-header .profile-mark { font-size: 24px; font-weight: 700; letter-spacing: -.09em; text-decoration: none; }
+.profile-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-block: 64px 36px; }
+.profile-kicker { font: 400 10px/1.6 var(--font-mono); letter-spacing: .09em; color: var(--copper); }
+.profile-intro h1 { font-size: clamp(60px, 7vw, 92px); font-weight: 500; letter-spacing: -.065em; line-height: .98; margin-top: 18px; }
+.profile-intro h1 em { color: var(--copper); }
+.profile-position { padding-top: 5px; font-size: 16px; }
+.profile-position > p + p { margin-top: 12px; color: #615b51; }
+.profile-facts { display: flex; flex-wrap: wrap; gap: 20px 36px; margin: 24px 0 0; }
+.profile-facts dt { font: 10px var(--font-mono); text-transform: uppercase; color: #615b51; margin-bottom: 7px; }
+.profile-facts dd { margin: 0; font-size: 13px; line-height: 1.6; }
+.profile-resources { display: flex; flex-wrap: wrap; gap: 16px 30px; padding-block: 22px; border-block: 1px solid #cbbfae; font-size: 13px; }
+.profile-section-heading { padding-block: 44px 28px; }
+.profile-section-heading h2 { font: 400 38px/1.2 var(--font-serif); margin-top: 6px; }
+.profile-story { display: grid; grid-template-columns: 1fr 1.65fr; gap: 64px; padding-block: 32px 38px; border-top: 1px solid #cbbfae; }
+.profile-story h3 { font-size: 31px; font-weight: 500; line-height: 1.15; letter-spacing: -.04em; margin-top: 14px; max-width: 13ch; }
+.profile-status { display: inline-block; margin-top: 20px; padding: 5px 8px; border: 1px solid #cbbfae; font: 10px/1.5 var(--font-mono); }
+.profile-role { margin-top: 12px; font-size: 13px; color: #615b51; }
+.profile-contribution { font-size: 16px; }
+.profile-stack { margin-top: 16px; font-size: 12px; line-height: 1.8; color: #615b51; }
+.profile-stack > span { font: 10px var(--font-mono); color: var(--copper); margin-right: 8px; }
+.profile-story .impact-snapshot { margin-top: 20px; padding-top: 18px; border-top: 1px solid #d2c7b7; }
+.profile-story .impact-kind { font: 10px/1.6 var(--font-mono); text-transform: uppercase; color: var(--copper); }
+.profile-story .impact-metrics { display: flex; gap: 26px; margin: 14px 0; }
+.profile-story .impact-metrics > div { flex: 1; display: flex; flex-direction: column-reverse; gap: 5px; }
+.profile-story .impact-metrics dt { font-size: 12px; color: #615b51; line-height: 1.5; }
+.profile-story .impact-metrics dd { margin: 0; font: 30px/1.2 var(--font-serif); }
+.profile-story :is(.impact-period, .impact-scope, .impact-limitation, .profile-note) { margin-top: 9px; font-size: 12px; line-height: 1.7; color: #615b51; }
+.profile-story .impact-source { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--copper); }
+.profile-case { display: inline-block; margin-top: 20px; font-size: 13px; font-weight: 500; }
+.profile-footer { display: flex; flex-wrap: wrap; gap: 16px 30px; padding-block: 28px 44px; border-top: 1px solid #cbbfae; font-size: 13px; }
+.profile-footer p { width: 100%; color: #615b51; }
+@media (max-width: 700px) {
+  .profile-header, .recruiter-profile main { width: calc(100% - 44px); }
+  .profile-header { padding-block: 20px; font-size: 12px; }
+  .profile-intro { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; }
+  .profile-story { grid-template-columns: 1fr; gap: 22px; }
+  .profile-story h3 { max-width: none; }
+  .profile-story .impact-metrics { flex-wrap: wrap; gap: 16px; }
+  .profile-story .impact-metrics > div { min-width: 130px; }
+  .profile-resources a { overflow-wrap: anywhere; }
+}
+@page { size: A4; margin: 16mm; }
+@media print {
+  html { scroll-behavior: auto; }
+  .recruiter-profile { background: white; color: #20201c; }
+  .profile-header, .recruiter-profile main { width: 100%; }
+  .profile-header { padding-block: 0 12px; }
+  .profile-intro { padding-block: 24px; gap: 30px; grid-template-columns: 1fr 1fr; }
+  .profile-intro h1 { font-size: 54px; }
+  .profile-position { font-size: 12px; }
+  .profile-resources { gap: 14px; padding-block: 14px; font-size: 11px; }
+  .profile-section-heading { padding-block: 24px 16px; }
+  .profile-section-heading h2 { font-size: 28px; }
+  .profile-story { grid-template-columns: 1fr 1.7fr; gap: 28px; padding-block: 22px; break-inside: avoid; }
+  .profile-story h3 { font-size: 24px; }
+  .profile-contribution { font-size: 12px; }
+  .profile-story :is(.impact-period, .impact-scope, .impact-limitation, .profile-note, .impact-source, .profile-stack) { font-size: 10px; }
+  .profile-story .impact-metrics dd { font-size: 24px; }
+  .profile-footer { padding-bottom: 0; break-inside: avoid; }
+  .skip-link { display: none; }
+}
+/* Cooperate with the homepage's native cross-document navigation. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@media print {
+  .profile-story { padding-block: 18px; }
+  .profile-story .impact-snapshot { margin-top: 12px; padding-top: 10px; }
+  .profile-story .impact-metrics { margin-block: 10px; }
+  .profile-story :is(.impact-period, .impact-scope, .impact-limitation, .profile-note) { margin-top: 6px; line-height: 1.5; }
+  .profile-footer { padding-top: 16px; gap: 8px 24px; font-size: 11px; }
+}

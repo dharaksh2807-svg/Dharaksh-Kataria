@@ -163,3 +163,5 @@ html.quick-view-active :is(.rift-home .intro, #nameOpening)::before,
 html.quick-view-active :is(.rift-home .intro, #nameOpening)::after,
 html.quick-view-active :is(.rift-home .intro, #nameOpening) *::before,
 html.quick-view-active :is(.rift-home .intro, #nameOpening) *::after { animation-play-state: paused !important; }
+
+.quick-view-profile{display:inline-block;margin-top:16px;font-size:13px;text-decoration:underline;text-underline-offset:4px;color:inherit}

@@ -498,8 +498,14 @@
   });
   jump.addEventListener('change',()=>moveTo(steps.findIndex(step=>step.id===jump.value)));
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&opened&&!host.inert){e.preventDefault();e.stopPropagation();setOpen(false);return;}
-    if(e.altKey&&e.key.toLowerCase()==='g'&&!e.repeat&&!host.inert){e.preventDefault();if(prefs.hidden)setHidden(false);setOpen(!opened);}
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    if(e.key==='Escape' && !e.altKey && !e.ctrlKey && !e.metaKey && opened && !host.inert){e.preventDefault();e.stopPropagation();setOpen(false);return;}
+    const ownsInput = e.target.closest?.('input,textarea,select,[contenteditable],[role="textbox"],[role="combobox"],[role="slider"],dialog,[role="dialog"],canvas,#worldCanvasWrap,#prooflab,#journeySticky,.project-xray');
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key.toLowerCase() === 'g' && !e.repeat && !host.inert && !ownsInput) {
+      e.preventDefault();
+      if (prefs.hidden) setHidden(false);
+      setOpen(!opened);
+    }
   },true);
   // The compact dock yields to the header trigger when it would cover content.
   // Canvas chapters and navigation strips count as essential content too.
