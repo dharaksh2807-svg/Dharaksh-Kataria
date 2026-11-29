@@ -22,6 +22,13 @@ let html = block(original, 'PROJECTS', data.projects.map(p => {
   const classes = `project-card ${p.size === 'wide' ? 'is-wide is-featured' : p.size === 'compact' ? 'is-compact' : ''} reveal`;
   return `<article class="${classes}" data-category="${p.category}" data-project="${p.id}" style="--v8-vt-name:project-${p.id};--project-title-name:project-title-${p.id}">${render.projectCard(p)}</article>`;
 }).join('\n'));
+// Version the coupled input assets from their exact bytes, independent of dates.
+const interactionHash = require('node:crypto').createHash('sha256');
+for (const asset of ['interaction-system.css', 'interaction-system.js']) {
+  interactionHash.update(asset).update('\0').update(fs.readFileSync(path.join(site, asset))).update('\0');
+}
+const interactionVersion = interactionHash.digest('hex').slice(0, 16);
+html = html.replace(/(interaction-system\.(?:css|js))\?v=[^"\s]+/g, `$1?v=${interactionVersion}`);
 html = block(html, 'ARCHIVE', data.archive.map(a => {
   const search = `${a.name} ${a.kind} ${a.stack} ${a.status} ${a.technologies.join(' ')}`.toLowerCase().replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   return `<article class="archive-row reveal archive-card" data-project="${a.id}" data-search="${search}">${render.archiveCard(a)}</article>`;

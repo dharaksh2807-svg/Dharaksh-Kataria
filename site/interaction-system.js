@@ -139,11 +139,69 @@
   const blocked = () => disabled() || root.matches('.hero-exit-active,.name-intro-active,.name-hero-pending') || !!document.querySelector(modal);
   const eligible = node => node instanceof Element && node !== root && node.isConnected && !node.closest(excluded) && !node.closest('[hidden],[inert],[aria-disabled="true"],:disabled');
 
+  // A caret hit alone can snap to text several pixels away. Only retain the
+  // native I-beam when the point actually intersects selectable glyph geometry.
+  function overSelectableText() {
+    if (target.closest(controls + ',.timeline-rail') || getComputedStyle(target).userSelect === 'none') return false;
+    if (!document.caretPositionFromPoint && !document.caretRangeFromPoint) return !!target.closest('p,h1,h2,h3,h4,h5,h6,li,dt,dd,span');
+    const caret = document.caretPositionFromPoint?.(x, y);
+    const legacy = !caret && document.caretRangeFromPoint?.(x, y);
+    const node = caret?.offsetNode || legacy?.startContainer;
+    const offset = caret?.offset ?? legacy?.startOffset;
+    if (node?.nodeType !== Node.TEXT_NODE || !target.contains(node) || !node.textContent.trim()) return false;
+    if (getComputedStyle(node.parentElement).userSelect === 'none') return false;
+    const range = document.createRange();
+    range.setStart(node, Math.max(0, offset - 1));
+    range.setEnd(node, Math.min(node.length, offset + 1));
+    return [...range.getClientRects()].some(box => x >= box.left - 1 && x <= box.right + 1 && y >= box.top && y <= box.bottom);
+  }
+  function cursorTone() {
+    if (target.closest('img,picture,svg,.project-visual')) return 'image';
+    for (let node = target; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.backgroundImage !== 'none') return 'image';
+      const color = style.backgroundColor.match(/[\d.]+/g)?.map(Number);
+      if (!color || color.length > 3 && color[3] < .9) continue;
+      const [r, g, b] = color.slice(0, 3).map(value => {
+        value /= 255;
+        return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+      });
+      return .2126 * r + .7152 * g + .0722 * b > .35 ? 'ivory' : 'dark';
+    }
+    return 'dark';
+  }
+  function syncCursor() {
+    if (blocked() || !mouse || !eligible(target) || !getSelection()?.isCollapsed || overSelectableText()) {
+      hideCursor();
+      return false;
+    }
+    const control = target.closest(controls);
+    const rail = target.closest('.timeline-rail');
+    const draggable = rail && rail.scrollWidth > rail.clientWidth;
+    const external = control?.matches('a[href^="http"]') && control.origin !== location.origin;
+    const mode = draggable && !control ? 'drag' : mousePressed ? 'press' : opticalActive ? 'optical' : control?.matches('.project-visual') ? 'view' : external ? 'external' : control ? 'control' : 'point';
+    // Commit the entire handoff within this event, before the browser can paint.
+    position.style.transform = `translate3d(${x}px,${y}px,0)`;
+    cursor.dataset.mode = mode;
+    cursor.dataset.tone = cursorTone();
+    label.textContent = mode === 'view' ? 'VIEW' : mode === 'drag' ? '↔ DRAG' : mode === 'external' ? '↗' : '';
+    if (nativeTarget !== target) {
+      restoreNative();
+      nativeTarget = target;
+      nativeTarget.classList.add('signature-native-hidden');
+    }
+    cursor.hidden = false;
+    return true;
+  }
   function restoreNative() {
     nativeTarget?.classList.remove('signature-native-hidden');
     nativeTarget = null;
   }
-  function hideCursor() { cursor.hidden = true; restoreNative(); }
+  function hideCursor() {
+    cursor.hidden = true;
+    cursor.removeAttribute('data-mode');
+    restoreNative();
+  }
   function cancelInspection() {
     clearTimeout(dwellTimer);
     dwellTimer = 0;
@@ -243,7 +301,16 @@
     surface = null;
     bounds = null;
   }
-  function cancelTap() {
+  function cancelTap(smooth = false) {
+    press?.control.classList.remove('signature-pressed');
+    if (smooth && tap) {
+      const node = tap;
+      press = null;
+      tapAnimation?.cancel();
+      tapAnimation = node.animate([{ opacity: 0, scale: .7 }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+      tapAnimation.finished.then(() => { if (tap === node) cancelTap(); }, () => {});
+      return;
+    }
     tapAnimation?.cancel();
     tapAnimation = null;
     tap?.remove();
@@ -293,7 +360,6 @@
       geometryDirty = false;
       const current = document.elementFromPoint(x, y);
       if (current !== target) {
-        hideCursor();
         cancelInspection();
         resetLight();
         resetSurface();
@@ -336,24 +402,7 @@
       visual.style.setProperty('--signature-depth-y', `${Math.max(-1, Math.min(1, (y - previewBounds.top) / previewBounds.height * 2 - 1)) * travelY}px`);
     }
     if (opticalActive && optics) drawOptics();
-    const control = target.closest(controls);
-    const rail = target.closest('.timeline-rail');
-    const draggable = rail && rail.scrollWidth > rail.clientWidth;
-    // Keep the native I-beam and text selection free of a decorative ring.
-    const text = !control && !draggable && target.closest('p,h1,h2,h3,h4,li,dt,dd,span');
-    if (text) { hideCursor(); return; }
-    cursor.hidden = false;
-    if (nativeTarget !== target) {
-      restoreNative();
-      nativeTarget = target;
-      nativeTarget.classList.add('signature-native-hidden');
-    }
-    position.style.transform = `translate3d(${x}px,${y}px,0)`;
-    const external = control?.matches('a[href^="http"]') && control.origin !== location.origin;
-    const mode = draggable && !control ? 'drag' : mousePressed ? 'press' : opticalActive ? 'optical' : control?.matches('.project-visual') ? 'view' : external ? 'external' : control ? 'control' : 'point';
-    cursor.dataset.mode = mode;
-    cursor.dataset.tone = target.closest('.project-visual') ? 'image' : target.closest('.button-light,.section-light,.timeline-section,.archive-section,.recognition-section,.contact-section') ? 'ivory' : 'dark';
-    label.textContent = mode === 'view' ? 'VIEW' : mode === 'drag' ? '↔ DRAG' : mode === 'external' ? '↗' : '';
+    if (!syncCursor()) return;
     if (surface && bounds) {
       const dx = Math.max(-1, Math.min(1, (x - bounds.left) / bounds.width * 2 - 1));
       const dy = Math.max(-1, Math.min(1, (y - bounds.top) / bounds.height * 2 - 1));
@@ -368,14 +417,11 @@
   function move(event) {
     clearTimeout(scrollTimer);
     scrolling = false;
-    if (press && (event.pointerId !== press.id || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8)) cancelTap();
+    if (press && (event.pointerId !== press.id || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8)) cancelTap(true);
     // Actual pointer type handles a mouse attached to a primarily touch device.
     // Touch compatibility MouseEvents never enter these PointerEvent handlers.
     mouse = event.pointerType === 'mouse';
     target = event.target;
-    // Until the next paint, a new native target owns the pointer. Never display
-    // the custom pointer over a child whose native cursor has not been hidden.
-    if (nativeTarget !== target) hideCursor();
     x = event.clientX;
     y = event.clientY;
     position.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -398,6 +444,7 @@
       resetSurface();
       if (surfaces.has(next)) { surface = next; bounds = next.getBoundingClientRect(); }
     }
+    syncCursor();
     schedule();
   }
   document.addEventListener('pointermove', move, { passive: true });
@@ -408,7 +455,7 @@
     if (event.pointerType !== 'mouse') { mouse = false; hideCursor(); resetLight(); resetSurface(); }
     if (blocked() || event.button !== 0 || !event.isPrimary || !eligible(event.target)) return;
     if (event.pointerType === 'mouse') {
-      if (!event.target.closest(controls + ',.timeline-rail')) { hideCursor(); return; }
+      if (!event.target.closest(controls + ',.timeline-rail')) { reset(); return; }
       mousePressed = true;
       schedule();
       ringAnimation?.cancel();
@@ -416,8 +463,10 @@
       return;
     }
     const control = event.target.closest(controls);
-    if (!control || control.matches(existingPulse)) return;
-    press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    if (!control) return;
+    press = { id: event.pointerId, x: event.clientX, y: event.clientY, control };
+    control.classList.add('signature-pressed');
+    if (control.matches(existingPulse)) return;
     tap = document.createElement('span');
     tap.className = 'signature-tap';
     tap.setAttribute('aria-hidden', 'true');
@@ -432,18 +481,27 @@
       ringAnimation?.cancel();
       if (!blocked()) ringAnimation = ring.animate([{ scale: .82 }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
     }
-    if (!press || event.pointerId !== press.id || !tap) return;
+    if (!press || event.pointerId !== press.id) return;
+    press.control.classList.remove('signature-pressed');
+    if (!tap) { press = null; return; }
+    if (!press.control.contains(document.elementFromPoint(event.clientX, event.clientY))) { cancelTap(true); return; }
     const node = tap;
     press = null;
     tapAnimation = node.animate([{ opacity: .5, scale: .8 }, { opacity: 0, scale: 1.35 }], { duration: 320, easing: 'ease-out' });
     tapAnimation.finished.then(() => { if (tap === node) cancelTap(); }, () => {});
   }, { passive: true });
   document.addEventListener('pointercancel', reset, { passive: true });
+  document.addEventListener('lostpointercapture', event => {
+    if (press?.id === event.pointerId) cancelTap(true);
+    if (event.pointerType === 'mouse') { mousePressed = false; ringAnimation?.cancel(); schedule(); }
+  }, { passive: true });
   document.addEventListener('selectstart', reset);
   document.addEventListener('selectionchange', () => {
     if (!getSelection()?.isCollapsed) reset();
   });
   document.addEventListener('keydown', reset);
+  document.addEventListener('dragstart', reset);
+  document.addEventListener('contextmenu', reset);
   document.addEventListener('focusin', () => {
     resetLight();
     if (blocked()) reset();
@@ -458,7 +516,7 @@
   reduced.addEventListener('change', reset);
   forced.addEventListener('change', reset);
   function invalidateGeometry() {
-    if (!mouse || (!inspected && !surface && !lightSurface)) return;
+    if (!mouse) return;
     geometryDirty = true;
     schedule();
   }
@@ -472,13 +530,15 @@
     ? (value || '').split(/\s+/).filter(name => name && !name.startsWith('signature-')).sort().join(' ')
     : (value || '').replace(/--signature-[\w-]+\s*:[^;]+;?/g, '').replace(/\s+/g, '');
   new MutationObserver(records => {
-    if (!mouse || (!inspected && !surface && !lightSurface)) return;
+    if (!mouse && !press && !tap) return;
+    if (blocked()) { reset(); return; }
+    if (!mouse) return;
     if (records.some(record => {
       const node = record.target;
       if (node.parentElement?.closest('.signature-pointer,.signature-lens') || node.matches?.('.signature-pointer,.signature-lens,.signature-accent,.signature-light,.signature-nav-line')) return false;
       return record.type !== 'attributes' || layoutValue(record.oldValue, record.attributeName) !== layoutValue(node.getAttribute(record.attributeName), record.attributeName);
     })) invalidateGeometry();
-  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'style', 'hidden', 'width', 'height', 'src', 'srcset', 'sizes'] });
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'width', 'height', 'src', 'srcset', 'sizes'] });
   function invalidateTargetMotion(event) {
     const visual = inspected?.closest('.project-visual');
     if ([visual, surface, lightSurface].some(node => node && (node.contains(event.target) || event.target.contains(node)))) invalidateGeometry();

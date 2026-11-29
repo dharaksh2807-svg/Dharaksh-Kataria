@@ -85,6 +85,8 @@
   translate: 0 var(--signature-drift, 0px);
   transition: translate var(--motion-enter, 360ms) var(--motion-ease, ease);
 }
+/* Pointer-tracked touch presses reuse the existing native active treatment. */
+:is(button,[role="button"]).signature-pressed:not(.signature-sweep) { scale: .99; }
 .signature-tap {
   position: fixed;
   z-index: 1050;
@@ -123,7 +125,7 @@ html.motion-off .signature-scroll-accent { translate: none; }
   border-color: var(--pointer-ink);
   box-shadow: 0 0 0 1px var(--pointer-keyline);
 }
-.signature-pointer-ring::before { background: var(--pointer-ink); }
+.signature-pointer-ring::before { background: #e6cba5; }
 .signature-pointer-label { color: var(--pointer-label); }
 .signature-pointer:is([data-mode="view"],[data-mode="drag"]) .signature-pointer-ring {
   background: var(--pointer-fill);
@@ -231,8 +233,8 @@ html.motion-off .signature-scroll-accent { translate: none; }
   transition: translate 180ms var(--motion-ease), opacity 160ms ease;
 }
 .signature-action:is(:hover,:focus-visible) > .signature-action-arrow { translate: 3px -2px; }
-.signature-action:active > .signature-action-label { translate: 0 1px; opacity: .8; }
-.signature-action:active > .signature-action-arrow { translate: 1px -1px; }
+.signature-action:is(:active,.signature-pressed) > .signature-action-label { translate: 0 1px; opacity: .8; }
+.signature-action:is(:active,.signature-pressed) > .signature-action-arrow { translate: 1px -1px; }
 .signature-surface:focus-visible > .signature-accent { opacity: 1; }
 .signature-directional:focus-visible > .signature-accent { translate: 3px 0; }
 .signature-fluid-nav { position: relative; }
@@ -305,17 +307,17 @@ html.motion-off .signature-action > .signature-action-arrow {
     background: #f5dbac;
     box-shadow: none;
   }
-  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) > .signature-accent {
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active,.signature-pressed) > .signature-accent {
     transform: translate3d(0, 0, 0) skewX(-22deg);
   }
-  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) {
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active,.signature-pressed) {
     color: #17211c;
   }
   html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-label,
   html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-arrow {
     transition: translate 180ms var(--motion-ease), opacity 160ms ease;
   }
-  html:not(.motion-off):not(.rift-static) .signature-sweep:active > .signature-accent { scale: .985; }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(:active,.signature-pressed) > .signature-accent { scale: .985; }
 }
 .palette-footer {
   display: flex;
@@ -332,9 +334,9 @@ html.motion-off .signature-action > .signature-action-arrow {
   padding: 2px 4px;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) > .signature-action-label,
-  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active) > .signature-action-arrow,
-  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep:is(.signature-hover,:focus-visible,:active)::after {
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active,.signature-pressed) > .signature-action-label,
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:focus-visible,:active,.signature-pressed) > .signature-action-arrow,
+  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep:is(.signature-hover,:focus-visible,:active,.signature-pressed)::after {
     color: inherit;
   }
   html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep::after {
@@ -342,7 +344,7 @@ html.motion-off .signature-action > .signature-action-arrow {
     z-index: 1;
     transition: translate 380ms var(--motion-ease);
   }
-  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep:is(.signature-hover,:focus-visible,:active)::after { translate: 3px -3px; }
+  html:not(.motion-off):not(.rift-static) .project-case-open.signature-sweep:is(.signature-hover,:focus-visible,:active,.signature-pressed)::after { translate: 3px -3px; }
 }
 /* Compression and attraction live inside the stationary primary target. */
 .signature-sweep,
@@ -355,11 +357,11 @@ html.motion-off .signature-action > .signature-action-arrow {
     transition-duration: 180ms, 0s, 0s;
     transition-delay: 0s, 380ms, 380ms;
   }
-  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:hover,:focus-visible,:active) { transition-delay: 0s; }
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(.signature-hover,:hover,:focus-visible,:active,.signature-pressed) { transition-delay: 0s; }
   html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-label,
   html:not(.motion-off):not(.rift-static) .signature-sweep > .signature-action-arrow { color: inherit; }
-  html:not(.motion-off):not(.rift-static) .signature-sweep:active > .signature-action-label { opacity: 1; }
-  html:not(.motion-off):not(.rift-static) .portfolio-home #work .project-card .project-case-open.signature-sweep:is(.signature-hover,:hover,:focus-visible,:active) {
+  html:not(.motion-off):not(.rift-static) .signature-sweep:is(:active,.signature-pressed) > .signature-action-label { opacity: 1; }
+  html:not(.motion-off):not(.rift-static) .portfolio-home #work .project-card .project-case-open.signature-sweep:is(.signature-hover,:hover,:focus-visible,:active,.signature-pressed) {
     background: #e7c59e;
     color: #17211c;
   }

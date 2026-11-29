@@ -1,0 +1,32 @@
+[
+  {
+    "name": "dark",
+    "expected": "dark",
+    "changed": 167,
+    "peak": 209
+  },
+  {
+    "name": "ivory",
+    "expected": "ivory",
+    "changed": 166,
+    "peak": 201
+  },
+  {
+    "name": "copper",
+    "expected": "dark",
+    "changed": 191,
+    "peak": 127
+  },
+  {
+    "name": "bright-image",
+    "expected": "image",
+    "changed": 402,
+    "peak": 219
+  },
+  {
+    "name": "complex-image",
+    "expected": "image",
+    "changed": 283,
+    "peak": 227
+  }
+]

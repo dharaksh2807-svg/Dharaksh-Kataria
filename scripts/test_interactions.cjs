@@ -21,6 +21,13 @@ fs.mkdirSync(out, { recursive: true });
   }
   const state = page => page.evaluate(() => window.__portfolioInteractions.getState());
   try {
+    await verifyRootCause(open, state, checks, browser);
+    if (process.env.PORTFOLIO_ROOT_CAUSE_ONLY) {
+      assert.deepEqual(errors, []);
+      fs.writeFileSync(`${out}/root-cause-${browserName}.json`, JSON.stringify({ checks, errors }, null, 2));
+      console.log(JSON.stringify({ checks, errors }, null, 2));
+      return;
+    }
     if (browserName !== 'chromium' || process.env.PORTFOLIO_TARGETED_ONLY) {
       await verifyTargeted(open, state, checks, browser);
       assert.deepEqual(errors, []);
@@ -604,7 +611,7 @@ async function verifyIntegration(open, state, checks, browser) {
   const page = await open();
   const preview = page.locator('.project-visual').first();
   await preview.hover({ position: { x: 60, y: 90 } });
-  await page.waitForFunction(() => __portfolioInteractions.getState().mode === 'view');
+  await page.waitForFunction(() => __portfolioInteractions.getState().mode === 'view' && document.querySelector('.project-visual.signature-light-on'));
   const light = await preview.evaluate(node => ({
     background: getComputedStyle(node, '::after').backgroundImage,
     x: node.style.getPropertyValue('--signature-light-x'),
@@ -640,7 +647,10 @@ async function verifyIntegration(open, state, checks, browser) {
       const box = await rail.boundingBox();
       await page.mouse.move(box.x + box.width * .7, box.y + 10);
     }
-    await page.waitForFunction(mode => __portfolioInteractions.getState().mode === mode, mode);
+    await page.waitForFunction(mode => {
+      const current = __portfolioInteractions.getState();
+      return current.mode === mode && current.visible && !current.pending;
+    }, mode);
     const pointer = await page.evaluate(() => {
       const root = document.querySelector('.signature-pointer');
       const ring = root.querySelector('.signature-pointer-ring');
@@ -1063,4 +1073,260 @@ async function verifyTargeted(open, state, checks, browser) {
   await mobile.screenshot({ path: `${evidence}/mobile-contact.png` });
   await mobile.close();
   checks.push(`${browserName} desktop/mobile copper progress placement, chapter navigation, top-layer gallery dialogs and native touch`);
+}
+
+async function verifyRootCause(open, state, checks, browser) {
+  const evidence = `screenshots/v4_1/after/${browserName}`;
+  fs.mkdirSync(evidence, { recursive: true });
+  const hash = require('node:crypto').createHash('sha256');
+  for (const asset of ['interaction-system.css', 'interaction-system.js']) hash.update(asset).update('\0').update(fs.readFileSync(`site/${asset}`)).update('\0');
+  const version = hash.digest('hex').slice(0, 16);
+  const html = fs.readFileSync('site/index.html', 'utf8');
+  for (const extension of ['css', 'js']) assert(html.includes(`interaction-system.${extension}?v=${version}`), 'Input assets share a version derived from their deployed bytes');
+  const page = await open({ hasTouch: true }, '#about');
+  page.setDefaultTimeout(10000);
+  await page.locator('#about .button-light').hover();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${evidence}/button.png` });
+  await page.locator('#about h2').hover();
+  await page.screenshot({ path: `${evidence}/text.png` });
+  await page.locator('.project-visual').first().hover();
+  await page.waitForTimeout(180);
+  await page.screenshot({ path: `${evidence}/image.png` });
+  await page.evaluate(() => {
+    const fixture = document.createElement('section');
+    fixture.id = 'cursorRepairFixture';
+    fixture.style.cssText = 'position:fixed;left:160px;top:180px;width:400px;height:430px;z-index:900;background:#151b19;color:#f4ebdd;padding:20px;isolation:isolate';
+    fixture.innerHTML = `<h2 style="font:24px/1.5 sans-serif;height:50px">Selectable heading</h2>
+      <p style="font:18px/1.5 sans-serif;height:50px">Selectable paragraph</p>
+      <span id="decorativeSpan" style="display:block;width:100%;height:25px;user-select:none">Decoration</span>
+      <a id="repairLink" href="#about" style="display:block;padding:10px">Link <span>nested label</span></a>
+      <button id="repairButton" style="display:block;width:260px;height:54px;background:#27382e;color:#f4ebdd">Press <span>label</span><svg width="20" height="20" aria-hidden="true"><path d="M1 1L19 10L1 19Z" stroke="currentColor"/></svg></button>
+      <input aria-label="Cursor fixture input"><div contenteditable="true">Editable</div>
+      <div id="repairSurface" style="position:absolute;right:10px;bottom:10px;width:70px;height:70px"></div>`;
+    document.body.append(fixture);
+  });
+  const fixture = page.locator('#cursorRepairFixture');
+  const surface = page.locator('#repairSurface');
+  async function assertCursor(visible, mode) {
+    const call = new Error(`Expected cursor ${visible} ${mode || ""}`);
+    try {
+      await page.waitForFunction(visible => __portfolioInteractions.getState().visible === visible, visible);
+    } catch (error) {
+      console.error(await page.evaluate(() => ({ state: __portfolioInteractions.getState(), target: document.querySelector(".signature-native-hidden")?.outerHTML, selection: getSelection().toString(), active: document.activeElement.outerHTML.slice(0, 200) })));
+      throw call;
+    }
+    assert.equal(await page.locator('.signature-native-hidden').count(), visible ? 1 : 0);
+    if (mode) assert.equal((await state(page)).mode, mode);
+  }
+  for (const selector of ['h2', 'p']) {
+    const text = fixture.locator(selector);
+    const glyph = await text.evaluate(node => {
+      const range = document.createRange(); range.setStart(node.firstChild, 2); range.setEnd(node.firstChild, 3);
+      const box = range.getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    });
+    await page.mouse.move(glyph.x, glyph.y); await assertCursor(false);
+    const box = await text.boundingBox();
+    await text.hover({ position: { x: box.width - 5, y: 20 } }); await assertCursor(true, 'point');
+  }
+  await page.locator('#decorativeSpan').hover(); await assertCursor(true, 'point');
+  for (const selector of ['#repairLink', '#repairLink span', '#repairButton', '#repairButton span', '#repairButton svg', '#repairButton path']) {
+    await page.locator(selector).hover(); await assertCursor(true, 'control');
+  }
+  // Sample inside the pointer event itself, before any scheduled animation frame.
+  const handoffs = await page.evaluate(() => {
+    const samples = [];
+    for (const node of document.querySelectorAll('#repairButton span,#repairButton svg,#repairLink span,#repairSurface')) {
+      const box = node.getBoundingClientRect();
+      const x = box.x + box.width / 2, y = box.y + box.height / 2;
+      node.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse', clientX: x, clientY: y }));
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.signature-pointer-position')).transform);
+      samples.push({ visible: __portfolioInteractions.getState().visible, native: getComputedStyle(node).cursor, count: document.querySelectorAll('.signature-native-hidden').length, error: Math.hypot(matrix.m41 - x, matrix.m42 - y) });
+    }
+    return samples;
+  });
+  assert(handoffs.every(sample => sample.visible && sample.native === 'none' && sample.count === 1 && sample.error < .1), JSON.stringify(handoffs));
+  for (const selector of ['input', '[contenteditable]']) {
+    await fixture.locator(selector).hover(); await assertCursor(false);
+  }
+  const selectionBox = await fixture.locator('p').evaluate(node => {
+    const range = document.createRange(); range.selectNodeContents(node);
+    const box = range.getBoundingClientRect(); return { x: box.x, y: box.y, width: box.width, height: box.height };
+  });
+  await page.mouse.move(selectionBox.x + 2, selectionBox.y + selectionBox.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(selectionBox.x + selectionBox.width - 2, selectionBox.y + selectionBox.height / 2, { steps: 8 });
+  await page.mouse.up();
+  assert((await page.evaluate(() => getSelection().toString())).length > 10, 'Native mouse drag still selects page text');
+  await assertCursor(false);
+  await page.evaluate(() => getSelection().removeAllRanges());
+  await fixture.locator('p').evaluate(node => {
+    const range = document.createRange(); range.selectNodeContents(node); getSelection().addRange(range);
+  });
+  await surface.hover(); await assertCursor(false);
+  assert.match(await page.evaluate(() => getSelection().toString()), /Selectable/);
+  await page.evaluate(() => getSelection().removeAllRanges());
+  await surface.hover(); await assertCursor(true);
+  for (const event of ['blur', 'pagehide']) {
+    await page.evaluate(event => window.dispatchEvent(new Event(event)), event);
+    await assertCursor(false); await surface.hover(); await assertCursor(true);
+  }
+  await page.setViewportSize({ width: 1430, height: 900 }); await assertCursor(false);
+  await surface.hover(); await assertCursor(true);
+  await page.evaluate(() => { const dialog = document.createElement('dialog'); dialog.id = 'repairDialog'; dialog.innerHTML = '<button>Close</button>'; document.body.append(dialog); dialog.showModal(); });
+  await assertCursor(false);
+  await page.evaluate(() => { document.getElementById('repairDialog').close(); document.getElementById('repairDialog').remove(); });
+  await surface.hover(); await assertCursor(true);
+  checks.push(`${browserName} glyph/whitespace classification, links, nested labels/icons, synchronous zero-gap handoffs, fields, selection, blur/pagehide, resize and dynamic dialog recovery`);
+
+  // Decode actual composited screenshots, including border antialiasing.
+  async function pixelDifference(before, after) {
+    return page.evaluate(async ({ before, after }) => {
+      const arrays = [];
+      for (const png of [before, after]) {
+        const image = new Image(); image.src = `data:image/png;base64,${png}`; await image.decode();
+        const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+        const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+        arrays.push(context.getImageData(0, 0, image.width, image.height).data);
+      }
+      let changed = 0, peak = 0;
+      for (let i = 0; i < arrays[0].length; i += 4) {
+        const delta = Math.max(...[0, 1, 2].map(channel => Math.abs(arrays[0][i + channel] - arrays[1][i + channel])));
+        if (delta > 8) changed++;
+        peak = Math.max(peak, delta);
+      }
+      return { changed, peak };
+    }, { before: before.toString('base64'), after: after.toString('base64') });
+  }
+  const contrast = [];
+  for (const [name, background, expected] of [
+    ['dark', '#151b19', 'dark'], ['ivory', '#f5f0e5', 'ivory'], ['copper', '#b37a50', 'dark'],
+    ['bright-image', 'linear-gradient(90deg,#fff,#eee)', 'image'],
+    ['complex-image', 'repeating-conic-gradient(#fff 0% 25%,#151b19 0% 50%) 0 / 12px 12px', 'image'],
+  ]) {
+    await surface.evaluate((node, background) => { node.style.background = background; }, background);
+    await surface.hover(); await assertCursor(true, 'point'); await page.waitForTimeout(180);
+    assert.equal(await page.locator('.signature-pointer').getAttribute('data-tone'), expected);
+    const box = await surface.boundingBox();
+    const clip = { x: box.x + box.width / 2 - 18, y: box.y + box.height / 2 - 18, width: 36, height: 36 };
+    const painted = await page.screenshot({ clip });
+    await page.locator('.signature-pointer').evaluate(node => { node.style.opacity = '0'; });
+    const bare = await page.screenshot({ clip });
+    await page.locator('.signature-pointer').evaluate(node => { node.style.removeProperty('opacity'); });
+    const pixels = await pixelDifference(bare, painted);
+    assert(pixels.changed > 35 && pixels.peak > 65, `${name} cursor visibly separates from rendered background ${JSON.stringify(pixels)}`);
+    contrast.push({ name, expected, ...pixels });
+    fs.writeFileSync(`${evidence}/contrast-${name}.png`, painted);
+  }
+  checks.push(`${browserName} rendered champagne marker visibility on dark, ivory, copper, bright and complex backgrounds`);
+  const control = page.locator('#repairButton');
+  const box = await control.boundingBox();
+  const point = { x: box.x + 20, y: box.y + box.height / 2 };
+  const clip = { x: point.x - 24, y: point.y - 24, width: 48, height: 48 };
+  async function pointer(type, extra = {}) {
+    return control.evaluate((node, { type, point, extra }) => {
+      const event = new PointerEvent(type, { bubbles: true, cancelable: true, pointerType: 'touch', pointerId: 41, isPrimary: true, button: 0, clientX: point.x, clientY: point.y, ...extra });
+      node.dispatchEvent(event); return event.defaultPrevented;
+    }, { type, point, extra });
+  }
+  await page.mouse.move(5, 150);
+  const rest = await page.screenshot({ clip });
+  assert.equal(await pointer('pointerdown'), false);
+  assert.equal((await state(page)).visible, false);
+  const held = await page.screenshot({ clip });
+  assert((await pixelDifference(rest, held)).changed > 25, 'Held touch ring is actually rendered');
+  fs.writeFileSync(`${evidence}/touch-press.png`, held);
+  assert.equal(await page.locator('.signature-tap,.interaction-pulse').count(), 1);
+  await pointer('pointerup');
+  await page.locator('.signature-tap').evaluate(node => { const animation = node.getAnimations()[0]; animation.pause(); animation.currentTime = 120; });
+  const release = await page.screenshot({ clip });
+  assert((await pixelDifference(held, release)).changed > 20, 'Release paints an expanding/fading ring');
+  fs.writeFileSync(`${evidence}/touch-release.png`, release);
+  await page.locator('.signature-tap').evaluate(node => node.getAnimations()[0].finish());
+  await page.waitForFunction(() => !document.querySelector('.signature-tap'));
+  assert.equal((await pixelDifference(rest, await page.screenshot({ clip }))).changed, 0, 'Release returns to original pixels');
+  await pointer('pointerdown');
+  await pointer('pointermove', { clientX: point.x + 12 });
+  assert.equal((await state(page)).pressed, false);
+  assert.equal(await page.locator('.signature-pressed').count(), 0);
+  await page.locator('.signature-tap').evaluate(node => { const animation = node.getAnimations()[0]; animation.pause(); animation.currentTime = 60; });
+  const cancelled = await page.screenshot({ clip });
+  assert((await pixelDifference(held, cancelled)).changed > 20, 'Movement cancellation renders a restrained fade');
+  fs.writeFileSync(`${evidence}/touch-movement-cancel.png`, cancelled);
+  await page.locator('.signature-tap').evaluate(node => node.getAnimations()[0].finish());
+  await page.waitForFunction(() => !document.querySelector('.signature-tap'));
+  for (const event of ['pointercancel', 'lostpointercapture']) {
+    await pointer('pointerdown'); await pointer(event);
+    await page.waitForFunction(() => !document.querySelector('.signature-tap'));
+    assert.equal((await state(page)).pressed, false);
+    assert.equal(await page.locator('.signature-pressed').count(), 0);
+  }
+  await pointer('pointerdown'); await pointer('pointerdown', { pointerId: 42, isPrimary: false });
+  assert.equal(await page.locator('.signature-tap').count(), 0, 'Second contact cancels the decoration for pinch');
+  await pointer('pointerup');
+  await control.hover(); await assertCursor(true);
+  await pointer('pointerdown'); await assertCursor(false);
+  await pointer('pointercancel');
+  await control.hover(); await assertCursor(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await pointer('pointerdown');
+  assert.equal(await page.locator('.signature-tap').count(), 0);
+  await assertCursor(false);
+  assert.equal((await pixelDifference(rest, await page.screenshot({ clip }))).changed, 0, 'Reduced motion paints no touch ornament');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fixture.evaluate(node => node.remove());
+  const pulse = page.locator('[data-filter="all"]');
+  await pulse.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+  await pulse.dispatchEvent('pointerdown', { pointerType: 'touch', pointerId: 51, isPrimary: true, button: 0 });
+  assert.equal(await page.locator('.signature-tap').count(), 0);
+  await pulse.dispatchEvent('pointerup', { pointerType: 'touch', pointerId: 51, isPrimary: true, button: 0 });
+  const pulseBox = await pulse.boundingBox();
+  const pulseClip = { x: pulseBox.x, y: pulseBox.y, width: pulseBox.width, height: pulseBox.height };
+  const noPulse = await page.screenshot({ clip: pulseClip });
+  await pulse.evaluate(node => node.click());
+  assert.equal(await page.locator('.interaction-pulse').count(), 1);
+  await page.locator('.interaction-pulse').evaluate(async node => {
+    const animation = node.getAnimations()[0]; animation.pause(); animation.currentTime = 40;
+    await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame);
+  });
+  const pulsePixels = await page.screenshot({ clip: pulseClip });
+  assert((await pixelDifference(noPulse, pulsePixels)).changed > 10, 'Existing click pulse remains rendered');
+  fs.writeFileSync(`${evidence}/existing-click-pulse.png`, pulsePixels);
+  await page.locator('.interaction-pulse').evaluate(node => node.getAnimations()[0].finish());
+  assert.equal(await page.locator('.signature-tap').count(), 0);
+  await page.waitForFunction(() => !document.querySelector('.interaction-pulse'));
+  const idle = (await state(page)).renders; await page.waitForTimeout(250);
+  assert.equal((await state(page)).renders, idle);
+  assert.equal(await page.locator('.signature-pointer').count(), 1);
+  checks.push(`${browserName} rendered touch hold/release/cancellation pixels, pointercancel/capture cleanup, second contact, hybrid switching, reduced motion, single existing click pulse and idle scheduling`);
+  fs.writeFileSync(`${evidence}/rendered-contrast.json`, JSON.stringify(contrast, null, 2));
+  await page.close();
+  const native = await browser.newPage({ javaScriptEnabled: false });
+  await native.goto('http://127.0.0.1:4173/#work');
+  assert.equal(await native.locator('.signature-pointer,.signature-native-hidden,.signature-tap').count(), 0);
+  assert.notEqual(await native.locator('a[href]').first().evaluate(node => getComputedStyle(node).cursor), 'none');
+  await native.screenshot({ path: `${evidence}/no-javascript.png` });
+  await native.close();
+  checks.push(`${browserName} no-JavaScript native cursor/content fallback`);
+  if (browserName === 'chromium') {
+    const phone = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const link = phone.locator('#allProjectsButton');
+    await link.scrollIntoViewIfNeeded(); await phone.waitForTimeout(250);
+    const box = await link.boundingBox();
+    const point = { x: box.x + 30, y: box.y + 15 };
+    const client = await phone.context().newCDPSession(phone);
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+    assert.equal((await state(phone)).pressed, true);
+    assert.equal(await phone.locator('.signature-tap').evaluate(node => getComputedStyle(node).display), 'block');
+    assert.equal(await link.evaluate(node => node.classList.contains('signature-pressed')), true);
+    await phone.waitForFunction(() => getComputedStyle(document.querySelector('#allProjectsButton .signature-action-label')).translate === '0px 1px');
+    await phone.screenshot({ path: `${evidence}/native-touch-press.png` });
+    await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: point.x, y: point.y - 60 }] });
+    await phone.waitForFunction(() => !__portfolioInteractions.getState().tap);
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await client.send('Input.synthesizePinchGesture', { x: 195, y: 400, scaleFactor: 1.2, gestureSourceType: 'touch' });
+    assert((await phone.evaluate(() => visualViewport.scale)) > 1);
+    await phone.close();
+    checks.push('chromium trusted emulated touch press with immediate existing label feedback, movement cleanup and native pinch zoom');
+  }
 }
