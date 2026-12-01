@@ -31,12 +31,12 @@
       <div class="kio-top"><span class="kio-kicker">KIO / YOUR SITE GUIDE</span><div class="kio-window-actions"><button type="button" id="kioExpand" aria-label="Expand guide details">Expand</button><button type="button" id="kioHide" title="Hide Kio. Reopen with GUIDE.">Hide</button><button type="button" class="kio-dismiss" id="kioClose" aria-label="Minimize Kio companion" title="Minimize Kio">−</button></div></div>
       <div class="kio-progress"><span id="kioProgressLabel">Choose your way in</span><span id="kioStepCount"></span><progress id="kioProgress" max="${steps.length}" value="1" aria-label="Tour position"></progress></div>
       <div class="kio-panel-scroll">
+        <nav class="kio-shortcuts" aria-label="Quick portfolio routes"><button type="button" data-kio-jump="work">See the work</button><button type="button" data-kio-jump="about">Meet Dharaksh</button><button type="button" data-kio-jump="contact">Get in touch</button></nav>
         <div class="kio-character-hero">
           <div class="kio-character-slot" id="kioCharacterSlot"></div>
           <div class="kio-character-note"><p class="kio-character-title">Kio<em>.</em></p><p class="kio-character-caption">A little company.<br>A clearer way around.</p><div class="kio-play-actions"><button id="kioHello" type="button">Say hello</button><button id="kioGreet" type="button" aria-label="High five with Kio">High five <span aria-hidden="true">✦</span></button></div></div>
         </div>
         <div class="kio-copy" aria-live="polite" aria-atomic="true"><span class="kio-overline" id="kioOverline">THE INTRODUCTION</span><h2 id="kioPanelTitle">Meet Dharaksh.</h2><p id="kioMessage">Choose a direction and I’ll point it out.</p></div>
-        <nav class="kio-shortcuts" aria-label="Quick portfolio routes"><button type="button" data-kio-jump="work">See the work</button><button type="button" data-kio-jump="about">Meet Dharaksh</button><button type="button" data-kio-jump="contact">Get in touch</button></nav>
         <details class="kio-options" id="kioOptions"><summary>All tour stops <span aria-hidden="true">＋</span></summary><div class="kio-options-body"><label for="kioJump">Where would you like to go?</label><select id="kioJump">${steps.map(step=>`<option value="${step.id}">${step.label}</option>`).join('')}</select><div class="kio-route-actions"><button type="button" id="kioPrev">Previous stop</button><button type="button" id="kioReset">Restart tour</button></div><p class="kio-footer-note">A handcrafted tour. Your place stays in this browser. Reopen anytime with GUIDE.</p></div></details>
       </div>
         <div class="kio-discoveries" id="kioDiscoveries" hidden><span class="kio-discovery-label">EXPLORE THIS BUILD</span><div role="group" aria-label="Optional project discoveries"><button type="button" data-kio-discovery="architecture" aria-pressed="false">Explain the flow</button><button type="button" data-kio-discovery="tradeoff" aria-pressed="false">Why this choice?</button><button type="button" data-kio-discovery="evidence" aria-pressed="false">Check the evidence</button></div></div>
@@ -590,7 +590,7 @@
     gesture(event.detail.label,'Try this district’s controls, then open its project story.',document.getElementById('worldInspectorLink'));
   });
   document.addEventListener('portfolio:project-hover',event=>{
-    if(!opened||activeProject?.id===event.detail.id)return;
+    if(!opened||tourActive||activeProject?.id===event.detail.id)return;
     const project=window.PORTFOLIO?.projects.find(item=>item.id===event.detail.id);
     if(project)gesture(project.title,project.short,document.querySelector('[data-project="'+project.id+'"]'),project);
   });

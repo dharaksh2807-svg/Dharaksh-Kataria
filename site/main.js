@@ -303,11 +303,11 @@
     $(`#palette-result-${selected}`)?.scrollIntoView({block:'nearest'});
     $$('.palette-result').forEach((el)=>el.addEventListener('click',()=>activatePalette(Number(el.dataset.index))));
   }
-  function openPalette() {
+  function openPalette(event) {
     if (quickView.open) closeQuickView();
     closeMobile();
     if(openUI==='case') closeCase();
-    lastFocus = document.activeElement;
+    lastFocus = event?.currentTarget instanceof HTMLElement ? event.currentTarget : document.activeElement;
     openUI = 'palette';
     palette.hidden = false;
     paletteInput.setAttribute('aria-expanded','true');
@@ -408,7 +408,7 @@
           ${project.technologies.slice(0, 4).map(technology => `<li>${escape(technology)}</li>`).join('')}
         </ul>
         ${impactSnapshot(project, true)}
-        <a class="quick-view-case" href="${escape(detailUrl(project))}#cp-chapter-cp-results" aria-label="Read ${escape(title)} case study">Read case study</a>
+        <a class="quick-view-case" href="${escape(detailUrl(project))}#cp-chapter-cp-results" aria-label="Read case study — ${escape(title)}">Read case study</a>
       </article>`;
   }).join('');
   // Keep the same destinations as the existing about/contact actions.

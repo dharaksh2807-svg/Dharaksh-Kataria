@@ -77,15 +77,15 @@
     const live = external(p.link);
     const source = external(p.source);
     const same = live && live === source;
-    const linkHtml = live ? `<a class="project-direct project-live" href="${escape(live)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(p.title)} external website">${p.category === 'research' ? 'RESEARCH' : 'LIVE WEBSITE'} <span>↗</span></a>` : '';
-    const sourceHtml = source && !same ? `<a class="project-direct project-source" href="${escape(source)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escape(p.title)} source code">GITHUB <span>↗</span></a>` : '';
+    const linkHtml = live ? `<a class="project-direct project-live" href="${escape(live)}" target="_blank" rel="noopener noreferrer" aria-label="${p.category === 'research' ? 'RESEARCH' : 'LIVE WEBSITE'} — ${escape(p.title)}">${p.category === 'research' ? 'RESEARCH' : 'LIVE WEBSITE'} <span>↗</span></a>` : '';
+    const sourceHtml = source && !same ? `<a class="project-direct project-source" href="${escape(source)}" target="_blank" rel="noopener noreferrer" aria-label="GITHUB — ${escape(p.title)} source code">GITHUB <span>↗</span></a>` : '';
     const preview = p.preview;
     const visual = preview ? `<img class="project-screenshot" src="${escape(preview.src)}" alt="${escape(preview.alt)}" width="${preview.width}" height="${preview.height}" loading="${p.id === 'srmedu' ? 'eager' : 'lazy'}" decoding="async">` : artFor(p.theme);
     const visualLabel = preview ? preview.label : p.id === 'metro' ? 'ORIGINAL CONCEPT ART · IN DEVELOPMENT' : 'ORIGINAL SYSTEM VISUAL';
     return `
       ${p.size === 'wide' ? `<header class="project-editorial-heading"><div class="project-num">FEATURED BUILD <span>${escape(p.status)} · ${escape(p.year)}</span></div><h3 class="project-title">${escape(p.title)}</h3><p>${escape(p.lead)}</p></header>` : ''}
       <figure class="project-media">
-        <a class="project-visual visual-${escape(p.theme)}" href="${detailUrl(p)}" aria-label="Read ${escape(p.title)} case study">
+        <a class="project-visual visual-${escape(p.theme)}" href="${detailUrl(p)}">
           ${visual}
           <span class="project-preview-hint" aria-hidden="true">View case study</span>
         </a>
@@ -103,7 +103,7 @@
       </div>
       ${engineeringInspector(p)}
       <div class="project-linkbar">
-        <a class="project-case-open" href="${detailUrl(p)}" aria-label="Read ${escape(p.title)} case study">Read case study</a>
+        <a class="project-case-open" href="${detailUrl(p)}" aria-label="Read case study — ${escape(p.title)}">Read case study</a>
         ${linkHtml}${sourceHtml}${!live&&!source?'<span class="private-pill">NO PUBLIC DEMO</span>':''}
       </div>`;
   }

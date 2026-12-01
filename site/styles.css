@@ -39,3 +39,14 @@
 .statement-footer p,.section-heading>p,.archive-heading>p,.recognition-intro p,.lab-left>p,.discipline-body>p,.project-summary,.archive-stack,.archive-kind,.recognition-entry>span,.case-body-grid p,.case-lead{color:#5d685e}
 .filter-button:not(.is-active),.filter-count,.work-footnote,.project-num,.case-meta{color:#647067}
 .archive-index,.rail-index{color:#657267}
+
+/* Keep search controls legible on the opaque dialog surface. */
+#paletteClose{color:#243d2e;background:#e3e5dc}
+@media (forced-colors: active){
+  .portfolio-home, .portfolio-home *{color:CanvasText!important;border-color:CanvasText!important;text-shadow:none!important}
+  .portfolio-home a{color:LinkText!important}
+  .portfolio-home button, .portfolio-home input, .portfolio-home select{color:ButtonText!important;background:ButtonFace!important}
+  .portfolio-home :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+}
+
+.palette-result small,.palette-footer,.palette-empty{color:#526057}

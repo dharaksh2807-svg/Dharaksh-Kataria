@@ -21,9 +21,13 @@
     "test:graphics": "npm run check:generated && node scripts/test_graphics.cjs",
     "test:walkthroughs": "npm run check:generated && node scripts/test_walkthroughs.cjs",
     "test:technical-motion": "npm run check:generated && node scripts/test_technical_motion.cjs",
-    "test:reading": "npm run check:generated && node scripts/test_reading_tools.cjs"
+    "test:reading": "npm run check:generated && node scripts/test_reading_tools.cjs",
+    "test:accessibility:v6": "node scripts/test_v6_accessibility.cjs",
+    "test:browser-matrix:v6": "node scripts/test_v6_browser_matrix.cjs",
+    "test:browser-components:v6": "node scripts/test_v6_browser_components.cjs"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright": "1.65.1"
   }
 }

@@ -22,3 +22,5 @@
 .cp-section :is(a,button):focus-visible { outline-color:#80512f; }
 /* Off-screen entrance transforms must not widen the case-study document. */
 body[data-case-id] #cpMain{overflow-x:clip}
+
+@media(forced-colors:active){body,body *{color:CanvasText!important;border-color:CanvasText!important;text-shadow:none!important}body a{color:LinkText!important}body button,body input,body select{color:ButtonText!important;background:ButtonFace!important}body :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}}

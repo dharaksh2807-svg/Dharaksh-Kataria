@@ -830,3 +830,9 @@ html.motion-off .portfolio-home #work .project-card .project-media,html.motion-o
 .portfolio-home :is(#archive,#timeline,#recognition,#contact,#capabilities) :is(a,button,input,summary):focus-visible { outline-color:#80512f; }
 
 .portfolio-home #archive .archive-index-link{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:4px;color:#80512f}
+
+/* Signature wrapping must preserve the contact address's reading size. */
+.portfolio-home #contact .email-link .signature-action-label {
+  font-size: inherit;
+  vertical-align: baseline;
+}
