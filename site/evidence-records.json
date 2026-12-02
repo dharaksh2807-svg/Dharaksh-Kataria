@@ -17,7 +17,7 @@
     {
       "id": "srmedu",
       "route": "projects/srmedu.html",
-      "summary": "Reported 2600+ active users and 7,853 events. Analytics figures are owner-reported.",
+      "summary": "Reported 2600+ active users and 26000+ events. Analytics figures are owner-reported.",
       "limitation": "Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.",
       "records": [
         {
@@ -44,7 +44,7 @@
             },
             {
               "id": "events",
-              "value": "7,853",
+              "value": "26000+",
               "label": "events",
               "definition": "Event count as reported in the résumé, for the stated reporting window. Event definitions and raw export are unavailable."
             }

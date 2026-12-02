@@ -24,7 +24,7 @@ window.PORTFOLIO = {
         period: null, scope: 'GA4 figures reported in the résumé.',
         metrics: [
           { id: 'active-users', value: '2600+', label: 'active users' },
-          { id: 'events', value: '7,853', label: 'events' }
+          { id: 'events', value: '26000+', label: 'events' }
         ],
         limitation: 'Owner-reported figures. Raw analytics exports are unavailable in this portfolio.',
         source: { label: 'Résumé · analytics record', href: 'assets/Dharaksh_Kataria_Resume.pdf#page=1' }
