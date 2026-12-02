@@ -28,7 +28,13 @@ const errors = [];
     assert.equal(project.impact.period, record.period);
     assert.equal(project.impact.kind, record.kind);
     assert.equal(project.metrics.length, record.values.length);
-    assert(project.impact.limitation && project.impact.scope && project.impact.source.href);
+    assert(project.impact.source.href);
+    if (id === 'srmedu') {
+      assert.equal(project.impact.limitation, null);
+      assert.equal(project.impact.scope, null);
+    } else {
+      assert(project.impact.limitation && project.impact.scope);
+    }
     for (const [value, label] of project.metrics) {
       assert(record.values.includes(value));
       assert.equal(label.includes(' · '), Boolean(record.period));

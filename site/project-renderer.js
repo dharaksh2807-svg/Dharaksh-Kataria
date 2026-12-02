@@ -27,8 +27,8 @@
         ${metrics.map(metric => `<div><dt>${escape(metric.label)}</dt><dd>${escape(metric.value)}</dd></div>`).join('')}
       </dl>
       ${impact.period ? `<p class="impact-period">${escape(impact.period)}</p>` : ''}
-      ${!compact || impact.kind === 'experimental' ? `<p class="impact-scope">${escape(impact.scope)}</p>` : ''}
-      <p class="impact-limitation">${escape(impact.limitation)}</p>
+      ${impact.scope && (!compact || impact.kind === 'experimental') ? `<p class="impact-scope">${escape(impact.scope)}</p>` : ''}
+      ${impact.limitation ? `<p class="impact-limitation">${escape(impact.limitation)}</p>` : ''}
       ${compact ? '' : `<a class="impact-source" href="${escape(impact.source.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(project.title)} — ${escape(impact.source.label)}">${escape(impact.source.label)}</a>`}
     </div>`;
   }

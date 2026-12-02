@@ -21,12 +21,12 @@ window.PORTFOLIO = {
       architecture: 'Modular vanilla JavaScript, offline-first PWA caching, Firebase Auth / Firestore modules, cloud document integration and a BYOK multi-model tutor. Some cloud features may vary by production rollout.',
       impact: {
         kind: 'owner-analytics', label: 'Owner-reported analytics',
-        period: null, scope: 'GA4 figures reported in the résumé.',
+        period: null, scope: null,
         metrics: [
           { id: 'active-users', value: '2600+', label: 'active users' },
           { id: 'events', value: '26000+', label: 'events' }
         ],
-        limitation: 'Owner-reported figures. Raw analytics exports are unavailable in this portfolio.',
+        limitation: null,
         source: { label: 'Résumé · analytics record', href: 'assets/Dharaksh_Kataria_Resume.pdf#page=1' }
       },
       get proof() {

@@ -31,8 +31,8 @@
           },
           "sourceRevision": null,
           "period": null,
-          "conditions": "GA4 figures reported in the résumé.",
-          "limitation": "Owner-reported figures. Raw analytics exports are unavailable in this portfolio.",
+          "conditions": null,
+          "limitation": null,
           "verifiedBy": null,
           "verifiedAt": null,
           "metrics": [
