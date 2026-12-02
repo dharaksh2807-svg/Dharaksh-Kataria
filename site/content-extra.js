@@ -67,7 +67,7 @@ d.projects.forEach(project => {
  if (project.impact) {
   project.metrics = project.impact.metrics.map(metric => [
    metric.value,
-   `${metric.label.toUpperCase()} · ${project.impact.period.toUpperCase()}`
+   `${metric.label.toUpperCase()}${project.impact.period ? ` · ${project.impact.period.toUpperCase()}` : ''}`
   ]);
  }
 });
