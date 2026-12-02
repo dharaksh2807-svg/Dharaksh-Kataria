@@ -21,7 +21,7 @@ window.PORTFOLIO = {
       architecture: 'Modular vanilla JavaScript, offline-first PWA caching, Firebase Auth / Firestore modules, cloud document integration and a BYOK multi-model tutor. Some cloud features may vary by production rollout.',
       impact: {
         kind: 'owner-analytics', label: 'Owner-reported analytics',
-        period: '2 Oct–10 Nov 2026', scope: 'GA4 figures reported in the résumé.',
+        period: null, scope: 'GA4 figures reported in the résumé.',
         metrics: [
           { id: 'active-users', value: '2600+', label: 'active users' },
           { id: 'events', value: '7,853', label: 'events' }
