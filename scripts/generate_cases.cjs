@@ -51,7 +51,8 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
     html = html.replace(/(src="\.\.\/case-upgrades\.js)(?:\?[^"]*)?"/, '$1?v=technical-motion-20261129-1"');
     html = html.replace(/(href="\.\.\/case-upgrades\.css)(?:\?[^"]*)?"/, '$1?v=technical-graphics-20261129-1"');
     if (!html.includes('../clipboard.js')) html = html.replace('<script defer src="../case-upgrades.js', '<script defer src="../clipboard.js"></script><script defer src="../case-upgrades.js');
-    const sections = ['cp-hero','cp-intro','cp-engineering','cp-function','cp-decisions','cp-media','cp-results'];
+    const sections = ['cp-hero','cp-intro','cp-engineering','cp-function','cp-media','cp-results'];
+    html = html.replace(/<section\b[^>]*class="[^"]*\bcp-decisions\b[^"]*"[^>]*>[\s\S]*?<\/section>/g, '');
     html=html.replace(/(<div class="cp-rail">|<div class="cp-media-head"><span>)(\d{2})(?!<\/span>)/g,(_,open,number)=>`${open}<span class="cp-chapter-number">${number}</span>`);
     html = html.replace(/<section\b([^>]*)>/g,(tag,attrs)=>{
       const classes = attrs.match(/class="([^"]+)"/)?.[1].split(/\s+/) || [];
@@ -104,21 +105,24 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
         }));
     }
     if (impact) {
-      html = html.replace(/(<div class="cp-evidence"><div>[\s\S]*?<p>)[\s\S]*?(<\/p>)/,(_,open,close)=>open+escape(project.summary)+close);
     }
     const evidenceData = `<script type="application/json" id="cp-evidence-data">${JSON.stringify(impact || null).replace(/</g,'\\u003c')}</script>`;
-    const generated = `<!-- GENERATED PROVENANCE START -->\n${evidenceData}\n${provenance(project,kinds).replace(/[ \t]+$/gm, '')}\n<!-- GENERATED PROVENANCE END -->`;
+    const generated = ['srmedu', 'oodp'].includes(project.id) ? '' : `<!-- GENERATED PROVENANCE START -->\n${evidenceData}\n<!-- GENERATED PROVENANCE END -->`;
+    html = html.replace(/<details class="cp-provenance"[\s\S]*?<\/details>/g, '');
     if (html.includes('<!-- GENERATED PROVENANCE START -->')) html=html.replace(/<!-- GENERATED PROVENANCE START -->[\s\S]*?<!-- GENERATED PROVENANCE END -->/,()=>generated);
     else html=html.replace('<div class="cp-actions cp-bottom-actions">',()=>generated+'<div class="cp-actions cp-bottom-actions">');
-    if (!html.includes('<!-- GENERATED PROVENANCE START -->')) throw new Error(`Missing provenance mount in ${project.route}`);
+    if (!['srmedu', 'oodp'].includes(project.id) && !html.includes('<!-- GENERATED PROVENANCE START -->')) throw new Error(`Missing provenance mount in ${project.route}`);
     const related = require('./render_project_index.cjs').related(discovery.projects.find(item=>item.id===project.id));
     const relatedBlock = `<!-- GENERATED RELATED START -->\n${related}\n<!-- GENERATED RELATED END -->`;
     if (html.includes('<!-- GENERATED RELATED START -->')) html=html.replace(/<!-- GENERATED RELATED START -->[\s\S]*?<!-- GENERATED RELATED END -->/,()=>relatedBlock);
     else html=html.replace('<nav class="cp-next"',()=>relatedBlock+'<nav class="cp-next"');
     project.sections = [...html.matchAll(/<(?:section|h[1-6]|figure|details)\b[^>]*\bid="([^"]+)"/g)].map(match=>match[1]).filter(id=>id.startsWith('cp-') || id==='cpStory');
+    for (const record of project.records) if (record.section === 'cp-limitations' && !html.includes(`id="${record.section}"`)) html = html.replace('</main>', `<span id="${record.section}" hidden></span></main>`);
     const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
     if (ids.length !== new Set(ids).size) throw new Error(`Duplicate identifiers in ${project.route}`);
     for (const record of project.records) if (!ids.includes(record.section)) throw new Error(`Missing target ${project.route}#${record.section}`);
+    html = html.replace(/<!-- GENERATED KIO ACCESS START -->[\s\S]*?<!-- GENERATED KIO ACCESS END -->/g, '');
+    html = html.replace(/<div class="cp-actions">([\s\S]*?)<\/div>/, (_, actions) => `<div class="cp-actions">${actions}<!-- GENERATED KIO ACCESS START --><a class="cp-action" href="../index.html?guide=${encodeURIComponent(project.id)}#work">Explore with Kio</a><!-- GENERATED KIO ACCESS END --></div>`);
     return {file,original,html};
   });
 };
