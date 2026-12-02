@@ -14,8 +14,9 @@ module.exports = function walkthroughs(site, captures, evidence, records) {
       return [...new Set(refs)].map(ref=>{
         const source=project.records.find(record=>record.id===ref);
         if (!source) throw new Error(`Missing walkthrough source ${ref}`);
-        return `<a href="#evidence-${ref}">${escape(source.file?'Approved capture':source.source?.label || source.kind)}</a>`;
-      }).join(' · ');
+        if (!source.file && !source.id.includes('-capture-')) return `<a href="#evidence-${ref}">${escape(source.source?.label || source.kind)}</a>`;
+        return '';
+      }).filter(Boolean).join(' · ');
     }
     const steps=walkthrough.steps.map(step=>{
       const media=images.find(item=>item.file===step.media);
