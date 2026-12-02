@@ -157,7 +157,7 @@ window.PORTFOLIO = {
         const [users, events] = this.impact.metrics;
         return `Reported ${users.value} active users, ${events.value} events during ${this.impact.period}; analytics source documented in the résumé.`;
       },
-      note: 'Analytics figures are self-reported in provided career records. They are not independent third-party certification.',
+      note: '',
       technologies: ['C++', 'JavaScript', 'HTML / CSS', 'Compiler integration', 'Netlify'],
       concepts: ['Learning design', 'Runtime reasoning', 'Exam workflows', 'Interactive examples']
     },
