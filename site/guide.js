@@ -19,6 +19,20 @@
     { id:'capabilities', label:'ENGINEERING ATLAS', title:'Connect tools to work.', text:'The atlas links each engineering discipline to technologies and actual projects.', instruction:'Choose a discipline to update the tools and project examples, then open the related case study.', target:'#atlasTabs' },
     { id:'contact', label:'GET IN TOUCH', title:'Start a conversation.', text:'Have a project in mind? The email and résumé links are right here.', instruction:'Choose the email link, or Copy address to use another mail app. Include your scope, timeline and relevant links.', target:'#contact' }
   ];
+  const homepage = document.body.classList.contains('portfolio-home');
+  const homeUrl = location.pathname.includes('/projects/') ? '../index.html' : 'index.html';
+  if (!homepage) {
+    const main = document.querySelector('main');
+    if (!main) return;
+    if (!main.id) main.id = 'kio-page';
+    const heading = main.querySelector('h1')?.textContent.trim() || document.title;
+    steps.splice(0, steps.length, {
+      id: main.id, label: 'EXPLORE THIS PAGE', title: heading,
+      text: 'I’m Kio. Explore this page, say hello, or join me on the homepage for the full portfolio tour.',
+      instruction: 'Read the page and follow its evidence links. Choose the portfolio tour to explore all fourteen homepage stops.',
+      target: 'h1'
+    });
+  }
   const legacyOrder=['top','universe','journey','work','prooflab','dimensions','archive','recognition','about','contact'];
   steps.sort((a,b)=>document.getElementById(a.id).compareDocumentPosition(document.getElementById(b.id)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   const host = document.createElement('aside');
@@ -28,7 +42,7 @@
   host.dataset.state = 'idle';
   host.innerHTML = `
     <section class="kio-panel" id="kioPanel" role="dialog" aria-modal="false" aria-labelledby="kioPanelTitle" aria-describedby="kioMessage" tabindex="-1" hidden>
-      <div class="kio-top"><span class="kio-kicker">KIO / YOUR SITE GUIDE</span><div class="kio-window-actions"><button type="button" id="kioExpand" aria-label="Expand guide details">Expand</button><button type="button" id="kioHide" title="Hide Kio. Reopen with GUIDE.">Hide</button><button type="button" class="kio-dismiss" id="kioClose" aria-label="Minimize Kio companion" title="Minimize Kio">−</button></div></div>
+      <div class="kio-top"><span class="kio-kicker">KIO / YOUR SITE GUIDE</span><div class="kio-window-actions"><button type="button" id="kioExpand" aria-label="Expand guide details">Expand</button><button type="button" id="kioHide" title="Hide Kio. Reopen with KIO.">Hide</button><button type="button" class="kio-dismiss" id="kioClose" aria-label="Minimize Kio companion" title="Minimize Kio">−</button></div></div>
       <div class="kio-progress"><span id="kioProgressLabel">Choose your way in</span><span id="kioStepCount"></span><progress id="kioProgress" max="${steps.length}" value="1" aria-label="Tour position"></progress></div>
       <div class="kio-panel-scroll">
         <nav class="kio-shortcuts" aria-label="Quick portfolio routes"><button type="button" data-kio-jump="work">See the work</button><button type="button" data-kio-jump="about">Meet Dharaksh</button><button type="button" data-kio-jump="contact">Get in touch</button></nav>
@@ -37,7 +51,7 @@
           <div class="kio-character-note"><p class="kio-character-title">Kio<em>.</em></p><p class="kio-character-caption">A little company.<br>A clearer way around.</p><div class="kio-play-actions"><button id="kioHello" type="button">Say hello</button><button id="kioGreet" type="button" aria-label="High five with Kio">High five <span aria-hidden="true">✦</span></button></div></div>
         </div>
         <div class="kio-copy" aria-live="polite" aria-atomic="true"><span class="kio-overline" id="kioOverline">THE INTRODUCTION</span><h2 id="kioPanelTitle">Meet Dharaksh.</h2><p id="kioMessage">Choose a direction and I’ll point it out.</p></div>
-        <details class="kio-options" id="kioOptions"><summary>All tour stops <span aria-hidden="true">＋</span></summary><div class="kio-options-body"><label for="kioJump">Where would you like to go?</label><select id="kioJump">${steps.map(step=>`<option value="${step.id}">${step.label}</option>`).join('')}</select><div class="kio-route-actions"><button type="button" id="kioPrev">Previous stop</button><button type="button" id="kioReset">Restart tour</button></div><p class="kio-footer-note">A handcrafted tour. Your place stays in this browser. Reopen anytime with GUIDE.</p></div></details>
+        <details class="kio-options" id="kioOptions"><summary>All tour stops <span aria-hidden="true">＋</span></summary><div class="kio-options-body"><label for="kioJump">Where would you like to go?</label><select id="kioJump">${steps.map(step=>`<option value="${step.id}">${step.label}</option>`).join('')}</select><div class="kio-route-actions"><button type="button" id="kioPrev">Previous stop</button><button type="button" id="kioReset">Restart tour</button></div><p class="kio-footer-note">A handcrafted tour. Your place stays in this browser. Reopen anytime with KIO.</p></div></details>
       </div>
         <div class="kio-discoveries" id="kioDiscoveries" hidden><span class="kio-discovery-label">EXPLORE THIS BUILD</span><div role="group" aria-label="Optional project discoveries"><button type="button" data-kio-discovery="architecture" aria-pressed="false">Explain the flow</button><button type="button" data-kio-discovery="tradeoff" aria-pressed="false">Why this choice?</button><button type="button" data-kio-discovery="evidence" aria-pressed="false">Check the evidence</button></div></div>
       <div class="kio-tour-actions"><a id="kioGo" class="kio-primary" href="#top"><span id="kioActionLabel">Explore projects</span><span aria-hidden="true">✦</span></a><div class="kio-secondary-actions"><button id="kioAbout" type="button">How to explore</button><button id="kioNext" type="button">Next stop</button></div><button type="button" id="kioLater" class="kio-later">Continue later <span>Your place is saved</span></button></div>
@@ -119,9 +133,24 @@
         </g>
         <g class="kio-sparkles" fill="none" stroke="#eaa17b" stroke-width="2.2" stroke-linecap="round"><path d="M185 64V47M176 55H194"/><path d="M45 107V94M39 100H51"/><circle cx="198" cy="115" r="2.5" fill="#eaa17b" stroke="none"/></g>
       </svg>
-      <span class="kio-launch-label"><strong>KIO</strong><small>SITE GUIDE <span aria-hidden="true">↗</span></small></span>
+      <span class="kio-launch-label"><strong>KIO</strong><small id="kioLaunchHint">SITE GUIDE</small></span>
     </button>`;
   document.body.append(host);
+  if (!homepage) {
+    host.querySelector('.kio-shortcuts').innerHTML = `<a href="${homeUrl}#work">See the work</a><a href="${homeUrl}#about">Meet Dharaksh</a><a href="${homeUrl}#contact">Get in touch</a>`;
+    host.querySelector('.kio-options').hidden = true;
+    host.querySelector('#kioNext').hidden = true;
+    host.querySelector('#kioLater').hidden = true;
+    if (!document.getElementById('v6GuideToggle')) {
+      const reopen = document.createElement('button');
+      reopen.id = 'v6GuideToggle';
+      reopen.type = 'button';
+      reopen.className = 'kio-page-toggle';
+      reopen.textContent = 'KIO ✦';
+      reopen.setAttribute('aria-controls', 'kioPanel');
+      document.body.append(reopen);
+    }
+  }
 
   const $ = (q) => host.querySelector(q);
   const panel=$('#kioPanel'), launcher=$('#kioLaunch');
@@ -151,7 +180,7 @@
   function setHidden(value){prefs.hidden=!!value;savePrefs();if(value&&opened)setOpen(false);refreshPref();if(!value&&!opened)launcherSafety();syncCharacterMotion()}
   toggleButton?.addEventListener('click',()=>{if(prefs.hidden){setHidden(false);setOpen(true);}else setOpen(!opened)});
   let currentSection='top', scrollTimer=0, tourTimer=0, highlightTimer=0;
-  let activeProject=null, panelMotion=null;
+  let activeProject=null, panelMotion=null, contextualEntry=false;
   const still=()=>reduced.matches||root.classList.contains('motion-off');
   const actionLabels={top:'Explore projects',work:'Explore the projects',universe:'Enter the 3D world',journey:'Explore the studies',prooflab:'Try the proof lab',dimensions:'Try the sculpture',archive:'Browse supporting work',recognition:'View credentials',about:'Meet Dharaksh','motion-lab':'Explore canvas studies',timeline:'Follow the timeline',lab:'Explore the approach',capabilities:'Explore the atlas',contact:'Find contact details'};
   const introPaused=()=>still()||root.classList.contains('rift-static');
@@ -227,7 +256,7 @@
     else if(state==='idle')settleLater();
   }
   function syncCharacterMotion(){
-    characterPaused=document.hidden||prefs.hidden||host.inert||(!opened&&!inViewport)||host.classList.contains('kio-obstructed');
+    characterPaused=document.hidden||prefs.hidden||host.inert||(!opened&&!inViewport)||host.classList.contains('kio-header-docked');
     host.classList.toggle('kio-reduced',still());
     host.classList.toggle('kio-paused',characterPaused);
     if(characterPaused||still()){
@@ -269,7 +298,11 @@
     go.dataset.destination=destination;
     $('#kioActionLabel').textContent=action||actionLabels[destination];
     go.href=project?'projects/'+encodeURIComponent(project.id)+'.html':'#'+destination;
-    next.hidden=view==='complete';
+    if (!homepage) {
+      go.href = homeUrl + '#work';
+      $('#kioActionLabel').textContent = 'Explore the portfolio tour';
+    }
+    next.hidden=!homepage || view==='complete';
     $('#kioProgressLabel').textContent=view==='complete'?'Thanks for exploring':view==='show'?'You’re here · explore at your pace':prefs.resumeStepId===steps[index].id?'Right where we left off':'Choose a stop, or follow along';
     $('#kioStepCount').textContent=view==='complete'?'Complete':`${index+1} / ${steps.length}`;
     $('#kioProgress').value=view==='complete'?steps.length:index+1;
@@ -296,6 +329,7 @@
   }
   launcher.addEventListener('pointerenter',event=>{
     if(event.pointerType==='touch'||opened)return;
+    inViewport=true;syncCharacterMotion();
     hovering=true;
     if(host.dataset.state==='happy')return;
     const now=performance.now();
@@ -333,7 +367,7 @@
     next.setAttribute('aria-label',index===steps.length-1?'Finish the tour':'Next stop: '+steps[index+1].title);
     const showing=host.dataset.view==='show';
     reply(step.title,guidance(step,showing),{view:showing?'show':'context'});
-    if(persist){prefs.lastStep=index;prefs.lastStepId=step.id;savePrefs();}
+    if(persist && homepage){prefs.lastStep=index;prefs.lastStepId=step.id;savePrefs();}
   }
   function clearPanelExit(){
     panel.classList.remove('kio-panel-exit');
@@ -366,7 +400,7 @@
     }).catch(()=>{});
   }
   const hideIfModal = ()=>{
-    const modalVisible = ['caseOverlay','commandPalette','mobileMenu','quickView'].some(id=>{
+    const modalVisible = !!document.querySelector('dialog[open]') || ['caseOverlay','commandPalette','mobileMenu','quickView'].some(id=>{
       const el=document.getElementById(id);return el && (el instanceof HTMLDialogElement ? el.open : !el.hidden);
     });
     if (document.getElementById('quickView')?.open) interruptTour();
@@ -382,12 +416,13 @@
     panelMotion?.cancel();panelMotion=null;clearPanelExit();
     flight?.cancel();flight=null;
     opened=!!value;
+    if(!opened)contextualEntry=false;
     prefs.minimized=!opened;
     if(opened){
       prefs.hidden=false;
       lastFocused=document.activeElement;
       savePrefs();
-      if(!tourActive)index=Math.max(0,steps.findIndex(step=>step.id===(prefs.resumeStepId||currentSection)));
+      if(homepage&&!tourActive)index=Math.max(0,steps.findIndex(step=>step.id===(prefs.resumeStepId||currentSection)));
     }
     if(opened)characterSlot.append(launcher);
     else host.append(launcher);
@@ -397,10 +432,11 @@
     launcher.setAttribute('aria-label',opened?'Close Kio portfolio guide':'Open Kio portfolio guide');
     launcher.title=opened?'Close the guided tour':'Open the guided tour';
     host.classList.toggle('kio-open',opened);
-    if(opened)host.classList.remove('kio-yielding','kio-obstructed');
+    if(opened)host.classList.remove('kio-yielding','kio-header-docked');
+    host.style.removeProperty('--kio-dock-right');
     host.style.setProperty('--kio-dock-lift','0px');
     refreshPref();
-    if(!opened)launcherSafety();
+    if(!opened)launcherSafety(true);
     syncCharacterMotion();
     if(opened){
       host.classList.remove('kio-peek');host.dataset.view='context';position();
@@ -419,11 +455,12 @@
       tourActive=false;lock=false;clearTimeout(tourTimer);clearTimeout(highlightTimer);
       options.open=false;
       document.querySelectorAll('.kio-target').forEach(node=>node.classList.remove('kio-target'));
-      const restore=!prefs.hidden&&lastFocused?.isConnected&&lastFocused!==document.body?lastFocused:toggleButton;
+      const restore=!prefs.hidden&&lastFocused?.isConnected&&lastFocused!==document.body&&lastFocused.checkVisibility({checkVisibilityCSS:true})?lastFocused:toggleButton;
       restore?.focus({preventScroll:true});
     }
   }
   function moveTo(step){
+    contextualEntry=false;
     const action=document.activeElement;
     index=Math.min(steps.length-1,Math.max(0,step));
     prefs.resumeStepId=steps[index].id;
@@ -489,6 +526,7 @@
     if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     // This action owns its scroll and focus, including shared #work destinations.
     event.stopImmediatePropagation();
+    if (!homepage) return;
     if(activeProject){
       if(window.portfolioMotion?.navigate){event.preventDefault();window.portfolioMotion.navigate(go.getAttribute('href'),activeProject.id);}
       return;
@@ -507,53 +545,64 @@
       setOpen(!opened);
     }
   },true);
-  // The compact dock yields to the header trigger when it would cover content.
-  // Canvas chapters and navigation strips count as essential content too.
-  function launcherSafety(){
+  // Measure actual text ink and interactive/visual bounds. Empty block width
+  // otherwise sends Kio to the header even when a safe side gutter is available.
+  function launcherSafety(force=false){
     if(opened){
-      host.classList.remove('kio-yielding','kio-obstructed');
+      host.classList.remove('kio-yielding','kio-header-docked');
       host.style.setProperty('--kio-dock-lift','0px');
       return;
     }
-    if(host.contains(document.activeElement)||flight)return;
-    const box=host.getBoundingClientRect(), style=getComputedStyle(host);
-    const width=parseFloat(style.getPropertyValue('--kio-idle-width'));
-    const height=parseFloat(style.getPropertyValue('--kio-idle-height'));
-    const bottom=box.bottom+parseFloat(host.style.getPropertyValue('--kio-dock-lift')||0);
+    if(!force&&flight)return;
+    const style=getComputedStyle(host);
+    const rightMargin=Math.max(16,parseFloat(style.getPropertyValue('--kio-safe-right'))||0);
+    const fullAllowed=innerWidth>=1024&&innerHeight>=650;
+    const bottomMargin=Math.max(fullAllowed?80:16,parseFloat(style.getPropertyValue('--kio-safe-bottom'))||0);
+    const bottom=innerHeight-bottomMargin;
+    const top=Math.max(document.getElementById('siteHeader')?.getBoundingClientRect().bottom||80,innerHeight*.35)+12;
     const obstacles=[];
-    for(const target of document.querySelectorAll('main :is(a,button,input,select,textarea,p,h1,h2,h3,h4,label,summary,figcaption,.project-visual,.journey-art,.journey-footer,.journey-scene-caption,.atlas-visual,.proof-artboard,.world-toolbar,.proof-footer,.main-footer,.contact-links,.timeline-controls,[tabindex="0"])')){
+    const controls='a,button,input,select,textarea,summary,canvas,img,video,iframe,.project-visual,.journey-art,.atlas-visual,.proof-artboard,.world-toolbar,.proof-footer,.timeline-controls,[tabindex="0"]';
+    for(const target of document.querySelectorAll(`main :is(${controls}),footer :is(${controls})`)){
+      if(target.id==='riftCanvas')continue; // Decorative opening backdrop.
       const rect=target.getBoundingClientRect();
-      if(!rect.width||!rect.height||rect.top>bottom||rect.bottom<innerHeight*.45||rect.right<=box.right-width||rect.left>=box.right)continue;
-      const targetStyle=getComputedStyle(target);
-      if(targetStyle.visibility==='hidden'||Number(targetStyle.opacity)===0)continue;
-      if(target.matches('label')&&target.querySelector('input,select,textarea')){
-        // Measure the label's ink, not an otherwise empty full-width wrapper.
-        for(const text of target.childNodes){
-          if(text.nodeType!==Node.TEXT_NODE||!text.textContent.trim())continue;
-          const range=document.createRange();range.selectNodeContents(text);
-          obstacles.push(...range.getClientRects());
-        }
-      }else obstacles.push(rect);
+      if(rect.width&&rect.height&&rect.top<bottom&&rect.bottom>top&&target.checkVisibility({checkVisibilityCSS:true}))obstacles.push(rect);
+    }
+    const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const text=walker.currentNode;
+      if(!text.textContent.trim())continue;
+      const parent=text.parentElement, bounds=parent.getBoundingClientRect();
+      if(!bounds.width||!bounds.height||bounds.top>=bottom||bounds.bottom<=top)continue;
+      if(parent.closest('script,style,svg,button,a,summary,[hidden]')||!parent.checkVisibility({checkVisibilityCSS:true}))continue;
+      const range=document.createRange();range.selectNodeContents(text);
+      for(const rect of range.getClientRects())if(rect.top<bottom&&rect.bottom>top)obstacles.push(rect);
     }
     obstacles.sort((a,b)=>b.top-a.top);
-    function availableDock(dockWidth,dockHeight){
+    function availableDock(width,height,right){
       let edge=bottom;
       for(const obstacle of obstacles){
-        if(obstacle.right<=box.right-dockWidth||obstacle.top>=edge||obstacle.bottom<=edge-dockHeight)continue;
-        edge=obstacle.top-6;
+        if(obstacle.right<=innerWidth-right-width-6||obstacle.left>=innerWidth-right+6||obstacle.top>=edge+6||obstacle.bottom<=edge-height-6)continue;
+        edge=obstacle.top-8;
       }
-      return edge-dockHeight>=innerHeight*.45?edge:null;
+      return edge-height>=top?{edge,right}:null;
     }
-    const dockBottom=availableDock(width,height);
-    host.style.setProperty('--kio-dock-lift',`${Math.max(0,bottom-(dockBottom??bottom))}px`);
-    host.classList.remove('kio-yielding');
-    host.classList.toggle('kio-obstructed',dockBottom===null);
+    // Minimize closes the panel. The dock always retains the entire character.
+    // On small screens prefer a clear right-edge position, then the bottom dock.
+    const dock=fullAllowed?{edge:bottom,right:rightMargin}:
+      availableDock(124,162,rightMargin)||(bottom-162>=top?{edge:bottom,right:rightMargin}:null);
+    host.classList.toggle('kio-yielding',!fullAllowed);
+    host.classList.toggle('kio-header-docked',!dock);
+    if(!dock&&launcher===document.activeElement)toggleButton?.focus({preventScroll:true});
+    host.dataset.dock=dock?(fullAllowed?'full':'compact'):'header';
+    if(toggleButton)toggleButton.dataset.kioDock=host.dataset.dock;
+    host.style.setProperty('--kio-dock-right',`${dock?.right??16}px`);
+    host.style.setProperty('--kio-dock-lift',`${bottom-(dock?.edge??bottom)}px`);
     syncCharacterMotion();
   }
   function onScroll(){
     if(prefs.hidden||host.inert)return;
     launcherSafety();
-    if(lock||tourActive)return;
+    if(!homepage||lock||tourActive)return;
     let closest='top', best=Infinity;
     for(const section of steps){
       const el=document.getElementById(section.id);if(!el)continue;
@@ -564,15 +613,28 @@
     if(closest!==currentSection){
       currentSection=closest;
       host.dataset.section=closest;
-      if(opened){index=Math.max(0,steps.findIndex(step=>step.id===closest));position();}
+      if(opened&&!contextualEntry){index=Math.max(0,steps.findIndex(step=>step.id===closest));position();}
     }
   }
-  window.addEventListener('scroll',()=>{if(prefs.hidden||host.inert||scrollTimer)return;scrollTimer=requestAnimationFrame(()=>{scrollTimer=0;onScroll();});},{passive:true});
-  window.addEventListener('resize',onScroll,{passive:true});
-  const mo=new MutationObserver(hideIfModal);
-  for(const id of ['caseOverlay','commandPalette','mobileMenu','quickView']){
-    const node=document.getElementById(id);if(node)mo.observe(node,{attributes:true,attributeFilter:['hidden','open']});
+  function queueScroll(){
+    if(prefs.hidden||host.inert||scrollTimer)return;
+    scrollTimer=requestAnimationFrame(()=>{scrollTimer=0;onScroll();});
   }
+  window.addEventListener('scroll',queueScroll,{passive:true});
+  window.addEventListener('resize',queueScroll,{passive:true});
+  // Layout can settle without scrolling after fonts, media, filtering or a panel.
+  const layoutObserver=new ResizeObserver(queueScroll);
+  layoutObserver.observe(document.querySelector('main'));
+  document.fonts.ready.then(queueScroll);
+  for(const event of ['transitionend','animationend'])document.addEventListener(event,event=>{
+    if(event.target.closest?.('main'))queueScroll();
+  },true);
+  const mo=new MutationObserver(records=>{
+    if(records.some(record=>record.target===root&&record.oldValue!==root.getAttribute('class'))){queueScroll();welcome();}
+    hideIfModal();
+  });
+  mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','open']});
+  mo.observe(root,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
   function motionChanged(){
     syncCharacterMotion();
     queueMicrotask(()=>{if(opened&&steps[index].id==='top')position();});
@@ -590,7 +652,7 @@
     gesture(event.detail.label,'Try this district’s controls, then open its project story.',document.getElementById('worldInspectorLink'));
   });
   document.addEventListener('portfolio:project-hover',event=>{
-    if(!opened||tourActive||activeProject?.id===event.detail.id)return;
+    if(!opened||tourActive||contextualEntry||activeProject?.id===event.detail.id)return;
     const project=window.PORTFOLIO?.projects.find(item=>item.id===event.detail.id);
     if(project)gesture(project.title,project.short,document.querySelector('[data-project="'+project.id+'"]'),project);
   });
@@ -616,13 +678,20 @@
   }));
   // Inspection follows explicit interactions only while the companion is open.
   document.addEventListener('portfolio:xray-open',event=>{
-    if(!opened||host.inert||!event.detail?.id)return;
+    if(!opened||host.inert||contextualEntry||!event.detail?.id)return;
     const project=window.PORTFOLIO?.projects?.find(item=>item.id===event.detail.id);
     if(!project)return;
     const target=document.querySelector('[data-project-xray="'+project.id+'"]');
     showProjectDiscovery(project,event.detail.lens,event.detail.lens==='architecture'?event.detail.node:null);
     pointAt(target);
   });
+  // A default-open X-Ray can emit its initial toggle after page entry. Keep an
+  // explicitly requested case until the visitor interacts with another X-Ray.
+  function releaseContext(event){
+    if(event.target.closest?.('.project-xray'))contextualEntry=false;
+  }
+  document.addEventListener('pointerdown',releaseContext,{capture:true,passive:true});
+  document.addEventListener('keydown',releaseContext,true);
   function interruptTour(event){
     if(event?.target instanceof Node&&host.contains(event.target))return;
     clearTimeout(tourTimer);clearTimeout(highlightTimer);lock=false;tourActive=false;
@@ -633,5 +702,37 @@
   document.addEventListener('keydown',event=>{if(['PageDown','PageUp','Home','End'].includes(event.key))interruptTour(event);});
 
   // Public, read-only interface for browser test automation or accessibility controls.
-  window.portfolioGuide={open:()=>{setHidden(false);setOpen(true)},close:()=>setOpen(false),hide:()=>setHidden(true),show:()=>setHidden(false),goTo:(id)=>{const n=steps.findIndex(s=>s.id===id);if(n!==-1){setHidden(false);setOpen(true);moveTo(n);}},get state(){return {opened,index,step:steps[index].id,tourActive,hidden:!!prefs.hidden,completed:!!prefs.completed,character:host.dataset.state}}};
+  let welcomeTimer=0;
+  function welcome(){
+    clearTimeout(welcomeTimer);
+    if(prefs.greeted||prefs.hidden||prefs.minimized||prefs.completed||prefs.resumeStepId||opened||host.inert||document.hidden||!window.__portfolioOpening?.ready||window.__portfolioOpening.active)return;
+    welcomeTimer=setTimeout(()=>{
+      if(prefs.hidden||prefs.minimized||opened||host.inert||document.hidden||!window.__portfolioOpening?.ready||window.__portfolioOpening.active)return;
+      launcherSafety();
+      // Wait for a visible dock instead of consuming the greeting behind content.
+      if(host.dataset.dock==='header')return;
+      prefs.greeted=true;savePrefs();
+      host.classList.add('kio-welcome');$('#kioLaunchHint').textContent='Hello!';
+      $('.kio-launch-label strong').textContent=host.dataset.dock==='compact'?'KIO · HI!':'KIO';
+      launcher.setAttribute('aria-label','Hello, I’m Kio. Open the portfolio guide');
+      setCharacterState('wave',{duration:1150});
+      setTimeout(()=>{host.classList.remove('kio-welcome');$('.kio-launch-label strong').textContent='KIO';$('#kioLaunchHint').textContent='SITE GUIDE';launcher.setAttribute('aria-label',opened?'Close Kio portfolio guide':'Open Kio portfolio guide');},5500);
+    },900);
+  }
+  document.addEventListener('portfolio:name-end',welcome);
+  window.addEventListener('scroll',()=>{if(!prefs.greeted)welcome();},{passive:true});
+  document.addEventListener('visibilitychange',welcome);
+  welcome();
+  // Context links return to this one companion without loading its homepage
+  // tour, scene controllers or character runtime into a case study or profile.
+  const requestedGuide=new URLSearchParams(location.search).get('guide');
+  if(requestedGuide){
+    const project=[...(window.PORTFOLIO?.projects||[]),...(window.PORTFOLIO?.archive||[])].find(item=>item.id===requestedGuide);
+    setHidden(false);setOpen(true);
+    moveTo(steps.findIndex(step=>step.id===(requestedGuide==='about'?'about':'work')));
+    if(project)showProjectDiscovery(project,'architecture');
+    contextualEntry=true;
+    const url=new URL(location.href);url.searchParams.delete('guide');history.replaceState(history.state,'',url);
+  }
+  window.portfolioGuide={open:()=>{setHidden(false);setOpen(true)},close:()=>setOpen(false),hide:()=>setHidden(true),show:()=>setHidden(false),goTo:(id)=>{const n=steps.findIndex(s=>s.id===id);if(n!==-1){setHidden(false);setOpen(true);moveTo(n);}},get state(){return {opened,index,step:steps[index].id,tourActive,hidden:!!prefs.hidden,completed:!!prefs.completed,character:host.dataset.state,dock:host.dataset.dock}}};
 })();
