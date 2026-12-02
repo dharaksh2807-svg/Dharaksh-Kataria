@@ -431,5 +431,11 @@
   <div class="palette" id="commandPalette" hidden><div class="palette-backdrop" id="paletteBackdrop"></div><div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Search projects and sections"><div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="paletteInput" type="search" placeholder="Search a project or jump to a section..." autocomplete="off" aria-label="Search the website"><button id="paletteClose" type="button" aria-label="Close search">ESC</button></div><div class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></div><div class="palette-footer mono">ENTER TO OPEN <span>·</span> ESC TO CLOSE</div></div></div>
   <div class="view-marker" id="viewMarker" aria-hidden="true"><span>SCROLL / <b id="viewPercent">00</b>%</span><span class="view-marker-line"></span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <!-- Vercel Speed Insights -->
+  <script type="module">
+    import { injectSpeedInsights } from 'https://cdn.jsdelivr.net/npm/@vercel/speed-insights@1/dist/index.mjs';
+    injectSpeedInsights();
+  </script>
 </body>
 </html>

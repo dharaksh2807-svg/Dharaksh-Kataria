@@ -940,5 +940,11 @@
 
   <div class="palette" id="commandPalette" hidden><div class="palette-backdrop" id="paletteBackdrop"></div><div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Search projects and sections"><div class="palette-input-wrap"><span aria-hidden="true">⌕</span><input id="paletteInput" aria-describedby="paletteKeyboardHints" type="search" role="combobox" aria-controls="paletteResults" aria-autocomplete="list" aria-expanded="false" placeholder="Search a project or jump to a section..." autocomplete="off" aria-label="Search the website"><button id="paletteClose" type="button" aria-label="ESC — Close search">ESC</button></div><div class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></div><div class="palette-footer mono" id="paletteKeyboardHints"><span><kbd>↑</kbd> <kbd>↓</kbd> SELECT</span><span><kbd>Enter</kbd> OPEN</span><span><kbd>Esc</kbd> CLOSE</span><span><kbd>⌘ / Ctrl K</kbd> SEARCH</span></div></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <!-- Vercel Speed Insights -->
+  <script type="module">
+    import { injectSpeedInsights } from 'https://cdn.jsdelivr.net/npm/@vercel/speed-insights@1/dist/index.mjs';
+    injectSpeedInsights();
+  </script>
 </body>
 </html>
