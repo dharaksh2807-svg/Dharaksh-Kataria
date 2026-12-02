@@ -31,7 +31,7 @@ window.PORTFOLIO = {
       },
       get proof() {
         const [users, events] = this.impact.metrics;
-        return `Reported ${users.value} active users and ${events.value} events during ${this.impact.period}. Analytics figures are owner-reported.`;
+        return `Reported ${users.value} active users and ${events.value} events. Analytics figures are owner-reported.`;
       },
       note: 'Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.',
       technologies: ['JavaScript', 'Firebase', 'PWA', 'Google Drive API', 'Gemini / Claude', 'HTML / CSS'],
