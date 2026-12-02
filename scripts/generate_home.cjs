@@ -22,6 +22,13 @@ let html = block(original, 'PROJECTS', data.projects.map(p => {
   const classes = `project-card ${p.size === 'wide' ? 'is-wide is-featured' : p.size === 'compact' ? 'is-compact' : ''} reveal`;
   return `<article class="${classes}" data-category="${p.category}" data-project="${p.id}" style="--v8-vt-name:project-${p.id};--project-title-name:project-title-${p.id}">${render.projectCard(p)}</article>`;
 }).join('\n'));
+// Keep the complete chronology and native case links usable before enhancement.
+html = block(html, 'TIMELINE', data.timeline.map(event => {
+  const project = data.projects.find(project => project.id === event.id);
+  const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+  if (!project) throw new Error(`Missing timeline project ${event.id}`);
+  return `<article class="timeline-event" id="timeline-${escape(event.id)}"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">${escape(event.date)}</span><div class="timeline-feature"><span>${escape(event.tag)}</span><h3>${escape(event.title)}</h3><p>${escape(event.detail)}</p><a href="${escape(render.detailUrl(project))}">OPEN THE CASE STUDY ↗</a></div></article>`;
+}).join('\n'));
 // Version the coupled input assets from their exact bytes, independent of dates.
 const interactionHash = require('node:crypto').createHash('sha256');
 for (const asset of ['interaction-system.css', 'interaction-system.js']) {
@@ -64,6 +71,7 @@ const outputs = [
   {file:evidenceFile, original:fs.existsSync(evidenceFile) ? fs.readFileSync(evidenceFile,'utf8') : '', html:evidenceJson}
 ];
 outputs.push(require('./reading_tools.cjs')(site, outputs, [...data.projects, ...data.archive], html));
+require('./production_metadata.cjs')(root, outputs, interactionVersion);
 if (process.argv.includes('--preview-journal')) {
   journal.preview(root, [...data.projects, ...data.archive], evidenceProjects, evidenceModel.kinds);
 } else if (process.argv.includes('--check')) {

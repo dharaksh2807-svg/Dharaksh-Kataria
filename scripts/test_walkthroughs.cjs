@@ -70,7 +70,20 @@ async function point(page,label,x,y) {
         }
         const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(node=>node.id));
         assert.equal(ids.length,new Set(ids).size);
-        for(const hash of await page.locator('.cp-walk-sources a').evaluateAll(nodes=>nodes.map(node=>node.hash)))assert(ids.includes(hash.slice(1)));
+        const projectEvidence=evidence.projects.find(project=>project.id===id);
+        const recordIds=new Set(projectEvidence.records.map(record=>record.id));
+        for(const step of walk.steps){
+          assert(recordIds.has(`${id}-${step.media.replace(/\.[^.]+$/,'')}`));
+          for(const ref of step.evidenceRefs)assert(recordIds.has(ref));
+          for(const note of step.annotations)for(const ref of note.evidenceRefs)assert(recordIds.has(ref));
+        }
+        for(const link of await page.locator('.cp-walk-sources a').evaluateAll(nodes=>nodes.map(node=>({hash:node.hash,href:node.href})))){
+          assert(ids.includes(link.hash.slice(1)),`${id} missing rendered target ${link.hash}`);
+          assert.equal((await page.request.get(link.href)).status(),200);
+        }
+        assert.equal(await page.locator('#cp-provenance,.cp-evidence,#cp-chapter-cp-decisions').count(),0);
+        assert.equal(await page.getByText('Sources & measurement details',{exact:false}).count(),0);
+        if(id==='oodp')assert.equal(await page.getByText('Learning interface documentation',{exact:true}).count(),0);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,id+' '+width);
       }
       await page.close();

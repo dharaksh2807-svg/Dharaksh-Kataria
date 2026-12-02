@@ -185,51 +185,6 @@
   }
   $$('.atlas-tab',atlasTabs).forEach(b=>b.addEventListener('click',()=>showAtlas(Number(b.dataset.index))));showAtlas(0);
 
-  const timelineRail=$('#timelineRail');
-  data.timeline.forEach((e,i)=>{
-    const el=document.createElement('article');el.className='timeline-event';
-    el.id='timeline-'+e.id;
-    el.innerHTML=`<span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">${escape(e.date)}</span><div class="timeline-feature"><span>${escape(e.tag)}</span><h3>${escape(e.title)}</h3><p>${escape(e.detail)}</p><button type="button">OPEN THE CASE STUDY ↗</button></div>`;
-    $('button',el).addEventListener('click',()=>navigateToDetail(projects.find(p=>p.id===e.id)));
-    timelineRail.appendChild(el);
-  });
-  function moveTimeline(direction){
-    const gutter=parseFloat(getComputedStyle(timelineRail).paddingLeft);
-    const end=timelineRail.scrollWidth-timelineRail.clientWidth;
-    const stops=[...timelineRail.children].map(event=>Math.min(end,Math.max(0,event.offsetLeft-gutter)));
-    const destination=direction>0?stops.find(stop=>stop>timelineRail.scrollLeft+2)??end:stops.reverse().find(stop=>stop<timelineRail.scrollLeft-2)??0;
-    timelineRail.scrollTo({left:destination,behavior:window.portfolioMotion.disabled?'instant':'smooth'});
-  }
-  $('#timelinePrev').addEventListener('click',()=>moveTimeline(-1));
-  $('#timelineNext').addEventListener('click',()=>moveTimeline(1));
-  timelineRail.addEventListener('keydown',event=>{
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return;
-    if(event.target!==timelineRail)return;
-    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-    event.preventDefault();
-    if(event.key==='Home'||event.key==='End')timelineRail.scrollTo({left:event.key==='Home'?0:timelineRail.scrollWidth,behavior:'instant'});
-    else moveTimeline(event.key==='ArrowRight'?1:-1);
-  });
-  // Touch retains native panning. Mouse dragging starts after a small threshold.
-  let timelineDrag=null;
-  timelineRail.addEventListener('pointerdown',event=>{
-    if(event.pointerType!=='mouse'||event.button!==0||event.target.closest('button,a'))return;
-    timelineDrag={id:event.pointerId,x:event.clientX,scroll:timelineRail.scrollLeft,active:false};
-  });
-  timelineRail.addEventListener('pointermove',event=>{
-    if(!timelineDrag||event.pointerId!==timelineDrag.id)return;
-    const distance=event.clientX-timelineDrag.x;
-    if(!timelineDrag.active&&Math.abs(distance)<5)return;
-    timelineDrag.active=true;
-    timelineRail.setPointerCapture(event.pointerId);
-    timelineRail.classList.add('is-dragging');
-    timelineRail.scrollLeft=timelineDrag.scroll-distance;
-  });
-  function finishTimelineDrag(){timelineDrag=null;timelineRail.classList.remove('is-dragging');}
-  timelineRail.addEventListener('pointerup',finishTimelineDrag);
-  timelineRail.addEventListener('pointercancel',finishTimelineDrag);
-  timelineRail.addEventListener('lostpointercapture',finishTimelineDrag);
-  timelineRail.addEventListener('pointerleave',()=>{if(!timelineDrag?.active)finishTimelineDrag();});
   const overlay = $('#caseOverlay');
   const caseDialog = $('.case-dialog');
   function openCase(p, { updateUrl = true } = {}) {

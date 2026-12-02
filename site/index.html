@@ -49,7 +49,11 @@
   <script defer src="project-renderer.js"></script>
   <script defer src="content-resilience.js"></script>
   <script defer src="clipboard.js"></script>
-  <script defer src="main.js?v=reading-tools-20261129-1"></script>
+  <script defer src="main.js?v=timeline-motion-1"></script>
+  <link rel="stylesheet" href="timeline-ribbon.css?v=infinity-08-1">
+  <script defer src="timeline-ribbon.js?v=infinity-08-2s"></script>
+  <link rel="stylesheet" href="archive-helix.css?v=helix-09-1">
+  <script defer src="archive-helix.js?v=helix-09-continuous-1"></script>
   <script defer src="experience.js?v=production-review-20261121-2"></script>
   <script defer src="immersive.js?v=signature-chapters-20261122-1"></script>
   <script defer src="v4-motion.js?v=signature-audit-20261124-2"></script>
@@ -810,8 +814,15 @@
 
     <section class="timeline-section" id="timeline" aria-labelledby="timelineTitle">
       <div class="wrap timeline-head reveal"><span class="eyebrow eyebrow-dark">[ CHRONOLOGY / 2026 ]</span><h2 id="timelineTitle">A year in <em>systems.</em></h2><p>Navigate the work as it developed. Each milestone opens the complete case study.</p></div>
-      <div class="timeline-rail" id="timelineRail" role="region" tabindex="0" aria-label="Selected project timeline. Use left and right arrows, Home or End to explore."></div>
-      <div class="wrap timeline-controls"><span class="mono">DRAG OR SCROLL TO EXPLORE</span><div><button id="timelinePrev" type="button" aria-label="Scroll timeline left">←</button><button id="timelineNext" type="button" aria-label="Scroll timeline right">→</button></div></div>
+      <div class="timeline-rail" id="timelineRail" role="region" tabindex="0" aria-label="Selected project timeline. Use left and right arrows, Home or End to explore."><!-- GENERATED TIMELINE START -->
+<article class="timeline-event" id="timeline-oodp"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">MAY 2026</span><div class="timeline-feature"><span>INTERACTIVE EDUCATION</span><h3>OODP Mastery</h3><p>A deeper C++ learning environment with practice and compiler workflows.</p><a href="projects/oodp.html">OPEN THE CASE STUDY ↗</a></div></article>
+<article class="timeline-event" id="timeline-projectmatch"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">AUG 2026</span><div class="timeline-feature"><span>FULL-STACK PRODUCT</span><h3>ProjectMatch</h3><p>Skills-based collaboration and hackathon discovery system.</p><a href="projects/projectmatch.html">OPEN THE CASE STUDY ↗</a></div></article>
+<article class="timeline-event" id="timeline-srmedu"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">SEP 2026</span><div class="timeline-feature"><span>INDEPENDENT PLATFORM</span><h3>SRM Smart Study Hub</h3><p>An academic companion built around modular course and exam data.</p><a href="projects/srmedu.html">OPEN THE CASE STUDY ↗</a></div></article>
+<article class="timeline-event" id="timeline-fairshift"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">OCT 2026</span><div class="timeline-feature"><span>SECURE BACKEND</span><h3>FairShift</h3><p>Shift, wage transparency and PostgreSQL authorization.</p><a href="projects/fairshift.html">OPEN THE CASE STUDY ↗</a></div></article>
+<article class="timeline-event" id="timeline-kv"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">OCT–NOV 2026</span><div class="timeline-feature"><span>APPLIED RESEARCH</span><h3>KV-Cache Compression</h3><p>Memory-constrained inference experiments and corrected evaluation.</p><a href="projects/kv.html">OPEN THE CASE STUDY ↗</a></div></article>
+<article class="timeline-event" id="timeline-metro"><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-date mono">NOV 2026 →</span><div class="timeline-feature"><span>REAL-TIME 3D</span><h3>Metro Runner 3D</h3><p>Procedural tracks, interaction and world-building in progress.</p><a href="projects/metro.html">OPEN THE CASE STUDY ↗</a></div></article>
+<!-- GENERATED TIMELINE END --></div>
+      <div class="wrap timeline-controls" hidden><div class="timeline-progress"><span id="timelinePosition" class="mono">01 / 06</span><span class="timeline-progress-track" aria-hidden="true"><span id="timelineProgress"></span></span><span class="timeline-hint mono">DRAG TO EXPLORE</span></div><div><button id="timelinePlay" class="timeline-play" type="button" aria-pressed="true">Pause</button><button id="timelinePrev" type="button" aria-label="Previous project">←</button><button id="timelineNext" type="button" aria-label="Next project">→</button></div></div><p id="timelineStatus" class="sr-only" role="status" aria-live="polite"></p>
     </section>
 
 
@@ -902,7 +913,6 @@
         <div class="challenge-grid" id="challengeGrid"></div>
         <div class="recognition-subhead reveal"><span>03 / RESEARCH & WRITING</span><p>Academic and applied systems research. Not presented as peer-reviewed publication.</p></div>
         <div class="research-grid" id="researchGrid"></div>
-        <div class="honor-strip reveal"><span class="honor-emblem">✳</span><div><strong>Golden Book of World Records — certificate recognition</strong><p>Reported contribution to an engineering compendium on highway infrastructure projects. Certificate documentation should be checked before external use.</p></div></div>
       </div>
     </section>
 

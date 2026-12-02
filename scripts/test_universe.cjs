@@ -240,7 +240,7 @@ const server=http.createServer((req,res)=>{
       try{
         await page.locator('#worldReset').click();
         await page.locator('#worldCanvasWrap').scrollIntoViewIfNeeded();
-        const marker=page.getByRole('button',{name:'Focus Creation district'});
+        const marker=page.getByRole('button',{name:'04 Creation — focus district'});
         await marker.focus();
         await page.evaluate(()=>portfolioWorld.focus(0));
         await page.locator('#worldZoomIn').evaluate(button=>{for(let i=0;i<8;i++)button.click();});

@@ -51,7 +51,10 @@ function clear(actual) {
       await settled(page);
       await seek(page, 0);
       clear(await state(page));
-      const heroBefore = await page.locator('#nameHeroTitle').screenshot();
+      // A companion in the title's empty space can blink between captures.
+      // Isolate the typography while preserving every geometry assertion.
+      const typographyCapture = { style: '#kioGuide{visibility:hidden!important}' };
+      const heroBefore = await page.locator('#nameHeroTitle').screenshot(typographyCapture);
       const choreography = new Map();
       for (const value of [0, .25, .45, .65, .85, 1]) {
         await seek(page, value);
@@ -68,7 +71,7 @@ function clear(actual) {
       clear(await state(page));
       await seek(page, 0);
       clear(await state(page));
-      assert(heroBefore.equals(await page.locator('#nameHeroTitle').screenshot()), 'Reverse restores identical name typography');
+      assert(heroBefore.equals(await page.locator('#nameHeroTitle').screenshot(typographyCapture)), 'Reverse restores identical name typography');
       for (const value of [.67, .24, .82, .46, .61, .28, .97, .25, 1.5, 0]) await seek(page, value);
       clear(await state(page));
       if (height > 500) {

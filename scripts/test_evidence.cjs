@@ -59,19 +59,16 @@ const checks = [];
       const ids = await noJS.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id));
       assert.equal(ids.length,new Set(ids).size);
       for (const record of project.records) assert(ids.includes(record.section));
-      await noJS.locator('#cp-provenance > summary').focus();
-      await noJS.keyboard.press('Enter');
-      assert(await noJS.locator('#cp-provenance').evaluate(node=>node.open));
-      assert.equal(await noJS.locator('[data-evidence-id]').count(),project.records.length);
+      assert.equal(await noJS.locator('#cp-provenance').count(),0);
+      assert.equal(await noJS.locator('.cp-evidence').count(),0);
+      assert.equal(await noJS.locator('#cp-chapter-cp-decisions').count(),0);
+      assert.equal(await noJS.locator('#cp-evidence-data').count(),1);
       assert.equal(await noJS.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
-      for (const url of await noJS.locator('#cp-provenance a[href^="../assets/"]').evaluateAll(nodes=>nodes.map(n=>n.href))) assert.equal((await noJS.request.get(url)).status(),200);
+      assert.equal(await noJS.locator('.cp-metrics [data-metric-ref]').count(),project.records.some(record=>record.metrics)?project.records.find(record=>record.metrics).metrics.length:0);
     }
     await noJS.goto(`${origin}/projects/kv.html#evidence-kv-impact`);
-    await noJS.evaluate(()=>document.fonts.ready);
-    await noJS.waitForTimeout(1200);
-    assert(await noJS.locator('#cp-provenance').evaluate(node=>node.open),'Native fragment entry expands source details');
-    const sourceBox=await noJS.locator('#evidence-kv-impact').boundingBox();
-    assert(sourceBox.y>=0 && sourceBox.y<844);
+    assert.equal(await noJS.locator('#cp-provenance').count(),0);
+    assert.equal(await noJS.locator('#cp-evidence-data').count(),1);
     await noJS.goto(`${origin}/projects/kv.html#cp-experiment`);
     await noJS.waitForTimeout(1200);
     assert(await noJS.locator('#cp-experiment').isVisible());
@@ -100,11 +97,10 @@ const checks = [];
       await page.waitForURL('**/kv.html#cp-chapter-cp-engineering');
       await page.goBack();assert.equal(new URL(page.url()).hash,'#cp-limitations');
       await page.goForward();assert.equal(new URL(page.url()).hash,'#cp-chapter-cp-engineering');
-      await page.locator('#cp-provenance > summary').click();
       // CSSOM omits the trailing .0 for integral percentages.
       await page.waitForFunction(()=>parseFloat(document.querySelector('.cp-chapters-progress').style.width)===Number((scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100).toFixed(1)));
-      await page.locator('#cp-provenance').evaluate(node=>scrollTo({top:scrollY+node.getBoundingClientRect().top-parseFloat(getComputedStyle(node).scrollMarginTop),behavior:'instant'}));
-      await page.screenshot({path:`${out}/sources-${width}.png`});
+      assert.equal(await page.locator('#cp-provenance').count(),0);
+      assert.equal(await page.locator('.cp-evidence').count(),0);
       assert.deepEqual(errors,[]);
       await page.close();
     }
@@ -141,7 +137,7 @@ const checks = [];
     }
     checks.push('Keyboard clipboard success, native copy fallback and complete failure feedback preserve focus, query, current hash and history');
     const unavailable=await browser.newPage({reducedMotion:'reduce'});
-    await unavailable.route('**/clipboard.js', route=>route.abort());
+    await unavailable.route(/\/clipboard\.js(?:\?.*)?$/, route=>route.abort());
     await unavailable.goto(`${origin}/projects/kv.html#cp-limitations`);
     assert.equal(await unavailable.locator('.cp-copy-section').count(),0);
     assert(await unavailable.locator('[data-section-link="cp-limitations"] a').isVisible());
@@ -154,13 +150,9 @@ const checks = [];
 
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'dk-evidence-stale-'));
   try {
-    for(const dir of ['site/projects','site/assets/media','scripts','content'])fs.mkdirSync(path.join(temp,dir),{recursive:true});
-    for(const file of ['content/journal.cjs','scripts/generate_journal.cjs','scripts/render_journal.cjs','site/journal.html','site/content-resilience.js','scripts/test_static_content.cjs','QA_REPORT.md'])fs.copyFileSync(file,path.join(temp,file));
-    for(const file of ['content/graphics.cjs','scripts/technical_graphics.cjs'])fs.copyFileSync(file,path.join(temp,file));
-    for(const file of ['content/walkthroughs.cjs','scripts/render_walkthroughs.cjs'])fs.copyFileSync(file,path.join(temp,file));
-    for(const walkthrough of Object.values(require('../content/walkthroughs.cjs')))for(const step of walkthrough.steps)fs.copyFileSync('site/assets/media/'+step.media,path.join(temp,'site/assets/media',step.media));
-    fs.cpSync('site/assets/graphics',path.join(temp,'site/assets/graphics'),{recursive:true});
-    for(const file of ['site/index.html','site/profile.html','site/projects.js','site/content-extra.js','site/project-renderer.js','site/evidence-records.json','site/assets/media/captures.json','scripts/generate_home.cjs','scripts/reading_tools.cjs','site/reading-documents.js','site/assets/Dharaksh_Kataria_Resume.pdf','scripts/generate_cases.cjs','scripts/evidence_model.cjs','scripts/render_profile.cjs','scripts/project_discovery.cjs','scripts/render_project_index.cjs','site/projects.html',...model.projects.map(p=>'site/'+p.route)])fs.copyFileSync(file,path.join(temp,file));
+    // Content hashes require the same complete dependency graph as production.
+    for(const dir of ['site','scripts','content'])fs.cpSync(dir,path.join(temp,dir),{recursive:true});
+    fs.copyFileSync('QA_REPORT.md',path.join(temp,'QA_REPORT.md'));
     const run=()=>spawnSync(process.execPath,[path.join(temp,'scripts/generate_home.cjs'),'--check'],{encoding:'utf8'});
     assert.equal(run().status,0);
     const file=path.join(temp,'site/projects.js');fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace("value: '802'","value: '803'"));

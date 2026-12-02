@@ -22,7 +22,7 @@ module.exports = function profile(data, homepage, render) {
       <div><p class="profile-kicker">SOFTWARE · SYSTEMS · EXPERIENCE</p><h1 id="profileTitle">${heading}</h1></div>
       <div class="profile-position"><p>${summary}</p><p>${focus}</p><dl class="profile-facts">${facts}</dl></div>
     </section>
-    <nav class="profile-resources" aria-label="Professional resources">${links}<a data-resume-preview href="${escape(resume)}">Preview résumé</a><a href="${escape(email)}">${escape(email.slice(7).split('?')[0])}</a></nav>
+    <nav class="profile-resources" aria-label="Professional resources">${links}<a data-resume-preview href="${escape(resume)}">Preview résumé</a><a href="${escape(email)}">${escape(email.slice(7).split('?')[0])}</a><a href="index.html?guide=about#about">Explore with Kio</a></nav>
     <section class="profile-stories" aria-labelledby="storiesTitle">
       <div class="profile-section-heading"><p class="profile-kicker">SELECTED ENGINEERING</p><h2 id="storiesTitle">Three ways I build.</h2></div>
       ${data.recruiterStories.map((story, i) => {

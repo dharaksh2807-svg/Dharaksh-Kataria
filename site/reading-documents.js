@@ -37,22 +37,6 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "The live interface."
         },
@@ -63,10 +47,6 @@ window.PORTFOLIO_READING = {
         {
           "id": "cp-evidence-record",
           "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -104,22 +84,6 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
@@ -134,14 +98,6 @@ window.PORTFOLIO_READING = {
         {
           "id": "cp-research-charts",
           "label": "Explore the retained-memory trade-off"
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -179,36 +135,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -246,36 +178,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -313,36 +221,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -380,22 +264,6 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
@@ -406,14 +274,6 @@ window.PORTFOLIO_READING = {
         {
           "id": "cp-research-charts",
           "label": "Read the focused validation record"
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -451,36 +311,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -518,36 +354,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -585,36 +397,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -652,36 +440,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -719,36 +483,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     },
@@ -786,36 +526,12 @@ window.PORTFOLIO_READING = {
           "label": "What actually exists."
         },
         {
-          "id": "cp-chapter-cp-decisions",
-          "label": "Constraints & choices."
-        },
-        {
-          "id": "cp-engineering-challenge",
-          "label": "Engineering challenge"
-        },
-        {
-          "id": "cp-tradeoffs",
-          "label": "Trade-offs"
-        },
-        {
-          "id": "cp-limitations",
-          "label": "Limitations & verification"
-        },
-        {
           "id": "cp-chapter-cp-media",
           "label": "Beyond the concept."
         },
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
-        },
-        {
-          "id": "cp-evidence-record",
-          "label": "What can be substantiated"
-        },
-        {
-          "id": "cp-evidence-limitations",
-          "label": "What is not claimed"
         }
       ]
     }

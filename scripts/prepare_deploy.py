@@ -1,50 +1,53 @@
 #!/usr/bin/env python3
-"""Prepare canonical/social URLs and a sitemap for an owner-approved real HTTPS origin."""
+"""Prepare approved production metadata and optionally stage the public output."""
 from pathlib import Path
 from urllib.parse import urlparse
-from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
 import argparse
-import re
+import json
+import shutil
 import subprocess
 
-root = Path(__file__).resolve().parents[1] / "site"
+root = Path(__file__).resolve().parents[1]
+site = root / "site"
 parser = argparse.ArgumentParser(description="Prepare static portfolio metadata")
-parser.add_argument("--origin", required=True, help="Actual HTTPS portfolio domain without path")
+parser.add_argument("--origin", required=True, help="Actual HTTPS portfolio origin without path")
+parser.add_argument("--output", help="Stage a clean deployment directory inside the repository")
 args = parser.parse_args()
 origin = args.origin.rstrip("/")
 parsed = urlparse(origin)
 if (parsed.scheme != "https" or not parsed.netloc or parsed.path or parsed.query
-        or parsed.fragment or "YOUR-" in origin.upper()):
-    raise SystemExit("Provide a real HTTPS origin, such as https://portfolio.example.com")
+        or parsed.fragment or parsed.username or parsed.password or "YOUR-" in origin.upper()):
+    raise SystemExit("Provide a real HTTPS origin without a path")
 
-# Reject stale or unapproved journal output before preparing a release.
-subprocess.run(["node", str(root.parent / "scripts/generate_home.cjs"), "--check"], check=True)
-files = [root / "index.html", root / "profile.html", root / "projects.html", root / "journal.html",
-         *sorted((root / "projects").glob("*.html")), *sorted((root / "journal").glob("*.html"))]
-urls = []
-for file in files:
-    url = origin + ("/" if file.name == "index.html" else "/" + file.relative_to(root).as_posix())
-    text = file.read_text(encoding="utf-8")
-    # Idempotent: old generated tags are removed before inserting one canonical/URL pair.
-    text = re.sub(r'<link rel="canonical" href="[^"]*">', "", text)
-    text = re.sub(r'<meta property="og:url" content="[^"]*">', "", text)
-    text = text.replace("</head>",
-        f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"></head>', 1)
-    image_url = origin + ("/assets/og-cover.png" if file.parent.name == "journal" or file.name in ("index.html", "profile.html", "projects.html", "journal.html")
-                          else "/assets/og/" + file.stem + ".png")
-    text = re.sub(
-        r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")',
-        lambda m: m.group(1) + image_url + m.group(2), text)
-    file.write_text(text, encoding="utf-8")
-    urls.append(url)
+output = None
+if args.output:
+    output = (root / args.output).resolve()
+    # Only replace a dedicated build directory. Never erase source or evidence.
+    if output.parent != root or output.name not in ("dist", "public-build"):
+        raise SystemExit("Output must be the repository's dist or public-build directory")
 
-namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
-register_namespace("", namespace)
-root_element = Element("{" + namespace + "}urlset")
-for url in urls:
-    item = SubElement(root_element, "{" + namespace + "}url")
-    SubElement(item, "{" + namespace + "}loc").text = url
-ElementTree(root_element).write(root / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-(root / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n",
-                                  encoding="utf-8")
-print("Prepared", len(urls), "indexed routes with canonical/social metadata and sitemap for", origin)
+# Reject stale or unapproved publication before preparing a release.
+generator = str(root / "scripts/generate_home.cjs")
+subprocess.run(["node", generator, "--check"], check=True)
+# Persist the origin as an authoritative generator input. Future generation and
+# check:generated share the metadata and exact-content asset versions.
+(root / "content/deployment.json").write_text(json.dumps({"origin": origin}, indent=2) + "\n")
+subprocess.run(["node", generator], check=True)
+subprocess.run(["node", generator, "--check"], check=True)
+
+if output:
+    if output.exists():
+        shutil.rmtree(output)
+    shutil.copytree(site, output, ignore=shutil.ignore_patterns(".*", "*.md", "captures.json"))
+    # Retain the cinematic runtime and licenses, excluding standalone previews.
+    public_pages = {"index.html", "projects.html", "profile.html", "journal.html", "404.html"}
+    for page in output.glob("*.html"):
+        if page.name not in public_pages:
+            page.unlink()
+    for page in (output / "labs").glob("*.html"):
+        page.unlink()
+    for asset in (output / "labs").iterdir():
+        if asset.is_file() and asset.name != "rift-directors-cut.js":
+            asset.unlink()
+    print("Staged production files in", output)
+print("Prepared production metadata for", origin)

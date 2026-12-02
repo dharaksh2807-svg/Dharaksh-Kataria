@@ -24,7 +24,10 @@
     "test:reading": "npm run check:generated && node scripts/test_reading_tools.cjs",
     "test:accessibility:v6": "node scripts/test_v6_accessibility.cjs",
     "test:browser-matrix:v6": "node scripts/test_v6_browser_matrix.cjs",
-    "test:browser-components:v6": "node scripts/test_v6_browser_components.cjs"
+    "test:browser-components:v6": "node scripts/test_v6_browser_components.cjs",
+    "test:v7:kio": "node scripts/test_v7_kio.cjs",
+    "test:v7:production": "npm run check:generated && node scripts/test_v7_production.cjs",
+    "test:v7:startup": "node scripts/test_v7_startup.cjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

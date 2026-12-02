@@ -10,6 +10,11 @@
   color: var(--ink, #292722);
 }
 html.content-enhanced:not(.content-fallback) .content-fallback-links { display: none; }
+/* opening.js establishes this state synchronously before first paint. Reserve
+   the cinematic layout while deferred controllers load, retaining static
+   fallback output when JavaScript is disabled or initialization fails. */
+html.name-hero-pending:not(.content-fallback) .content-fallback-links { display: none; }
+html.name-hero-pending:not(.content-fallback) .rift-home .intro { display: block; }
 html:not(.content-enhanced) .reveal,
 html.content-fallback .reveal { opacity: 1; transform: none; }
 html:not(.js-active) .rift-home .intro,

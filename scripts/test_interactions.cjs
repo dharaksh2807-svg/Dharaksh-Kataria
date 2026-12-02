@@ -2,6 +2,7 @@
 'use strict';
 const { chromium, firefox, webkit } = require('playwright');
 const browserName = process.env.PORTFOLIO_BROWSER || 'chromium';
+const origin = process.env.PORTFOLIO_TEST_ORIGIN || 'http://127.0.0.1:4173';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const out = 'test-results/interactions';
@@ -14,7 +15,7 @@ fs.mkdirSync(out, { recursive: true });
   async function open(options = {}, hash = '#work') {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, ...options });
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('http://127.0.0.1:4173/' + hash);
+    await page.goto(origin + '/' + hash);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(() => window.__portfolioInteractions);
     return page;
@@ -36,6 +37,12 @@ fs.mkdirSync(out, { recursive: true });
       return;
     }
     const page = await open();
+    // Sample idle cursor work after the finite first-visit Kio greeting settles.
+    await page.waitForFunction(() => {
+      if (!document.getElementById('kioLaunchHint')) return true;
+      const prefs = JSON.parse(localStorage.getItem('dk-kio-preferences-v6') || '{}');
+      return prefs.greeted && !document.getElementById('kioGuide').classList.contains('kio-welcome');
+    });
     const preview = page.locator('.project-visual').first();
     async function hoverPreview() {
       await preview.hover();
@@ -374,7 +381,7 @@ async function verifyV4(open, state, checks, browser) {
   const casePage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const caseErrors = [];
   casePage.on('pageerror', error => caseErrors.push(error.message));
-  await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+  await casePage.goto(origin + '/projects/srmedu.html');
   await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
   assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
   await casePage.evaluate(async () => {
@@ -405,7 +412,7 @@ async function verifyV4(open, state, checks, browser) {
     return parseFloat(document.querySelector('.cp-chapters-progress').style.width) === Number(expected);
   });
   await casePage.evaluate(() => document.getElementById('signature-test-load').remove());
-  await casePage.goto('http://127.0.0.1:4173/#work');
+  await casePage.goto(origin + '/#work');
   await casePage.goBack();
   await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
   await casePage.waitForTimeout(100);
@@ -442,7 +449,7 @@ async function verifyV4(open, state, checks, browser) {
   checks.push('V4 active lens preserves real project navigation and Back cleanup');
   const fallback = await browser.newPage();
   await fallback.route('**/interaction-system.css*', route => route.abort());
-  await fallback.goto('http://127.0.0.1:4173/#work');
+  await fallback.goto(origin + '/#work');
   await fallback.locator('[data-filter="research"]').click();
   assert.equal(await fallback.locator('.project-card:visible').count(), 1);
   assert.equal(await fallback.locator('.signature-native-hidden').count(), 0);
@@ -559,7 +566,7 @@ async function verifySelected(open, state, checks, browser) {
   assert.equal(await page.locator('.cp-chapters-progress').count(), 0);
   await page.close();
   const casePage = await browser.newPage();
-  await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+  await casePage.goto(origin + '/projects/srmedu.html');
   await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
   assert.equal(await casePage.locator('.cp-chapters-progress').count(), 1);
   assert.equal(await casePage.locator('.cp-chapters-progress').evaluate(node => getComputedStyle(node).height), '2px');
@@ -589,7 +596,7 @@ async function verifySelected(open, state, checks, browser) {
   const nativeBrowser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
   try {
     const nativePage = await nativeBrowser.newPage({ viewport: { width: 1440, height: 900 } });
-    await nativePage.goto('http://127.0.0.1:4173/#nameOpening');
+    await nativePage.goto(origin + '/#nameOpening');
     await nativePage.mouse.wheel(0, 150);
     await nativePage.waitForTimeout(150);
     const beforeDrag = await nativePage.evaluate(() => scrollY);
@@ -759,7 +766,7 @@ async function verifyIntegration(open, state, checks, browser) {
   checks.push('Integration protected scene shortcuts, IME/229/repeat handling, palette focus loop and forced-colour native scrollbar');
 
   const casePage = await browser.newPage();
-  await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+  await casePage.goto(origin + '/projects/srmedu.html');
   await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
   await casePage.evaluate(() => scrollTo({ top: 800, behavior: 'instant' }));
   await casePage.waitForTimeout(150);
@@ -1033,7 +1040,7 @@ async function verifyTargeted(open, state, checks, browser) {
 
   for (const width of [1440, 390]) {
     const casePage = await browser.newPage({ viewport: { width, height: 900 } });
-    await casePage.goto('http://127.0.0.1:4173/projects/srmedu.html');
+    await casePage.goto(origin + '/projects/srmedu.html');
     await casePage.evaluate(() => document.fonts.ready);
     await casePage.waitForSelector('.cp-chapters-progress', { state: 'attached' });
     for (const destination of ['.cp-header', '.cp-intro', '.cp-media']) {
@@ -1302,7 +1309,7 @@ async function verifyRootCause(open, state, checks, browser) {
   fs.writeFileSync(`${evidence}/rendered-contrast.json`, JSON.stringify(contrast, null, 2));
   await page.close();
   const native = await browser.newPage({ javaScriptEnabled: false });
-  await native.goto('http://127.0.0.1:4173/#work');
+  await native.goto(origin + '/#work');
   assert.equal(await native.locator('.signature-pointer,.signature-native-hidden,.signature-tap').count(), 0);
   assert.notEqual(await native.locator('a[href]').first().evaluate(node => getComputedStyle(node).cursor), 'none');
   await native.screenshot({ path: `${evidence}/no-javascript.png` });

@@ -15,7 +15,7 @@ fs.mkdirSync(out, { recursive: true });
       await page.goto('http://127.0.0.1:4173/profile.html');
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('canvas,iframe').count(), 0);
-      assert.deepEqual(await page.locator('script[src]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('src'))), ['reading-documents.js','reading-tools.js']);
+      assert.deepEqual(await page.locator('script[src]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('src').split('?')[0])), ['reading-documents.js','reading-tools.js']);
       assert.equal(requests.some(url => /\.js(?:\?|$)/.test(url)), false);
       assert.equal(await page.locator('.profile-story').count(), 3);
       assert.equal(await page.locator('h1').innerText(), 'Dharaksh\nKataria.');
