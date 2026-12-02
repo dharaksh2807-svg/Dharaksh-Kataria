@@ -23,7 +23,7 @@ window.PORTFOLIO = {
         kind: 'owner-analytics', label: 'Owner-reported analytics',
         period: '2 Oct–10 Nov 2026', scope: 'GA4 figures reported in the résumé.',
         metrics: [
-          { id: 'active-users', value: '802', label: 'active users' },
+          { id: 'active-users', value: '2600+', label: 'active users' },
           { id: 'events', value: '7,853', label: 'events' }
         ],
         limitation: 'Owner-reported figures. Raw analytics exports are unavailable in this portfolio.',
