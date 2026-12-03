@@ -93,7 +93,7 @@
   }
 
   function render() {
-    // Keep the demo's wrapped q, transform order, rotations, scale, fade and z-order.
+    // Keep the demo's spiral, rotations, fade and z-order, with a gentle center zoom.
     // Distances adapt to the larger canonical archive cards and available width.
     const spatial = Math.min(1.55, Math.max(.5, width / 900));
     const vertical = Math.min(1.65, Math.max(1.08, width / 700));
@@ -105,7 +105,8 @@
       const z = 180 * (Math.cos(a) - 1) * spatial;
       const ry = -34 * Math.sin(a);
       const rz = q * 5;
-      const scale = 1 - .10 * Math.abs(q);
+      const centerZoom = .08 * Math.exp(-8 * q * q);
+      const scale = 1 - .10 * Math.abs(q) + centerZoom;
       const opacity = clamp((2.7 - Math.abs(q)) / .65);
       // Archive reveal rules use !important. The helix owns these two properties
       // while enhanced, then restores each row's original inline style for List View.

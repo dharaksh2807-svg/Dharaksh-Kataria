@@ -66,8 +66,7 @@
   }
 
   function render() {
-    // Same wrapped q, transformation order, perspective, depth ordering, scale,
-    // and opacity as concept 08. Only spatial distances adapt to available width.
+    // Concept 08 geometry with responsive distances and a gentle center zoom.
     const spatial = Math.min(1.3, Math.max(.46, width / 1000));
     const vertical = Math.min(1.2, Math.max(.58, width / 1000));
     cards.forEach((card, i) => {
@@ -79,7 +78,8 @@
       const ry = -22 * Math.sin(a);
       const rx = 10 * Math.sin(2 * a);
       const rz = -8 * Math.sin(a);
-      const scale = .78 + .22 * Math.cos(a);
+      const centerZoom = .08 * Math.exp(-8 * q * q);
+      const scale = .78 + .22 * Math.cos(a) + centerZoom;
       const opacity = .18 + .82 * clamp((Math.cos(a) + 1) / 2);
       card.style.transform = `translate3d(${x.toFixed(3)}px,${y.toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${rz.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateX(${rx.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
       card.style.opacity = opacity.toFixed(3);
