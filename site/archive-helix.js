@@ -105,7 +105,7 @@
       const z = 180 * (Math.cos(a) - 1) * spatial;
       const ry = -34 * Math.sin(a);
       const rz = q * 5;
-      const centerZoom = .08 * Math.exp(-8 * q * q);
+      const centerZoom = .20 * Math.exp(-8 * q * q);
       const scale = 1 - .10 * Math.abs(q) + centerZoom;
       const opacity = clamp((2.7 - Math.abs(q)) / .65);
       // Archive reveal rules use !important. The helix owns these two properties

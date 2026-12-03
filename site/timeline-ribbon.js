@@ -78,7 +78,7 @@
       const ry = -22 * Math.sin(a);
       const rx = 10 * Math.sin(2 * a);
       const rz = -8 * Math.sin(a);
-      const centerZoom = .08 * Math.exp(-8 * q * q);
+      const centerZoom = .20 * Math.exp(-8 * q * q);
       const scale = .78 + .22 * Math.cos(a) + centerZoom;
       const opacity = .18 + .82 * clamp((Math.cos(a) + 1) / 2);
       card.style.transform = `translate3d(${x.toFixed(3)}px,${y.toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${rz.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateX(${rx.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
