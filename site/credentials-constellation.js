@@ -66,8 +66,8 @@
     if (inspecting()) { stop(); return; }
     const elapsed = last ? Math.min(now - last, 50) : 0;
     last = now;
-    // Eight seconds between records, with one shared clock and opposite signs.
-    phase += elapsed / 8000;
+    // Six seconds between records, with one shared clock and opposite signs.
+    phase += elapsed / 6000;
     groups.filter(group => group.visible).forEach(render);
     schedule();
   }
