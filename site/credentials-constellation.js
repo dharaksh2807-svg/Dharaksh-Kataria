@@ -53,7 +53,9 @@
       const depth = (Math.cos(angle) + 1) / 2;
       const fade = cards.length > 5 ? Math.max(0, Math.min(1, (2.5 - Math.abs(offset)) / .35)) : 1;
       const inspected = card.matches(':hover') || card.contains(document.activeElement);
-      const scale = inspected ? 1 : .78 + depth * .22;
+      // A soft center emphasis grows and recedes with the orbit, without a hold.
+      const centerZoom = .065 * Math.exp(-8 * offset * offset);
+      const scale = .78 + depth * .22 + centerZoom;
       card.style.setProperty('--recognition-transform', `translate3d(${(Math.sin(angle) * radiusX).toFixed(2)}px,${(-Math.cos(angle) * radiusY).toFixed(2)}px,0) scale(${scale.toFixed(4)})`);
       card.style.setProperty('--recognition-opacity', String(inspected ? 1 : fade));
       card.style.setProperty('--recognition-order', String(inspected ? 100 : Math.round(10 + depth * 50)));
