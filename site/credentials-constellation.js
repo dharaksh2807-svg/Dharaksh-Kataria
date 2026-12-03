@@ -1,0 +1,119 @@
+/* Two coordinated orbits over the site's canonical credential and participation cards. */
+(() => {
+  'use strict';
+  const section = document.getElementById('recognition');
+  if (!section || !window.ResizeObserver || !window.IntersectionObserver) return;
+  const groups = [
+    {id: 'credentialGrid', selector: '.credential-card', direction: 1},
+    {id: 'challengeGrid', selector: '.challenge-card', direction: -1}
+  ].map(group => {
+    const stage = document.getElementById(group.id);
+    return {...group, stage, cards: [...stage.querySelectorAll(group.selector)], visible: false};
+  }).filter(group => group.cards.length);
+  const cards = groups.flatMap(group => group.cards);
+  if (!cards.length) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const printing = matchMedia('print');
+  const mouseHover = matchMedia('(hover: hover)');
+  const disabled = () => reduced.matches || printing.matches || window.portfolioMotion?.disabled || document.documentElement.classList.contains('motion-off');
+  const mod = (value, size) => ((value % size) + size) % size;
+  let phase = 0;
+  let last = 0;
+  let frame = 0;
+  let playing = true;
+  let listView = false;
+
+  const controls = document.createElement('div');
+  controls.className = 'recognition-motion-controls';
+  controls.innerHTML = '<span>LEARNING IN MOTION <span aria-hidden="true">↻ &nbsp; ↺</span></span><div><button type="button" aria-pressed="false">Pause motion</button><button type="button" aria-pressed="false">List view</button></div>';
+  const [play, list] = controls.querySelectorAll('button');
+  groups[0].stage.before(controls);
+
+  function inspecting() {
+    return cards.some(card => (mouseHover.matches && card.matches(':hover')) || card.contains(document.activeElement));
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+  }
+  function schedule() {
+    if (frame || disabled() || listView || !playing || document.hidden || inspecting() || !groups.some(group => group.visible)) return;
+    frame = requestAnimationFrame(tick);
+  }
+  function render(group) {
+    const {stage, cards, direction} = group;
+    const width = stage.clientWidth;
+    const radiusX = Math.max(12, (width - cards[0].offsetWidth) / 2 - 24);
+    const radiusY = width < 540 ? 60 : 100;
+    const slots = Math.min(cards.length, 5);
+    cards.forEach((card, index) => {
+      const offset = mod(index + direction * phase + cards.length / 2, cards.length) - cards.length / 2;
+      const angle = offset * Math.PI * 2 / slots;
+      const depth = (Math.cos(angle) + 1) / 2;
+      const fade = cards.length > 5 ? Math.max(0, Math.min(1, (2.5 - Math.abs(offset)) / .35)) : 1;
+      const inspected = card.matches(':hover') || card.contains(document.activeElement);
+      const scale = inspected ? 1 : .78 + depth * .22;
+      card.style.setProperty('--recognition-transform', `translate3d(${(Math.sin(angle) * radiusX).toFixed(2)}px,${(-Math.cos(angle) * radiusY).toFixed(2)}px,0) scale(${scale.toFixed(4)})`);
+      card.style.setProperty('--recognition-opacity', String(inspected ? 1 : fade));
+      card.style.setProperty('--recognition-order', String(inspected ? 100 : Math.round(10 + depth * 50)));
+      card.style.setProperty('--recognition-visibility', fade === 0 ? 'hidden' : 'visible');
+      card.classList.toggle('is-recognition-front', depth > .6 || inspected);
+    });
+  }
+  function tick(now) {
+    frame = 0;
+    if (inspecting()) { stop(); return; }
+    const elapsed = last ? Math.min(now - last, 50) : 0;
+    last = now;
+    // Eight seconds between records, with one shared clock and opposite signs.
+    phase += elapsed / 8000;
+    groups.filter(group => group.visible).forEach(render);
+    schedule();
+  }
+  function synchronize() {
+    stop();
+    const staticView = disabled() || listView;
+    groups.forEach(group => {
+      group.stage.classList.toggle('is-recognition-orbit', !staticView);
+      group.stage.dataset.orbitDirection = group.direction === 1 ? 'clockwise' : 'anticlockwise';
+      group.stage.setAttribute('role', 'group');
+      group.stage.setAttribute('aria-label', group.direction === 1 ? 'Credentials, clockwise orbit' : 'Participation, anticlockwise orbit');
+      group.cards.forEach(card => { card.tabIndex = 0; });
+      if (!staticView) render(group);
+    });
+    play.disabled = disabled() || listView;
+    play.textContent = playing ? 'Pause motion' : 'Play motion';
+    play.setAttribute('aria-pressed', String(!playing));
+    list.textContent = listView ? 'Motion view' : 'List view';
+    list.setAttribute('aria-pressed', String(listView));
+    schedule();
+  }
+  play.addEventListener('click', () => { playing = !playing; synchronize(); });
+  list.addEventListener('click', () => { listView = !listView; synchronize(); });
+  cards.forEach(card => {
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || disabled() || listView) return;
+      stop();
+      // Freeze the orbit in place. Inspection styling never changes its geometry.
+    });
+    card.addEventListener('pointerleave', () => schedule());
+    card.addEventListener('focusin', () => { stop(); });
+    card.addEventListener('focusout', () => queueMicrotask(schedule));
+  });
+  groups.forEach(group => {
+    new ResizeObserver(() => { if (!disabled() && !listView) render(group); }).observe(group.stage);
+    new IntersectionObserver(([entry]) => {
+      group.visible = entry.isIntersecting;
+      if (!groups.some(group => group.visible)) stop();
+      else schedule();
+    }, {threshold: .01}).observe(group.stage);
+  });
+  document.addEventListener('visibilitychange', () => { stop(); schedule(); });
+  document.addEventListener('portfolio:motion', () => queueMicrotask(synchronize));
+  reduced.addEventListener('change', synchronize);
+  printing.addEventListener('change', synchronize);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', synchronize);
+  synchronize();
+})();
