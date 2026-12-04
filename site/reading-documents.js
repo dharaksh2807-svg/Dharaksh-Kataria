@@ -227,6 +227,10 @@ window.PORTFOLIO_READING = {
         {
           "id": "cp-chapter-cp-results",
           "label": "Results, with context."
+        },
+        {
+          "id": "cp-evidence-record",
+          "label": "What can be substantiated"
         }
       ]
     },
