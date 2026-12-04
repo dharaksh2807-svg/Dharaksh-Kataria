@@ -317,10 +317,6 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-walkthrough",
         "cp-capture-srmedu-capture-01",
@@ -329,8 +325,6 @@
         "cp-capture-srmedu-capture-02-annotations",
         "cp-chapter-cp-results",
         "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -506,17 +500,10 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
         "cp-experiment",
         "cp-research-charts",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -812,10 +799,6 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-walkthrough",
         "cp-capture-projectmatch-capture-01",
@@ -823,9 +806,6 @@
         "cp-capture-projectmatch-capture-02",
         "cp-capture-projectmatch-capture-02-annotations",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -889,15 +869,8 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -905,7 +878,7 @@
       "id": "oodp",
       "route": "projects/oodp.html",
       "summary": "Reported 2,765 active users, 71,726 events during 1–28 May 2026; analytics source documented in the résumé.",
-      "limitation": "Analytics figures are self-reported in provided career records. They are not independent third-party certification.",
+      "limitation": "",
       "records": [
         {
           "id": "oodp-impact",
@@ -952,7 +925,7 @@
           "id": "oodp-limitations",
           "projectId": "oodp",
           "kind": "known-limitation",
-          "description": "Analytics figures are self-reported in provided career records. They are not independent third-party certification.",
+          "description": "",
           "section": "cp-limitations"
         },
         {
@@ -1172,10 +1145,6 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-walkthrough",
         "cp-capture-oodp-capture-01",
@@ -1184,8 +1153,6 @@
         "cp-capture-oodp-capture-02-annotations",
         "cp-chapter-cp-results",
         "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1330,16 +1297,9 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
         "cp-research-charts",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1397,15 +1357,8 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1480,15 +1433,8 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1674,10 +1620,6 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-walkthrough",
         "cp-capture-postpro-capture-01",
@@ -1685,9 +1627,6 @@
         "cp-capture-postpro-capture-02",
         "cp-capture-postpro-capture-02-annotations",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1875,10 +1814,6 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-walkthrough",
         "cp-capture-micchami-capture-01",
@@ -1886,9 +1821,6 @@
         "cp-capture-micchami-capture-02",
         "cp-capture-micchami-capture-02-annotations",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1943,15 +1875,8 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -2009,15 +1934,8 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
-        "cp-chapter-cp-decisions",
-        "cp-engineering-challenge",
-        "cp-tradeoffs",
-        "cp-limitations",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
-        "cp-evidence-record",
-        "cp-evidence-limitations",
-        "cp-provenance",
         "cp-related-projects"
       ]
     }
