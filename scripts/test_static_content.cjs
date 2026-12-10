@@ -57,9 +57,19 @@ fs.mkdirSync(out, { recursive: true });
       for (const card of await page.locator('#projectsGrid > article').all()) assert(await card.isVisible());
       await page.screenshot({ path: `${out}/${scenario}.png` });
       await page.locator('#archive').scrollIntoViewIfNeeded();
+      assert.equal(await page.locator('#archiveList > article').count(), 6);
+      assert.equal(await page.locator('#archive.is-helix').count(), 0, `${scenario} retains the static archive`);
+      assert.equal(await page.locator('#archiveList > article[inert], #archiveList > article[aria-hidden="true"]').count(), 0);
       for (const card of await page.locator('#archiveList > article').all()) {
         assert(await card.isVisible());
         assert.equal(await card.evaluate(node => getComputedStyle(node).opacity), '1');
+        for (const link of await card.locator('a').all()) {
+          assert(await link.isVisible());
+          await link.focus();
+          assert(await link.evaluate(node => node === document.activeElement));
+          const href = await link.getAttribute('href');
+          if (href.startsWith('projects/')) assert.equal((await page.request.get(new URL(href, page.url()).href)).status(), 200);
+        }
       }
       const resume = page.locator('a[download][href$=".pdf"]').first();
       assert.equal((await page.request.get('http://127.0.0.1:4173/' + await resume.getAttribute('href'))).status(), 200);

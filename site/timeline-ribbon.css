@@ -77,7 +77,7 @@
 }
 @media (max-width: 500px) {
   #timeline.is-ribbon .timeline-rail { height: 500px; }
-  #timeline.is-ribbon .timeline-event { width: calc(100% - 56px); max-width: 330px; height: 350px; margin: -175px 0 0; translate: -50% 0; padding: 25px 24px; }
+  #timeline.is-ribbon .timeline-event { width: calc((100% - 24px) / 1.2); max-width: 306px; height: 350px; margin: -175px 0 0; translate: -50% 0; padding: 25px 24px; }
   #timeline.is-ribbon .timeline-event:hover { padding: 25px 24px; }
   #timeline.is-ribbon .timeline-feature h3 { font-size: 31px; }
   #timeline .timeline-controls { gap: 12px; }

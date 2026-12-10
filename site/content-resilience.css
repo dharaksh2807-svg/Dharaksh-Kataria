@@ -17,6 +17,15 @@ html.name-hero-pending:not(.content-fallback) .content-fallback-links { display:
 html.name-hero-pending:not(.content-fallback) .rift-home .intro { display: block; }
 html:not(.content-enhanced) .reveal,
 html.content-fallback .reveal { opacity: 1; transform: none; }
+/* Failed enhancement restores archive rows immediately, including any reveal
+   transitions that were running when the helix returned to the list. */
+html.content-fallback #archive .archive-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
 html:not(.js-active) .rift-home .intro,
 html.content-fallback .rift-home .intro { display: none; }
 html:not(.js-active) .rift-home #work,

@@ -36,7 +36,9 @@ async function referencePhase(page, phase) {
     const q=((i-phase+3)%6+6)%6-3;
     const p=model.helix(q);
     const z=p.z*spatial;
-    return {transform:`translate3d(${(p.x*spatial).toFixed(3)}px,${(p.y*vertical).toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${p.rz.toFixed(3)}deg) rotateY(${p.ry.toFixed(3)}deg) rotateX(0deg) scale(${p.s.toFixed(4)})`,opacity:p.o.toFixed(3),zIndex:String(Math.round(300+z-Math.abs(q)*10)),visibility:p.o<.005?'hidden':'visible'};
+    // Approved in caf6958 and 6005b4b. The supplied demo supplies the base path.
+    const expectedScale = p.s + .20 * Math.exp(-8 * q * q);
+    return {transform:`translate3d(${(p.x*spatial).toFixed(3)}px,${(p.y*vertical).toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${p.rz.toFixed(3)}deg) rotateY(${p.ry.toFixed(3)}deg) rotateX(0deg) scale(${expectedScale.toFixed(4)})`,opacity:p.o.toFixed(3),zIndex:String(Math.round(300+z-Math.abs(q)*10)),visibility:p.o<.005?'hidden':'visible'};
   });
   const canonical=await page.evaluate(values=>values.map(value=>{const node=document.createElement('div');node.style.transform=value.transform;return {...value,transform:node.style.transform};}),expected);
   const actual=await page.locator('#archive .archive-card').evaluateAll(cards=>cards.map(card=>({transform:card.style.transform,opacity:Number(getComputedStyle(card).opacity).toFixed(3),zIndex:card.style.zIndex,visibility:getComputedStyle(card).visibility})));
@@ -91,7 +93,7 @@ async function controlHits(page) {
         });
         assert(!geometry.overflow&&geometry.center&&geometry.fit&&!geometry.clip&&!geometry.overlap,`${width} ${ids[i]} ${JSON.stringify(geometry)}`);
         assert.equal(geometry.opacity,'1');
-        assert.match(geometry.transform,/rotateZ\(0deg\) rotateY\(0deg\) rotateX\(0deg\) scale\(1\)/);
+        assert.match(geometry.transform,/rotateZ\(0deg\) rotateY\(0deg\) rotateX\(0deg\) scale\(1\.2\)/);
         const isolation=await page.locator('#archive .archive-card:not(.is-archive-active)').evaluateAll(cards=>cards.every(card=>card.inert&&getComputedStyle(card).pointerEvents==='none'&&[...card.querySelectorAll('a')].every(a=>a.tabIndex===-1)));
         assert(isolation);
         await page.locator('#archiveNext').click();
@@ -205,7 +207,7 @@ async function controlHits(page) {
     const railFocused=await transforms(page);await sleep(page,400);assert.notDeepEqual(await transforms(page),railFocused);
     const activeBox=await page.locator('#archive .is-archive-active').boundingBox();
     await page.mouse.move(activeBox.x+activeBox.width/2,activeBox.y+activeBox.height/2);
-    const hovered=await transforms(page);await sleep(page,400);assert.notDeepEqual(await transforms(page),hovered);
+    const hovered=await transforms(page);await sleep(page,400);assert.deepEqual(await transforms(page),hovered);
     await page.locator('#archive .is-archive-active a').first().focus();
     const focused=await transforms(page);await sleep(page,1500);assert.deepEqual(await transforms(page),focused);
     assert.equal(await page.locator('#archivePlay').textContent(),'Play');
@@ -215,7 +217,7 @@ async function controlHits(page) {
     const paused=await transforms(page);await sleep(page,1500);assert.deepEqual(await transforms(page),paused);
     assert.equal(await page.evaluate(()=>archiveWork.timers),0);
     checks.push('40 seconds of uninterrupted motion with visible-card positions changing at every 100ms sample, a complete loop, the pointer inside the archive and Play retaining focus');
-    checks.push('Rail focus and card hover allow playback. Project-link focus and explicit Pause stop it. Play resumes immediately while retaining focus, with zero archive hold timers');
+    checks.push('Rail focus allows playback. Card hover pauses it. Project-link focus and explicit Pause stop it. Play resumes immediately while retaining focus, with zero archive hold timers');
     await page.locator('#archivePlay').click();
     const edge=await page.locator('#archiveList').boundingBox();
     await page.mouse.move(edge.x+2,edge.y+30);

@@ -39,7 +39,10 @@
   const mod = (value, divisor) => ((value % divisor) + divisor) % divisor;
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => value * value * (3 - 2 * value);
-  const disabled = () => reduced.matches || printing.matches || window.portfolioMotion?.disabled || document.documentElement.classList.contains('motion-off');
+  const disabled = () => reduced.matches || printing.matches || window.portfolioMotion?.disabled
+    || document.documentElement.classList.contains('motion-off')
+    || !document.documentElement.classList.contains('content-enhanced')
+    || document.documentElement.classList.contains('content-fallback');
   let indices = cards.map((card, index) => index).filter(index => !cards[index].hidden);
   let listRequested = false;
   let enhanced = false;
@@ -323,6 +326,8 @@
   });
   window.addEventListener('pagehide', () => { finishDrag(true); stop(); });
   window.addEventListener('pageshow', synchronize);
+  // content-resilience.js selects the static fallback in its earlier load handler.
+  window.addEventListener('load', synchronize, {once: true});
   const policyChanged = () => queueMicrotask(synchronize);
   document.addEventListener('portfolio:motion', policyChanged);
   reduced.addEventListener('change', policyChanged);

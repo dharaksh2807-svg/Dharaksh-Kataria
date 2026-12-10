@@ -12,6 +12,7 @@ fs.mkdirSync(out, {recursive: true});
 fs.mkdirSync(screenshots, {recursive: true});
 const checks = [];
 const errors = [];
+const geometryFailures = [];
 const widths = [390, 768, 1024, 1440, 1920];
 const expectedTitles = ['OODP Mastery', 'ProjectMatch', 'SRM Smart Study Hub', 'FairShift', 'KV-Cache Compression', 'Metro Runner 3D'];
 const sleep = (page, ms) => page.waitForTimeout(ms);
@@ -72,9 +73,13 @@ async function controlHits(page) {
         return {overflow:document.documentElement.scrollWidth>innerWidth, centered:Math.abs(r.x+r.width/2-innerWidth/2)<1, opacity:getComputedStyle(card).opacity, transform:card.style.transform, clipped:card.scrollHeight>card.clientHeight+1, fits:r.left>=0&&r.right<=innerWidth&&r.top>=rail.top&&r.bottom<=rail.bottom, links:[...section.querySelectorAll('.timeline-event')].map(c=>({inert:c.inert,tab:c.querySelector('a').tabIndex,pointer:getComputedStyle(c).pointerEvents}))};
       });
       assert(!geometry.overflow, `${width} no horizontal page overflow`);
-      assert(geometry.centered && geometry.fits && !geometry.clipped, `${width} active card centered and fully readable`);
+      try {
+        assert(geometry.centered && geometry.fits && !geometry.clipped, `${width} active card centered and fully readable`);
+      } catch (error) {
+        geometryFailures.push({width, geometry, message:error.message});
+      }
       assert.equal(geometry.opacity, '1');
-      assert.match(geometry.transform, /rotateZ\(0deg\) rotateY\(0deg\) rotateX\(0deg\) scale\(1\)/);
+      assert.match(geometry.transform, /rotateZ\(0deg\) rotateY\(0deg\) rotateX\(0deg\) scale\(1\.2\)/);
       assert(geometry.links.slice(1).every(link=>link.inert && link.tab===-1 && link.pointer==='none'));
       const hits = await controlHits(page);
       assert(hits.every(button=>button.hits.every(Boolean)),`${width} Kio leaves every control point unobstructed ${JSON.stringify(hits)}`);
@@ -116,8 +121,10 @@ async function controlHits(page) {
       const expected = Array.from({length:6}, (_,i) => {
         const q = ((i+3)%6)-3;
         const a = context.infinity(q);
+        // caf6958 and 6005b4b add this emphasis to the independent demo path.
+        const expectedScale = a.s + .20 * Math.exp(-8 * q * q);
         const z = a.z*1.3;
-        return {transform:`translate3d(${(a.x*1.3).toFixed(3)}px,${(a.y*1.2).toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${a.rz.toFixed(3)}deg) rotateY(${a.ry.toFixed(3)}deg) rotateX(${a.rx.toFixed(3)}deg) scale(${a.s.toFixed(4)})`,opacity:a.o.toFixed(3),zIndex:String(Math.round(300+z-Math.abs(q)*10))};
+        return {transform:`translate3d(${(a.x*1.3).toFixed(3)}px,${(a.y*1.2).toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${a.rz.toFixed(3)}deg) rotateY(${a.ry.toFixed(3)}deg) rotateX(${a.rx.toFixed(3)}deg) scale(${expectedScale.toFixed(4)})`,opacity:a.o.toFixed(3),zIndex:String(Math.round(300+z-Math.abs(q)*10))};
       });
       const actual = await page.locator('.timeline-event').evaluateAll(cards=>cards.map(card=>({transform:card.style.transform,opacity:Number(card.style.opacity).toFixed(3),zIndex:card.style.zIndex})));
       // Browsers normalize -0.000 and spaces when serializing CSS transform values.
@@ -141,8 +148,10 @@ async function controlHits(page) {
         const expected = Array.from({length:6},(_,i)=>{
           const q = ((i-.5+3)%6+6)%6-3;
           const a = context.infinity(q);
+          // caf6958 and 6005b4b add this emphasis to the independent demo path.
+          const expectedScale = a.s + .20 * Math.exp(-8 * q * q);
           const z = a.z*spatial;
-          return {transform:`translate3d(${(a.x*spatial).toFixed(3)}px,${(a.y*vertical).toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${a.rz.toFixed(3)}deg) rotateY(${a.ry.toFixed(3)}deg) rotateX(${a.rx.toFixed(3)}deg) scale(${a.s.toFixed(4)})`,opacity:a.o.toFixed(3),zIndex:String(Math.round(300+z-Math.abs(q)*10))};
+          return {transform:`translate3d(${(a.x*spatial).toFixed(3)}px,${(a.y*vertical).toFixed(3)}px,${z.toFixed(3)}px) rotateZ(${a.rz.toFixed(3)}deg) rotateY(${a.ry.toFixed(3)}deg) rotateX(${a.rx.toFixed(3)}deg) scale(${expectedScale.toFixed(4)})`,opacity:a.o.toFixed(3),zIndex:String(Math.round(300+z-Math.abs(q)*10))};
         });
         const actual = await page.locator('.timeline-event').evaluateAll(cards=>cards.map(card=>({transform:card.style.transform,opacity:Number(card.style.opacity).toFixed(3),zIndex:card.style.zIndex})));
         const canonical = await page.evaluate(values=>values.map(value=>{const node=document.createElement('div');node.style.transform=value.transform;return {...value,transform:node.style.transform};}),expected);
@@ -203,8 +212,10 @@ async function controlHits(page) {
         const cards=[...document.querySelectorAll('.timeline-event')];
         const transform=cards[0].style.transform;
         const rz=Number(transform.match(/rotateZ\(([-\d.]+)deg\)/)[1]);
-        const scale=Number(transform.match(/scale\(([\d.]+)\)/)[1]);
-        const angle=Math.atan2(-rz/8,(scale-.78)/.22);
+        const opacity=Number(cards[0].style.opacity);
+        // Opacity still encodes the reference cosine independently of center zoom.
+        const cosine=2*(opacity-.18)/.82-1;
+        const angle=Math.atan2(-rz/8,cosine);
         const phase=((-angle*6/(Math.PI*2)%6)+6)%6;
         samples.push({time:performance.now()-started,phase,cards:cards.map(card=>{
           const m=new DOMMatrixReadOnly(getComputedStyle(card).transform);
@@ -224,7 +235,7 @@ async function controlHits(page) {
     const duration=samples.at(-1).time-samples[0].time;
     const millisecondsPerProject=duration/distance;
     assert(duration>=25500&&wraps>=2);
-    assert(millisecondsPerProject>=1950&&millisecondsPerProject<=2050,`Observed ${millisecondsPerProject}ms per project`);
+    assert(millisecondsPerProject>=1200&&millisecondsPerProject<=1300,`Observed ${millisecondsPerProject}ms per project`);
     fs.writeFileSync(`${out}/playback-timing.json`,JSON.stringify({duration,sampleCount:samples.length,wraps,millisecondsPerProject,millisecondsPerLoop:millisecondsPerProject*6,samples},null,2)+'\n');
     assert.equal(page.url(),origin+'/#timeline');
     checks.push(`Continuous playback observed for ${(duration/1000).toFixed(1)}s, ${(millisecondsPerProject/1000).toFixed(3)}s per project and ${(millisecondsPerProject*6/1000).toFixed(3)}s per loop, without stationary samples or an initial hold`);
@@ -317,8 +328,14 @@ async function controlHits(page) {
       checks.push('Native touch swipe advances the compact ribbon and vertical touch scrolling moves the page');
       await touch.close();
     }
+    fs.writeFileSync(`${out}/geometry-failures.json`,JSON.stringify(geometryFailures,null,2)+'\n');
+    assert.deepEqual(geometryFailures,[], 'All active timeline cards must remain centered and fully readable');
     assert.deepEqual(errors,[]);
     fs.writeFileSync(`${out}/${engine}.json`,JSON.stringify({checks,errors,limitations:['Native Chromium emulated touch complements mouse playback. Physical touch-device review remains unverified.','Hidden-document suspension uses a controlled document.hidden fixture.']},null,2)+'\n');
     console.log(JSON.stringify({checks,errors},null,2));
-  } finally { await browser.close(); }
+  } finally {
+    fs.writeFileSync(`${out}/geometry-failures.json`,JSON.stringify(geometryFailures,null,2)+'\n');
+    fs.writeFileSync(`${out}/completed-checks.json`,JSON.stringify(checks,null,2)+'\n');
+    await browser.close();
+  }
 })().catch(error=>{console.error(error);process.exitCode=1;});

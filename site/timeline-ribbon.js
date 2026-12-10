@@ -243,7 +243,7 @@
     stop();
     dragging = {id: event.pointerId, x: event.clientX, y: event.clientY, phase, scroll: rail.scrollLeft, active: false};
   });
-  rail.addEventListener('pointermove', event => {
+  window.addEventListener('pointermove', event => {
     if (!dragging || dragging.id !== event.pointerId) return;
     const dx = event.clientX - dragging.x;
     const dy = event.clientY - dragging.y;
@@ -253,7 +253,7 @@
       dragging.active = true;
       playing = false;
       transition = null;
-      rail.setPointerCapture(event.pointerId);
+      if (event.pointerType === 'mouse') rail.setPointerCapture(event.pointerId);
       rail.classList.add('is-dragging');
     }
     if (enhanced) {
@@ -276,9 +276,9 @@
     }
     schedule();
   }
-  rail.addEventListener('pointerup', () => finishDrag());
-  rail.addEventListener('pointercancel', () => finishDrag(true));
-  rail.addEventListener('lostpointercapture', () => finishDrag(true));
+  window.addEventListener('pointerup', event => { if (dragging?.id === event.pointerId) finishDrag(); });
+  window.addEventListener('pointercancel', event => { if (dragging?.id === event.pointerId) finishDrag(true); });
+  rail.addEventListener('lostpointercapture', event => { if (dragging?.id === event.pointerId) finishDrag(true); });
   document.addEventListener('visibilitychange', () => { stop(); schedule(); });
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', synchronize);

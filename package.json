@@ -1,6 +1,9 @@
 {
   "name": "portfolio-case-regression",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "test": "node scripts/test_case_media.cjs",
     "test:universe": "node scripts/test_universe.cjs",
