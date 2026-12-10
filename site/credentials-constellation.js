@@ -104,6 +104,43 @@
     card.addEventListener('focusout', () => queueMicrotask(schedule));
   });
   groups.forEach(group => {
+    let swipe = null;
+    group.stage.addEventListener('pointerdown', event => {
+      if (disabled() || listView || event.pointerType === 'mouse' || event.target.closest('a,button')) return;
+      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, startPhase: phase, active: false };
+    });
+    group.stage.addEventListener('pointermove', event => {
+      if (!swipe || swipe.id !== event.pointerId) return;
+      const dx = event.clientX - swipe.x;
+      const dy = event.clientY - swipe.y;
+      if (!swipe.active) {
+        if (Math.abs(dy) > Math.abs(dx) * 1.1 && Math.abs(dy) > 8) { swipe = null; return; }
+        if (Math.abs(dx) < 8) return;
+        swipe.active = true;
+        stop();
+      }
+      phase = swipe.startPhase - group.direction * (dx / Math.max(140, group.stage.clientWidth * 0.5));
+      groups.filter(g => g.visible).forEach(render);
+    }, { passive: true });
+    const endSwipe = event => {
+      if (!swipe || swipe.id !== event.pointerId) return;
+      const wasActive = swipe.active;
+      swipe = null;
+      if (wasActive) schedule();
+    };
+    group.stage.addEventListener('pointerup', endSwipe);
+    group.stage.addEventListener('pointercancel', endSwipe);
+    group.cards.forEach((card, index) => {
+      card.addEventListener('click', event => {
+        if (disabled() || listView || event.target.closest('a,button')) return;
+        if (!card.classList.contains('is-recognition-front')) {
+          stop();
+          phase = mod(-group.direction * index, group.cards.length);
+          groups.filter(g => g.visible).forEach(render);
+          schedule();
+        }
+      });
+    });
     new ResizeObserver(() => { if (!disabled() && !listView) render(group); }).observe(group.stage);
     new IntersectionObserver(([entry]) => {
       group.visible = entry.isIntersecting;

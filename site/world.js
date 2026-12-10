@@ -187,13 +187,15 @@ uploadGeometry();
 
 const markers=[];
 const sectorEls=[...document.querySelectorAll('.world-sector')];
+let ignoreMarkerClick=false;
 sectors.forEach((sector,index)=>{
   const button=document.createElement('button');
   button.type='button';
   button.className='world-marker';
+  button.hidden=true;
   button.innerHTML=`<i></i><span>0${index+1} ${sector.label.toUpperCase()}</span>`;
   button.setAttribute('aria-label','0'+(index+1)+' '+sector.label+' — focus district');
-  button.addEventListener('click',()=>select(index));
+  button.addEventListener('click',()=>{if(ignoreMarkerClick){ignoreMarkerClick=false;return;}select(index);});
   button.addEventListener('focus',()=>setTour(false));
   button.addEventListener('blur',()=>requestFrame());
   $('#worldLabels').append(button);
@@ -310,6 +312,20 @@ function scrollCamera() {
   const index=Math.round(position);
   if (focused!==index) announceDistrict(index);
 }
+function positionMarkers(matrix) {
+  sectors.forEach((sector,index)=>{
+    const position=project([sector.pos[0],4.45,sector.pos[2]],matrix,w,h), marker=markers[index];
+    if(!marker)return;
+    const keyboardFocused=marker===document.activeElement;
+    marker.hidden=!position?.visible && !keyboardFocused;
+    if(position && (position.visible || keyboardFocused)){
+      const halfW=Math.min(w*.42,(marker.offsetWidth||120)/2+8);
+      const markerH=(marker.offsetHeight||44)+12;
+      marker.style.left=clamp(position.x,halfW,Math.max(halfW,w-halfW))+'px';
+      marker.style.top=clamp(position.y,markerH,Math.max(markerH,h-16))+'px';
+    }
+  });
+}
 function resize() {
   const bounds=host.getBoundingClientRect();
   w=Math.max(150,bounds.width);h=Math.max(180,bounds.height);
@@ -319,6 +335,7 @@ function resize() {
   }
   if(useGL)gl.viewport(0,0,canvas.width,canvas.height);
   scrollDirty=true;
+  if(w&&h&&(useGL||ctx))positionMarkers(getMatrix(w,h));
   requestFrame();
 }
 let lightingKey='';
@@ -411,12 +428,7 @@ function render(stamp) {
   yaw+=(yawGoal-yaw)*amount;pitch+=(pitchGoal-pitch)*amount;radius+=(radiusGoal-radius)*amount;
   const matrix=getMatrix(w,h);
   if(useGL)drawGL(matrix);else fallback(matrix);
-  sectors.forEach((sector,index)=>{
-    const position=project([sector.pos[0],4.45,sector.pos[2]],matrix,w,h), marker=markers[index];
-    const keyboardFocused=marker===document.activeElement;
-    marker.hidden=!position?.visible && !keyboardFocused;
-    if(position && (position.visible || keyboardFocused)){marker.style.left=clamp(position.x,80,w-80)+'px';marker.style.top=clamp(position.y,70,h-28)+'px';}
-  });
+  positionMarkers(matrix);
   $('#worldCoordinate').textContent=yaw.toFixed(2)+' : '+pitch.toFixed(2);
   recordFrame(stamp,performance.now()-start);
   if(opts.motion || unsettled())requestFrame();
@@ -427,22 +439,70 @@ function stopFrames() {
   raf=0;last=0;lastDraw=0;lastMetricStamp=0;
   metrics.samples=[];metrics.gpu=[];windowSamples=[];
 }
-// Dragging reserves the canvas surface. Ordinary wheel scrolling remains page navigation.
+// Dragging reserves horizontal/intentional canvas gestures while preserving vertical page scroll and 2-finger pinch zoom.
+const activeTouches=new Map();
+let pinchDistance=0;
+function currentPinchDistance(){
+  if(activeTouches.size<2)return 0;
+  const [a,b]=[...activeTouches.values()];
+  return Math.hypot(a.x-b.x,a.y-b.y);
+}
 host.addEventListener('pointerdown',event=>{
-  if(event.target.closest('button,a') || !event.isPrimary)return;
+  if(event.target.closest('.world-zoom,.world-sound,.world-haptic,.world-fallback,a'))return;
+  if(event.pointerType!=='mouse'){
+    activeTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(activeTouches.size===2){
+      setTour(false);
+      pinchDistance=currentPinchDistance();
+      if(pointer&&host.hasPointerCapture(pointer.id))try{host.releasePointerCapture(pointer.id);}catch{}
+      pointer=null;
+      moved=true;
+      ignoreMarkerClick=true;
+      return;
+    }
+    if(event.target.closest('button,a') || activeTouches.size>2 || !event.isPrimary)return;
+    ignoreMarkerClick=false;
+    pointer={id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,active:false};
+    moved=false;
+    return;
+  }
+  if(event.target.closest('button,a'))return;
+  if(!event.isPrimary)return;
   setTour(false);
-  pointer={id:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY};
+  pointer={id:event.pointerId,type:'mouse',x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,active:true};
   moved=false;host.setPointerCapture(event.pointerId);
 });
 host.addEventListener('pointermove',event=>{
+  if(activeTouches.has(event.pointerId)){
+    activeTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(activeTouches.size===2 && pinchDistance){
+      const nextDist=currentPinchDistance();
+      if(nextDist){
+        zoom((pinchDistance-nextDist)*.08);
+        pinchDistance=nextDist;
+      }
+      return;
+    }
+  }
   if(!pointer || event.pointerId!==pointer.id)return;
   const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
-  moved ||= Math.hypot(event.clientX-pointer.startX,event.clientY-pointer.startY)>5;
+  const totalDx=event.clientX-pointer.startX,totalDy=event.clientY-pointer.startY;
+  if(!pointer.active){
+    if(Math.abs(totalDy)>Math.abs(totalDx)*1.15 && Math.abs(totalDy)>10){pointer=null;moved=false;return;}
+    if(Math.hypot(totalDx,totalDy)<5)return;
+    pointer.active=true;
+    setTour(false);
+    try{host.setPointerCapture(event.pointerId);}catch{}
+  }
+  moved ||= Math.hypot(totalDx,totalDy)>5;
   yawGoal-=dx*.006;pitchGoal=clamp(pitchGoal+dy*.0045,.27,1.28);
   if(!opts.motion){yaw=yawGoal;pitch=pitchGoal;}
   pointer.x=event.clientX;pointer.y=event.clientY;requestFrame();
 });
 function endPointer(event) {
+  activeTouches.delete(event.pointerId);
+  if(activeTouches.size<2)pinchDistance=0;
+  if(activeTouches.size===0)setTimeout(()=>{ignoreMarkerClick=false;},60);
   if(!pointer || event.pointerId!==pointer.id)return;
   if(!moved && event.type==='pointerup') {
     const bounds=host.getBoundingClientRect(), matrix=getMatrix(w,h);
@@ -450,12 +510,12 @@ function endPointer(event) {
     if(hits[0].distance<95){if(focused===hits[0].index && !overview)activate();else select(hits[0].index);}
   }
   const id=pointer.id;pointer=null;
-  if(host.hasPointerCapture(id))host.releasePointerCapture(id);
+  if(host.hasPointerCapture(id))try{host.releasePointerCapture(id);}catch{}
   requestFrame();
 }
 host.addEventListener('pointerup',endPointer);
 host.addEventListener('pointercancel',endPointer);
-host.addEventListener('lostpointercapture',()=>{pointer=null;});
+host.addEventListener('lostpointercapture',event=>{activeTouches.delete(event.pointerId);pinchDistance=0;pointer=null;});
 host.addEventListener('wheel',event=>{if(!event.altKey)return;event.preventDefault();zoom(Math.sign(event.deltaY)*1.5);},{passive:false});
 host.addEventListener('keydown',event=>{
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return;

@@ -69,17 +69,30 @@
       frame.classList.toggle('v4-inview',objectActive);
       if(objectActive)play();else stop();
     },{threshold:.12});observer.observe(frame);
+    let pendingTouch=false;
     viewport.addEventListener('pointerdown',e=>{
       if(paused)return;
-      dragging=true;originX=e.clientX;originY=e.clientY;dragX=targetYaw;dragY=targetPitch;
+      originX=e.clientX;originY=e.clientY;dragX=targetYaw;dragY=targetPitch;
+      if(e.pointerType!=='mouse'){
+        dragging=false;pendingTouch=true;
+        return;
+      }
+      dragging=true;pendingTouch=false;
       viewport.setPointerCapture?.(e.pointerId);
     });
     viewport.addEventListener('pointermove',e=>{
       if(paused)return;
+      if(pendingTouch){
+        const dx=e.clientX-originX,dy=e.clientY-originY;
+        if(Math.abs(dy)>Math.abs(dx)*1.15 && Math.abs(dy)>10){pendingTouch=false;dragging=false;return;}
+        if(Math.hypot(dx,dy)<6)return;
+        pendingTouch=false;dragging=true;
+        try{viewport.setPointerCapture?.(e.pointerId);}catch{}
+      }
       if(dragging){
         targetYaw=clamp(dragX+(e.clientX-originX)*.3,-75,75);
         targetPitch=clamp(dragY-(e.clientY-originY)*.24,-43,45);
-      }else if(!coarse.matches){
+      }else if(!coarse.matches && e.pointerType==='mouse'){
         const r=viewport.getBoundingClientRect();
         const x=(e.clientX-r.left)/Math.max(1,r.width)-.5;
         const y=(e.clientY-r.top)/Math.max(1,r.height)-.5;
@@ -87,7 +100,7 @@
         targetPitch=clamp(14-y*25,-20,37);
       }
     },{passive:true});
-    for(const t of ['pointerup','pointercancel','lostpointercapture']) viewport.addEventListener(t,()=>dragging=false);
+    for(const t of ['pointerup','pointercancel','lostpointercapture']) viewport.addEventListener(t,()=>{dragging=false;pendingTouch=false;});
     viewport.addEventListener('pointerleave',()=>{if(!dragging){targetYaw=-22;targetPitch=14}});
     actions.forEach(button=>button.addEventListener('click',()=>{
       const key=button.dataset.dimension,m=modes[key];if(!m)return;

@@ -28,12 +28,14 @@
   display: none;
 }
 
-.site-header .quick-view-trigger:hover,
-.site-header .quick-view-fallback-link:hover,
-.mobile-menu .quick-view-mobile:hover {
-  background: #F0D7B8;
-  border-color: #F0D7B8;
-  color: #222823;
+@media (hover: hover) and (pointer: fine) {
+  .site-header .quick-view-trigger:hover,
+  .site-header .quick-view-fallback-link:hover,
+  .mobile-menu .quick-view-mobile:hover {
+    background: #F0D7B8;
+    border-color: #F0D7B8;
+    color: #222823;
+  }
 }
 
 .site-header .quick-view-trigger:focus-visible,
@@ -118,10 +120,12 @@ html.content-fallback .site-header .quick-view-fallback-link {
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
-.recognition-quick-view-link:hover {
-  background: #222823;
-  border-color: #222823;
-  color: #F5F0E6;
+@media (hover: hover) and (pointer: fine) {
+  .recognition-quick-view-link:hover {
+    background: #222823;
+    border-color: #222823;
+    color: #F5F0E6;
+  }
 }
 
 .recognition-quick-view-link:focus-visible {
@@ -212,9 +216,11 @@ html.content-fallback .site-header .quick-view-fallback-link {
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.quick-view-bar button:hover {
-  background: var(--qv-forest);
-  border-color: var(--qv-champagne);
+@media (hover: hover) and (pointer: fine) {
+  .quick-view-bar button:hover {
+    background: var(--qv-forest);
+    border-color: var(--qv-champagne);
+  }
 }
 
 .quick-view-bar button span {
@@ -1006,10 +1012,12 @@ html.content-fallback .site-header .quick-view-fallback-link {
   transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-.qv-profile-item:hover {
-  background: var(--qv-charcoal);
-  border-color: var(--qv-charcoal);
-  color: var(--qv-ivory);
+@media (hover: hover) and (pointer: fine) {
+  .qv-profile-item:hover {
+    background: var(--qv-charcoal);
+    border-color: var(--qv-charcoal);
+    color: var(--qv-ivory);
+  }
 }
 
 .qv-profile-item strong {
@@ -1022,8 +1030,10 @@ html.content-fallback .site-header .quick-view-fallback-link {
   overflow-wrap: anywhere;
 }
 
-.qv-profile-item:hover span {
-  color: var(--qv-champagne);
+@media (hover: hover) and (pointer: fine) {
+  .qv-profile-item:hover span {
+    color: var(--qv-champagne);
+  }
 }
 
 /* Focus indicators inside Quick View */

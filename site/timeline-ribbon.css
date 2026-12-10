@@ -55,7 +55,7 @@
 .portfolio-home #timeline.is-ribbon .timeline-feature > span { color: #c4cdbb; font-size: 11px; margin-top: 25px; }
 #timeline.is-ribbon .timeline-feature h3 { font-size: 34px; line-height: 1.06; letter-spacing: -.055em; }
 .portfolio-home #timeline.is-ribbon .timeline-feature > p { color: #d3d9ca; font-size: 14px; line-height: 1.6; }
-#timeline.is-ribbon .timeline-feature > a { color: #ebbd99; width: 100%; border-color: #91a28a66; font-size: 11px; }
+.portfolio-home #timeline.is-ribbon .timeline-feature > a { color: #ebbd99; width: 100%; min-height: 44px; flex-shrink: 0; border-color: #91a28a66; font-size: 11px; }
 #timeline.is-ribbon .timeline-feature > a:focus-visible { outline-color: #ebbd99; outline-offset: 5px; }
 #timeline.is-ribbon .timeline-ribbon-track {
   position: absolute;
@@ -76,10 +76,9 @@
   #timeline .timeline-hint { display: none; }
 }
 @media (max-width: 500px) {
-  #timeline.is-ribbon .timeline-rail { height: 500px; }
-  #timeline.is-ribbon .timeline-event { width: calc((100% - 24px) / 1.2); max-width: 306px; height: 350px; margin: -175px 0 0; translate: -50% 0; padding: 25px 24px; }
-  #timeline.is-ribbon .timeline-event:hover { padding: 25px 24px; }
-  #timeline.is-ribbon .timeline-feature h3 { font-size: 31px; }
+  #timeline.is-ribbon .timeline-rail { height: 520px; }
+  #timeline.is-ribbon .timeline-event { width: calc((100% - 30px) / 1.2); max-width: 296px; height: 356px; margin: -178px 0 0; translate: -50% 0; padding: 24px 22px; }
+  #timeline.is-ribbon .timeline-feature h3 { font-size: 30px; }
   #timeline .timeline-controls { gap: 12px; }
   #timeline .timeline-progress { gap: 10px; }
   #timeline .timeline-play { width: 68px; }

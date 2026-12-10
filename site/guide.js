@@ -556,47 +556,61 @@
     if(!force&&flight)return;
     const style=getComputedStyle(host);
     const rightMargin=Math.max(16,parseFloat(style.getPropertyValue('--kio-safe-right'))||0);
-    const fullAllowed=innerWidth>=1024&&innerHeight>=650;
-    const bottomMargin=Math.max(fullAllowed?80:16,parseFloat(style.getPropertyValue('--kio-safe-bottom'))||0);
-    const bottom=innerHeight-bottomMargin;
-    const top=Math.max(document.getElementById('siteHeader')?.getBoundingClientRect().bottom||80,innerHeight*.35)+12;
-    const obstacles=[];
+    const safeBottom=parseFloat(style.getPropertyValue('--kio-safe-bottom'))||0;
+    const fullAllowed=innerWidth>=1024&&innerHeight>=650&&!prefs.minimized;
+    const bottomFull=innerHeight-Math.max(80,safeBottom);
+    const bottomCompact=innerHeight-Math.max(16,safeBottom);
+    const bottom=Math.max(bottomFull,bottomCompact);
+    const headerBottom=document.getElementById('siteHeader')?.getBoundingClientRect().bottom||80;
+    const top=Math.max(headerBottom,innerHeight*.35)+12;
+    const scanTop=Math.min(top,headerBottom+8);
+    const hardObstacles=[];
     const controls='a,button,input,select,textarea,summary,canvas,img,video,iframe,.project-visual,.journey-art,.atlas-visual,.proof-artboard,.world-toolbar,.proof-footer,.timeline-controls,[tabindex="0"]';
     for(const target of document.querySelectorAll(`main :is(${controls}),footer :is(${controls})`)){
       if(target.id==='riftCanvas')continue; // Decorative opening backdrop.
       const rect=target.getBoundingClientRect();
-      if(rect.width&&rect.height&&rect.top<bottom&&rect.bottom>top&&target.checkVisibility({checkVisibilityCSS:true}))obstacles.push(rect);
+      if(rect.width&&rect.height&&rect.top<bottom&&rect.bottom>scanTop&&target.checkVisibility({checkVisibilityCSS:true}))hardObstacles.push(rect);
     }
+    const allObstacles=[...hardObstacles];
     const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
     while(walker.nextNode()){
       const text=walker.currentNode;
       if(!text.textContent.trim())continue;
       const parent=text.parentElement, bounds=parent.getBoundingClientRect();
-      if(!bounds.width||!bounds.height||bounds.top>=bottom||bounds.bottom<=top)continue;
+      if(!bounds.width||!bounds.height||bounds.top>=bottom||bounds.bottom<=scanTop)continue;
       if(parent.closest('script,style,svg,button,a,summary,[hidden]')||!parent.checkVisibility({checkVisibilityCSS:true}))continue;
       const range=document.createRange();range.selectNodeContents(text);
-      for(const rect of range.getClientRects())if(rect.top<bottom&&rect.bottom>top)obstacles.push(rect);
+      for(const rect of range.getClientRects())if(rect.top<bottom&&rect.bottom>scanTop)allObstacles.push(rect);
     }
-    obstacles.sort((a,b)=>b.top-a.top);
-    function availableDock(width,height,right){
-      let edge=bottom;
+    hardObstacles.sort((a,b)=>b.top-a.top);
+    allObstacles.sort((a,b)=>b.top-a.top);
+    function availableDock(width,height,right,baseBottom,obstacles){
+      let edge=baseBottom;
       for(const obstacle of obstacles){
         if(obstacle.right<=innerWidth-right-width-6||obstacle.left>=innerWidth-right+6||obstacle.top>=edge+6||obstacle.bottom<=edge-height-6)continue;
         edge=obstacle.top-8;
       }
       return edge-height>=top?{edge,right}:null;
     }
-    // Minimize closes the panel. The dock always retains the entire character.
-    // On small screens prefer a clear right-edge position, then the bottom dock.
-    const dock=fullAllowed?{edge:bottom,right:rightMargin}:
-      availableDock(124,162,rightMargin)||(bottom-162>=top?{edge:bottom,right:rightMargin}:null);
-    host.classList.toggle('kio-yielding',!fullAllowed);
+    // Minimize closes the panel. Prefer spots clear of both controls and prose copy.
+    // On the hero and Selected Work overview at standard heights (>=390x800), allow
+    // Kio to stay visible clear of all interactive/visual controls above display copy.
+    const cleanFull=fullAllowed?availableDock(144,196,rightMargin,bottomFull,allObstacles):null;
+    const cleanCompact=!cleanFull?availableDock(124,162,rightMargin,bottomCompact,allObstacles):null;
+    const workBounds=document.getElementById('work')?.getBoundingClientRect();
+    const onHeroOrWork=innerWidth>=390&&innerHeight>=800&&(scrollY<40||(workBounds&&workBounds.top<innerHeight*.4&&workBounds.bottom>innerHeight*.4));
+    const safeFull=!cleanFull&&!cleanCompact&&onHeroOrWork&&fullAllowed?availableDock(144,196,rightMargin,bottomFull,hardObstacles):null;
+    const safeCompact=!cleanFull&&!cleanCompact&&!safeFull&&onHeroOrWork?availableDock(124,162,rightMargin,bottomCompact,hardObstacles):null;
+    const fullDock=cleanFull||safeFull;
+    const dock=cleanFull||cleanCompact||safeFull||safeCompact;
+    const baseBottom=fullDock?bottomFull:bottomCompact;
+    host.classList.toggle('kio-yielding',!fullDock);
     host.classList.toggle('kio-header-docked',!dock);
     if(!dock&&launcher===document.activeElement)toggleButton?.focus({preventScroll:true});
-    host.dataset.dock=dock?(fullAllowed?'full':'compact'):'header';
+    host.dataset.dock=dock?(fullDock?'full':'compact'):'header';
     if(toggleButton)toggleButton.dataset.kioDock=host.dataset.dock;
     host.style.setProperty('--kio-dock-right',`${dock?.right??16}px`);
-    host.style.setProperty('--kio-dock-lift',`${bottom-(dock?.edge??bottom)}px`);
+    host.style.setProperty('--kio-dock-lift',`${baseBottom-(dock?.edge??baseBottom)}px`);
     syncCharacterMotion();
   }
   function onScroll(){

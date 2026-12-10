@@ -52,16 +52,16 @@
   letter-spacing:.03em;line-height:1.6;border-bottom:1px solid #c89779;
   padding-bottom:5px;
 }
-.world-sector-story:hover small{color:#fff2e6;border-color:#fff2e6}
+@media(hover:hover) and (pointer:fine){.world-sector-story:hover small{color:#fff2e6;border-color:#fff2e6}}
 .world-sector-tile .world-sector{
   align-self:flex-start;display:inline-flex;align-items:center;gap:9px;
-  min-height:36px;margin:4px clamp(15px,2vw,27px) 13px;padding:7px 12px;
+  min-height:44px;margin:4px clamp(15px,2vw,27px) 13px;padding:8px 12px;
   background:transparent;border:1px solid #607568;border-radius:999px;
   font:9px 'DM Mono',monospace;letter-spacing:.075em;
-  color:#bfd2c1;transition:background .2s,border-color .2s;
+  color:#bfd2c1;touch-action:manipulation;transition:background .2s,border-color .2s;
 }
-.world-sector-tile .world-sector:hover,
 .world-sector-tile .world-sector.is-active{background:#294f3c;border-color:#c7a286;color:#f8e5d4}
+@media(hover:hover) and (pointer:fine){.world-sector-tile .world-sector:hover{background:#294f3c;border-color:#c7a286;color:#f8e5d4}}
 .world-sector-tile .world-sector:active{transform:none}
 .world-sector-story:focus-visible,.world-sector-tile .world-sector:focus-visible{
   outline:3px solid #e9b18d;outline-offset:-2px;
@@ -71,7 +71,7 @@
   .world-sector-story{min-height:108px;padding:14px 13px 8px;gap:8px}
   .world-sector-story strong{font-size:14px}
   .world-sector-story small{font-size:9px}
-  .world-sector-tile .world-sector{margin:4px 13px 12px;padding:7px 10px;min-height:37px}
+  .world-sector-tile .world-sector{margin:4px 13px 12px;padding:8px 12px;min-height:44px}
 }
 @media(max-width:420px){
   .world-sector-story{min-height:116px}

@@ -7,7 +7,7 @@
 .portfolio-home :is(#prooflab,#lab,#capabilities,#recognition,#about,#contact) [data-motion]{transition-duration:460ms;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 .portfolio-home #archive [data-motion]{transition-duration:280ms}
 .portfolio-home .site-header{position:fixed}
-.portfolio-home .mobile-menu{max-height:calc(100dvh - var(--header-h));overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(42px,env(safe-area-inset-bottom))}
+.portfolio-home .mobile-menu{max-height:calc(100dvh - var(--header-h));overflow-y:auto;overscroll-behavior:contain;padding-left:max(26px,env(safe-area-inset-left));padding-right:max(26px,env(safe-area-inset-right));padding-bottom:max(42px,env(safe-area-inset-bottom))}
 
 /* A consistent photographic edge, with the actual interface left at natural ratio. */
 .portfolio-home #work .project-card .project-visual{isolation:isolate;outline-offset:5px;transition:box-shadow 260ms ease,border-color 260ms ease}
@@ -25,7 +25,7 @@
 .portfolio-home #work .project-decisions summary{min-height:46px;padding-block:12px;font-size:14px;transition:color 180ms ease}
 .portfolio-home #work .project-decisions[open]{padding-bottom:8px}
 .portfolio-home #work .project-decisions p{max-width:60ch;line-height:1.8}
-.portfolio-home #work .project-decisions summary:hover{text-decoration:underline;text-underline-offset:5px}
+@media(hover:hover) and (pointer:fine){.portfolio-home #work .project-decisions summary:hover{text-decoration:underline;text-underline-offset:5px}}
 .portfolio-home #work .project-card .project-linkbar{gap:12px 24px}
 .portfolio-home #work .project-preview-hint{border-radius:2px;background:#20241ff0;border-color:#c8af8b80;color:#f4e6cf;font-size:12px;letter-spacing:.025em;backdrop-filter:none}
 .portfolio-home #work .project-case-open:active{box-shadow:inset 0 2px 4px #0003}
@@ -51,8 +51,8 @@
 .portfolio-home #prooflab .proof-headline-row>p{max-width:40ch;line-height:1.85;color:#bdc1b4;font-size:16px}
 .portfolio-home #prooflab .proof-frame{background:#222722;border-color:#a4957659;box-shadow:0 24px 64px -42px #0009}
 .portfolio-home #prooflab .proof-visual-decor{opacity:.08}
-.portfolio-home #prooflab .proof-tab{min-height:64px;font-size:12px;letter-spacing:.035em}
-.portfolio-home #prooflab .proof-tab:not(.is-selected):hover{background:#343a30;color:#f2e5cf}
+.portfolio-home #prooflab .proof-tab{min-height:64px;font-size:12px;letter-spacing:.035em;touch-action:manipulation}
+@media(hover:hover) and (pointer:fine){.portfolio-home #prooflab .proof-tab:not(.is-selected):hover{background:#343a30;color:#f2e5cf}}
 .portfolio-home #prooflab .proof-tab.is-selected{background:#ddbf98;color:#242b23;box-shadow:inset 0 -2px #b88654}
 .portfolio-home #prooflab .proof-insight h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
 .portfolio-home #prooflab .proof-insight>p{max-width:38ch;line-height:1.8}
@@ -91,7 +91,7 @@
 .portfolio-home #archive .archive-heading>p{max-width:37ch;font-size:16px;line-height:1.8;color:#6c6253}
 .portfolio-home #archive .archive-row{border-color:#afa28c66;padding-block:26px;transition:background-color 180ms ease,border-color 180ms ease}
 .portfolio-home #archive .archive-name{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.035em}
-.portfolio-home #archive .archive-toolbar input{border-radius:2px;transition:border-color 180ms ease,box-shadow 180ms ease}
+.portfolio-home #archive .archive-toolbar input{min-height:46px;line-height:1.45;border-radius:2px;transition:border-color 180ms ease,box-shadow 180ms ease}
 .portfolio-home #archive .archive-toolbar input:focus{outline:2px solid #aa7952;outline-offset:3px}
 .portfolio-home #recognition{background:#f8f5ed;padding-block:112px 120px}
 .portfolio-home #recognition .recognition-top{margin-bottom:56px}
@@ -99,7 +99,7 @@
 .portfolio-home #recognition .recognition-top>p{max-width:42ch;line-height:1.85;color:#696658}
 .portfolio-home #recognition .recognition-subhead{border-color:#b8ac9666;padding-top:22px}
 .portfolio-home #recognition .credential-card{background:transparent;border-radius:2px;border-color:#b8ac9673;box-shadow:none;transition:background-color 220ms ease,border-color 220ms ease}
-.portfolio-home #recognition .credential-card:hover{transform:none;background:#fffdf7;border-color:#b38e68}
+@media(hover:hover) and (pointer:fine){.portfolio-home #recognition .credential-card:hover{transform:none;background:#fffdf7;border-color:#b38e68}}
 .portfolio-home #recognition .credential-copy h3{font-size:clamp(24px,2.1vw,30px);line-height:1.18;letter-spacing:-.035em}
 .portfolio-home #recognition .evidence-link{border-radius:2px;background:#2d352b;border-color:#2d352b}
 .portfolio-home #recognition .honor-strip{background:#ebe3d4;border-color:#b8ac9666;border-radius:2px}
@@ -112,7 +112,7 @@
 .portfolio-home #contact .footer-monogram span{color:#8e4f35}
 
 /* The personal chapter is intimate. The final invitation takes the larger scale. */
-.portfolio-home #about{background:#171e1a;padding-block:132px}
+.portfolio-home #about{background:#171e1a;padding-block:132px;overflow:hidden}
 .portfolio-home #about .about-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10vw}
 .portfolio-home #about .about-visual{min-height:460px;overflow:visible;border:0;background:none;box-shadow:none}
 .portfolio-home #about .about-circle{opacity:.35}
@@ -129,7 +129,7 @@
 .portfolio-home #contact .email-link{min-width:0;max-width:100%;letter-spacing:-.035em;text-underline-offset:8px}
 .portfolio-home #contact .main-footer{gap:24px;padding-block:26px 10px}
 .portfolio-home :is(.about-social,.contact-resume,.footer-social a){text-decoration-color:transparent;text-underline-offset:6px;transition:color 180ms ease,text-decoration-color 180ms ease}
-.portfolio-home :is(.about-social,.contact-resume,.footer-social a):hover{text-decoration:underline;text-decoration-color:currentColor}
+@media(hover:hover) and (pointer:fine){.portfolio-home :is(.about-social,.contact-resume,.footer-social a):hover{text-decoration:underline;text-decoration-color:currentColor}}
 @media(hover:hover) and (pointer:fine){
  .portfolio-home #work .project-visual:hover{box-shadow:0 2px 4px #241f1926,0 22px 42px -28px #241f1970}
  .portfolio-home #work .project-visual:hover::after{opacity:1;border-color:#d0ae78}
@@ -151,7 +151,7 @@
  .portfolio-home #prooflab .proof-tab span{display:block;margin:0 0 2px}
  .portfolio-home #lab .discipline button{min-height:76px}
  .portfolio-home #lab .discipline button>span:nth-child(2){font-size:24px}
- .portfolio-home #about .about-visual{min-height:330px}
+ .portfolio-home #about .about-visual{min-height:330px;overflow:hidden}
  .portfolio-home #about .about-copy h2{max-width:none}
  .portfolio-home #recognition .recognition-top{margin-bottom:38px}
  .portfolio-home #contact{padding-top:76px}
@@ -162,6 +162,32 @@
  .portfolio-home #work .project-card .project-summary{max-width:40ch}
  .portfolio-home #work .project-card .project-visual-tag{font-size:10px}
  .portfolio-home #work .project-preview-hint{font-size:11px}
+}
+@media (hover:none), (pointer:coarse), (max-width:1024px) {
+  .portfolio-home :is(#work .filter-button,#work .work-footer a,#work .work-footer button,.journey-discover,#prooflab .proof-textlink,#capabilities .atlas-detail button,#archive .archive-index-link,#about .about-social,#contact .email-link,#contact .footer-monogram,#contact .footer-social a) {
+    min-height:46px;
+    min-width:46px;
+    display:inline-flex;
+    align-items:center;
+  }
+  .portfolio-home #searchTrigger,
+  .portfolio-home .menu-toggle,
+  .portfolio-home .motion-switch {
+    min-height:44px;
+    min-width:44px;
+    justify-content:center;
+  }
+  .portfolio-home #about .about-social,
+  .portfolio-home #contact .footer-social a { padding-inline:6px; }
+  .portfolio-home #work .filter-button { justify-content:center; }
+}
+@media (max-width:420px) {
+  .portfolio-home .site-header { padding-inline:16px;gap:8px; }
+  .portfolio-home .logo-mark { gap:8px;min-width:0; }
+  .portfolio-home .logo-mark > span:first-child { font-size:20px; }
+  .portfolio-home .logo-label { font-size:7.5px;letter-spacing:.11em; }
+  .portfolio-home .nav-actions { gap:4px; }
+  .portfolio-home .menu-toggle { padding:10px 6px; }
 }
 @media(prefers-reduced-motion:reduce){
  .portfolio-home :is(#prooflab,#lab,#capabilities,#recognition,#about,#contact,#archive) [data-motion]{transition:none!important}
