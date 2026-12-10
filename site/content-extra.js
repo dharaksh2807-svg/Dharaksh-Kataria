@@ -53,6 +53,27 @@ d.capabilities=[
 {id:'creative',label:'CREATIVE / REAL-TIME',summary:'Real-time graphics, scene generation, input systems and deliberate interaction design.',tools:['Three.js','WebGL','Canvas','SVG','TypeScript','Web Audio','Vite'],proof:'Metro Runner 3D · Micchami Dukkadam',project:'metro'},
 {id:'quality',label:'RELIABILITY / TESTING',summary:'Benchmark discipline, transactional logic, browser automation and transparent limitations.',tools:['Playwright','Vitest','SQL','RLS','Git','Docker','Profiling'],proof:'FairShift · ProjectMatch · KV-cache research',project:'fairshift'}
 ];
+d.education=[
+{institution:'SRM Institute of Science and Technology, Kattankulathur (SRMIST)',degree:'B.Tech in Computer Science & Engineering',specialization:'Software Engineering',period:'2025 — 2029',location:'Chennai, India',note:'Undergraduate engineering studies alongside independent product builds, applied AI experiments and team hackathons.'}
+];
+d.experience=[
+{role:'Independent Software & EdTech Builder',context:'Independent platforms · Chennai, India',period:'May 2026 — Present',summary:'Designed, shipped and maintained student-facing web platforms (SRM Smart Study Hub, OODP Mastery) alongside full-stack collaboration and real-time 3D projects.',evidenceLabel:'Résumé & live project case studies',evidenceHref:'assets/Dharaksh_Kataria_Resume.pdf#page=1'},
+{role:'Applied AI Research Contributor · Team AutonomOS',context:'IIT Bombay Techfest / Perceptron · KV-Cache Compression',period:'Oct — Nov 2026',summary:'Implemented and benchmarked observation-guided KV-cache retention on Qwen2.5-1.5B with strict decode-budget enforcement, baseline comparisons and documented limitations.',evidenceLabel:'KV-cache Research case study',evidenceHref:'projects/kv.html'},
+{role:'Hackathon Prototype Builder',context:'PromptWars (SRM ACM & F.A.S.T SRM) · Code Merge Hackathon v2.0',period:'Aug — Oct 2026',summary:'Built and deployed working AI and full-stack software prototypes including FairShift (PostgreSQL RLS & integer-paise wage logic) and ReValue.',evidenceLabel:'Participation records',evidenceHref:'#qvSectionHackathons'}
+];
+d.profileMeta={
+name:'Dharaksh Kataria',
+titleHtml:'Dharaksh<br><em>Kataria.</em>',
+positioning:'Computer Science and Engineering undergraduate at SRM Institute of Science and Technology, specializing in software engineering.',
+intro:'Building across education, full-stack applications, LLM systems and interactive graphics. Different disciplines; a consistent interest in making technology useful and well-crafted.',
+specialization:'Software Engineering',
+university:'SRM Institute of Science and Technology (SRMIST)',
+degree:'B.Tech CSE · SRMIST',
+duration:'2025 — 2029',
+location:'Chennai, India',
+focus:'Full-stack · Applied AI · 3D',
+languages:['C','C++','Java','Python','JavaScript','TypeScript','SQL']
+};
 
 const details={
  srmedu:{period:'September 2026 — ongoing',features:['67 subject listings / six semesters','Historical previous-year question analysis','Topic recurrence and exam heatmaps','Subject-aware AI study companion','Viva, MCQ and exam practice modes','Embedded C / C++ / Java / Python code runner','Interactive formula vault and scratchpad','CGPA and target-grade calculator','Google Drive document viewer','Firebase account and progress modules','Offline-first PWA service-worker caching','24 documented interface themes','JSON import / export of learning progress','AI-assisted subject preparation']},

@@ -88,6 +88,8 @@ const server = http.createServer((req, res) => {
       try {
         await page.locator('#menuToggle').click();
         await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.hasAttribute('data-quick-view')), true);
+        await page.keyboard.press('Tab');
         assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#work');
         const menu = await page.locator('#mobileMenu').boundingBox();
         assert(menu.y + menu.height <= 1000, 'Mobile menu must fit within the viewport');

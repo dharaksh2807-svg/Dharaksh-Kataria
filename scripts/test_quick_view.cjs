@@ -76,7 +76,7 @@ async function record(name, run) {
           assert.equal((await page.request.get(new URL(href, origin).href)).status(), 200, href);
       }
       await page.keyboard.press('Shift+Tab');
-      assert.equal(await page.locator('.quick-view-case').last().evaluate(node => node === document.activeElement), true);
+      assert.equal(await page.locator('#quickViewProfiles a').last().evaluate(node => node === document.activeElement), true);
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'quickViewClose');
       for (let count = 0; count < 18; count++) {

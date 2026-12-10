@@ -40,6 +40,24 @@ html = block(html, 'ARCHIVE', data.archive.map(a => {
   const search = `${a.name} ${a.kind} ${a.stack} ${a.status} ${a.technologies.join(' ')}`.toLowerCase().replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   return `<article class="archive-row reveal archive-card" data-project="${a.id}" data-search="${search}">${render.archiveCard(a)}</article>`;
 }).join('\n'));
+const quickViewRender = require('../site/quick-view.js').PORTFOLIO_QUICK_VIEW;
+function parseAnchors(fragment) {
+  return [...String(fragment || '').matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, href, body]) => ({
+    href: href.replace(/&amp;/g, '&'),
+    label: body.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
+  }));
+}
+const aboutLinks = parseAnchors(html.match(/<div class="about-actions">([\s\S]*?)<\/div>/)?.[1]);
+const socialLinks = parseAnchors(html.match(/<div class="footer-social">([\s\S]*?)<\/div>/)?.[1]);
+const emailMatch = html.match(/<a href="(mailto:[^"]+)" class="email-link">([^<]+)/);
+const quickViewLinks = {
+  aboutLinks,
+  socialLinks,
+  resumeHref: aboutLinks.find(link => /\.pdf(?:$|\?)/i.test(link.href || ''))?.href || 'assets/Dharaksh_Kataria_Resume.pdf',
+  emailHref: emailMatch?.[1]?.replace(/&amp;/g, '&') || 'mailto:dharaksh2807@gmail.com?subject=Project%20inquiry',
+  emailLabel: emailMatch?.[2]?.trim() || 'dharaksh2807@gmail.com'
+};
+html = block(html, 'QUICK_VIEW', quickViewRender.renderQuickViewBody(data, render, quickViewLinks));
 for (const project of [...data.projects, ...data.archive]) {
   if (!fs.existsSync(path.join(site, render.detailUrl(project)))) throw new Error(`Missing case route ${project.id}`);
 }

@@ -41,16 +41,17 @@
   <link rel="stylesheet" href="homepage-polish.css?v=882123aa903be062">
   <link rel="stylesheet" href="impact.css?v=32d2e66deb603d1e">
   <link rel="stylesheet" href="credentials-constellation.css?v=951fd24f2bbfdcee">
-  <link rel="stylesheet" href="quick-view.css?v=92b6ff30a75fb61c">
+  <link rel="stylesheet" href="quick-view.css?v=ce6da1e034f3ea14">
   <link rel="stylesheet" href="hero-exit.css?v=f379acc28a59807f">
   <link rel="stylesheet" href="interaction-system.css?v=a7deb3434bb6d80f">
   <script defer src="hero-exit.js?v=e4180c6218fffc8a"></script>
   <script defer src="projects.js?v=0b1a2644fb2e7702"></script>
-  <script defer src="content-extra.js?v=aff618a0bc43e9e5"></script>
+  <script defer src="content-extra.js?v=027942b7231b7d02"></script>
   <script defer src="project-renderer.js?v=6c078dd2610c988c"></script>
+  <script defer src="quick-view.js?v=7fd510998d03c5a9"></script>
   <script defer src="content-resilience.js?v=540cb7ba3f0bb27f"></script>
   <script defer src="clipboard.js?v=627c699a1bf873a2"></script>
-  <script defer src="main.js?v=bafbc8044a9fc571"></script>
+  <script defer src="main.js?v=a1d28e6b3fd6af5c"></script>
   <script defer src="credentials-constellation.js?v=afc0b5245739f6b6"></script>
   <link rel="stylesheet" href="timeline-ribbon.css?v=722944727773b138">
   <script defer src="timeline-ribbon.js?v=5bda32852175d605"></script>
@@ -87,7 +88,7 @@
 <!-- GENERATED READING ASSETS START --><link rel="stylesheet" href="reading-tools.css?v=f8f3df8a2ff12656"><script defer src="reading-documents.js?v=90f94a936b7a51ec"></script><script defer src="reading-tools.js?v=4ee55355bccd0538"></script><!-- GENERATED READING ASSETS END --><link rel="canonical" href="https://dharaksh-kataria-site.vercel.app/"><meta property="og:url" content="https://dharaksh-kataria-site.vercel.app/"></head>
 <body class="portfolio-home">
   <nav class="content-fallback-links" aria-label="Essential portfolio links">
-    <a href="#work">Work</a><a href="assets/Dharaksh_Kataria_Resume.pdf" download>Résumé</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="profile.html">Quick View (Profile)</a><a href="projects.html">All projects</a><a href="assets/Dharaksh_Kataria_Resume.pdf" download>Résumé</a><a href="#contact">Contact</a>
   </nav>
   <a class="skip-link" href="#work">Skip to content</a>
   <button type="button" class="name-opening-skip" id="nameOpeningSkip" hidden>Skip to work</button>
@@ -106,7 +107,14 @@
       <a href="#recognition" class="nav-link"><span class="nav-index">06</span>Credentials</a>
     </nav>
     <div class="nav-actions">
-      <button class="quick-view-trigger" id="quickViewTrigger" type="button" data-quick-view aria-haspopup="dialog" aria-controls="quickView" aria-expanded="false">Quick View</button>
+      <button class="quick-view-trigger" id="quickViewTrigger" type="button" data-quick-view aria-haspopup="dialog" aria-controls="quickView" aria-expanded="false">
+        <svg class="quick-view-trigger-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.25" stroke="currentColor" stroke-width="1.4"/><path d="M5 5.5H11M5 8.25H11M5 11H8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span>Quick View</span>
+      </button>
+      <a class="quick-view-fallback-link" href="profile.html">
+        <svg class="quick-view-trigger-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.25" stroke="currentColor" stroke-width="1.4"/><path d="M5 5.5H11M5 8.25H11M5 11H8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span>Quick View</span>
+      </a>
       <button class="motion-switch" id="motionSwitch" type="button" aria-pressed="true" title="Pause ambient motion">MOTION <span id="motionState">ON</span></button>
       <button class="v6-guide-toggle" id="v6GuideToggle" type="button" aria-label="Open Kio guide" aria-controls="kioPanel" aria-expanded="false" title="Open Kio guide">GUIDE <span aria-hidden="true">✳</span></button>
       <button class="search-trigger" id="searchTrigger" type="button" aria-label="⌕ ⌘ K — Search the website (Command K or Control K)" aria-keyshortcuts="Meta+K Control+K" title="Search projects and sections (⌘K / Ctrl+K)"><span class="search-icon" aria-hidden="true">⌕</span><span class="keycap">⌘ K</span></button>
@@ -115,8 +123,11 @@
     </div>
   </header>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    <button class="quick-view-mobile" type="button" data-quick-view aria-haspopup="dialog" aria-controls="quickView" aria-expanded="false">
+      <svg class="quick-view-trigger-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.25" stroke="currentColor" stroke-width="1.4"/><path d="M5 5.5H11M5 8.25H11M5 11H8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>Quick View</span>
+    </button>
     <a href="#work">01 — Work</a><a href="#universe">02 — 3D World</a><a href="#journey">Journey</a><a href="#prooflab">03 — Proof Lab</a><a href="#archive">Archive</a><a href="#dimensions">04 — 3D Explorer</a><a href="#capabilities">05 — Skills</a><a href="#recognition">06 — Credentials</a><a href="#about">07 — About</a><a href="#contact">08 — Contact</a>
-    <button class="quick-view-mobile" type="button" data-quick-view aria-haspopup="dialog" aria-controls="quickView" aria-expanded="false">Recruiter Quick View</button>
     <a href="assets/Dharaksh_Kataria_Resume.pdf" target="_blank" rel="noopener">Download résumé ↗</a>
   </nav>
 
@@ -914,7 +925,7 @@
 
     <section class="recognition-section section-light" id="recognition" aria-labelledby="recognitionTitle">
       <div class="wrap">
-        <div class="recognition-top reveal"><span class="eyebrow eyebrow-dark">[ 06 / THE RECORD ]</span><h2 id="recognitionTitle">Learning &amp; <em>participation.</em></h2><p>Course certificates, issuer records and project code. Each entry identifies its evidence, with participation documents marked pending where needed.</p></div>
+        <div class="recognition-top reveal"><span class="eyebrow eyebrow-dark">[ 06 / THE RECORD ]</span><h2 id="recognitionTitle">Learning &amp; <em>participation.</em></h2><p>Course certificates, issuer records and project code. Each entry identifies its evidence, with participation documents marked pending where needed.</p><button type="button" class="recognition-quick-view-link" id="recognitionRecordsShortcut" data-quick-view data-quick-view-target="records" aria-haspopup="dialog" aria-controls="quickView" aria-expanded="false" hidden>View all records <span aria-hidden="true">↗</span></button></div>
         <div class="recognition-subhead reveal"><span>01 / CREDENTIALS</span><p>Open an issuer record or view the supplied course completion certificate.</p></div>
         <div class="credentials-grid" id="credentialGrid"></div>
         <div class="recognition-subhead reveal"><span>02 / HACKATHONS & CHALLENGES</span><p>Selected participation, submissions and reports. Unverified results are not presented as awards.</p></div>
@@ -933,21 +944,762 @@
 
   <dialog class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" aria-describedby="quickViewSummary">
     <div class="quick-view-shell">
-      <div class="quick-view-bar"><span>RECRUITER QUICK VIEW</span><button id="quickViewClose" type="button" aria-label="Close recruiter quick view" autofocus>Close <span aria-hidden="true">×</span></button></div>
-      <div class="quick-view-scroll">
-        <div class="quick-view-layout">
+      <div class="quick-view-bar"><span>PROFESSIONAL QUICK VIEW</span><button id="quickViewClose" type="button" aria-label="Close quick view" autofocus>Close <span aria-hidden="true">×</span></button></div>
+      <div class="quick-view-scroll"><!-- GENERATED QUICK_VIEW START -->
+
+      <div class="qv-hero-band">
+        <div class="quick-view-intro-grid">
           <section class="quick-view-intro" aria-labelledby="quickViewTitle">
             <p class="quick-view-kicker">SOFTWARE · SYSTEMS · EXPERIENCE</p>
             <h2 id="quickViewTitle">Dharaksh<br><em>Kataria.</em></h2>
             <p id="quickViewSummary">Computer Science and Engineering undergraduate at SRM Institute of Science and Technology, specializing in software engineering.</p>
-            <p class="quick-view-focus">Building across education, full-stack applications, LLM systems and interactive graphics.</p>
-            <dl class="quick-view-facts"><div><dt>Based in</dt><dd>Chennai, India</dd></div><div><dt>Education</dt><dd>B.Tech CSE · SRMIST<br>2025 — 2029</dd></div></dl>
-            <footer class="quick-view-footer"><div><p class="quick-view-kicker">CONTINUE THE CONVERSATION</p><a class="quick-view-email" id="quickViewEmail"></a></div><a class="quick-view-profile" href="profile.html">Shareable engineering profile ↗</a><a class="quick-view-profile" data-resume-preview href="assets/Dharaksh_Kataria_Resume.pdf">Preview résumé</a>
-      <nav id="quickViewLinks" aria-label="Recruiter resources"></nav></footer>
+            <p class="quick-view-focus">Building across education, full-stack applications, LLM systems and interactive graphics. Different disciplines; a consistent interest in making technology useful and well-crafted.</p>
           </section>
-          <section class="quick-view-work" aria-labelledby="quickViewWorkTitle"><p class="quick-view-kicker">SELECTED ENGINEERING</p><h3 id="quickViewWorkTitle">Three ways I build.</h3><div id="quickViewProjects"></div></section>
+          <aside class="qv-identity-aside" aria-label="Profile overview and portfolio counts">
+            <dl class="quick-view-facts">
+              <div><dt>Based in</dt><dd>Chennai, India</dd></div>
+              <div><dt>Education</dt><dd>B.Tech CSE · SRMIST<br>2025 — 2029</dd></div>
+              <div><dt>Specialization</dt><dd>Software Engineering</dd></div>
+              <div><dt>Core focus</dt><dd>Full-stack · Applied AI · 3D</dd></div>
+            </dl>
+            <section class="qv-glance" aria-labelledby="qvGlanceTitle">
+              <h3 id="qvGlanceTitle" class="qv-glance-heading">Portfolio at a glance</h3>
+              <dl class="qv-glance-grid" id="quickViewGlance">
+                <div><dt>Projects</dt><dd data-qv-count="projects">12</dd></div>
+                <div><dt>Credentials</dt><dd data-qv-count="credentials">3</dd></div>
+                <div><dt>Hackathons &amp; challenges</dt><dd data-qv-count="hackathons">4</dd></div>
+                <div><dt>Research &amp; writing</dt><dd data-qv-count="research">3</dd></div>
+              </dl>
+            </section>
+          </aside>
+        </div>
+        <div class="qv-actions-bar">
+          <a class="qv-btn qv-btn-primary" data-resume-preview href="assets/Dharaksh_Kataria_Resume.pdf">Preview résumé</a>
+          <nav class="qv-actions-links" id="quickViewLinks" aria-label="Primary profile and résumé links"><a class="qv-btn qv-btn-secondary" href="assets/Dharaksh_Kataria_Resume.pdf" data-resume-download download target="_blank" rel="noopener noreferrer">Download résumé ↗</a><a class="qv-btn qv-btn-secondary" href="https://github.com/dharaksh2807-svg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="qv-btn qv-btn-secondary" href="https://www.linkedin.com/in/dharaksh-kataria-a24353305/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
+          <a class="quick-view-email qv-btn qv-btn-ghost" id="quickViewEmail" href="mailto:dharaksh2807@gmail.com?subject=Project%20inquiry">dharaksh2807@gmail.com</a>
+          <a class="quick-view-profile qv-btn qv-btn-ghost" href="profile.html">Engineering profile ↗</a>
         </div>
       </div>
+
+      <div class="qv-body">
+        <section class="quick-view-work qv-section" aria-labelledby="quickViewWorkTitle">
+          <div class="qv-section-head">
+            <p class="qv-section-kicker">01 / SELECTED ENGINEERING</p>
+            <h3 id="quickViewWorkTitle">Featured builds &amp; research</h3>
+          </div>
+          <div id="quickViewProjects" class="qv-featured-list">
+
+          <article class="quick-view-project" data-qv-project="srmedu">
+            <div class="quick-view-project-meta">
+              <span>EDTECH / PRODUCT ENGINEERING · 2026</span>
+              <span class="qv-status-badge">LIVE PRODUCT</span>
+            </div>
+            <h4><a href="projects/srmedu.html">SRM Smart Study Hub</a></h4>
+            <p class="quick-view-role">Independent creator &amp; developer</p>
+            <dl class="qv-project-brief">
+              <div><dt>Problem</dt><dd>Notes, slides, exam papers and study tools often live in disconnected folders and apps. Finding the right material — and figuring out what matters — takes time students do not have.</dd></div>
+              <div><dt>Solution</dt><dd>An independent academic workspace organizing 67 listed subjects across six semesters, with previous-year question analysis, topic heatmaps, an embedded compiler, formula tools, active recall and subject-aware AI support.</dd></div>
+              <div><dt>Contribution</dt><dd>Bringing academic resources and study tools into a modular workspace, with offline-first content access and configured cloud integrations.</dd></div>
+            </dl>
+            <ul class="quick-view-tech" aria-label="SRM Smart Study Hub technologies">
+              <li>JavaScript</li><li>Firebase</li><li>PWA</li><li>Google Drive API</li><li>Gemini / Claude</li><li>HTML / CSS</li>
+            </ul>
+            <div class="impact-snapshot impact-snapshot-brief" data-evidence-kind="owner-analytics">
+      <p class="impact-kind">Owner-reported analytics</p>
+      <dl class="impact-metrics">
+        <div><dt>active users</dt><dd>2600+</dd></div>
+      </dl>
+
+
+
+
+    </div>
+            <p class="quick-view-note">Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.</p>
+            <div class="qv-project-actions">
+              <a class="quick-view-case" href="projects/srmedu.html#cp-chapter-cp-results" aria-label="Read case study — SRM Smart Study Hub">Read case study</a>
+              <a class="qv-project-ext" href="https://www.srmedu.in/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="quick-view-project" data-qv-project="kv">
+            <div class="quick-view-project-meta">
+              <span>LLM SYSTEMS / RESEARCH · 2026</span>
+              <span class="qv-status-badge">EXPERIMENTAL</span>
+            </div>
+            <h4><a href="projects/kv.html">KV-cache Research</a></h4>
+            <p class="quick-view-role">Research contributor · Team AutonomOS</p>
+            <dl class="qv-project-brief">
+              <div><dt>Problem</dt><dd>Autoregressive inference retains key/value states that grow with context length. Reducing retained states without collapsing recall requires careful selection and correct decoding.</dd></div>
+              <div><dt>Solution</dt><dd>Built and evaluated an observation-guided cache retention pipeline, comparing record-aware selection against sliding-window, StreamingLLM-style and static H2O-style baselines on synthetic long-context questions.</dd></div>
+              <div><dt>Contribution</dt><dd>Building and evaluating observation-guided cache retention, with exact decode-budget enforcement, reproducible benchmarks and failure analysis.</dd></div>
+            </dl>
+            <ul class="quick-view-tech" aria-label="KV-cache Research technologies">
+              <li>Python</li><li>PyTorch</li><li>Transformers</li><li>Qwen2.5</li><li>MPS</li><li>Benchmarking</li>
+            </ul>
+            <div class="impact-snapshot impact-snapshot-brief" data-evidence-kind="experimental">
+      <p class="impact-kind">Experimental research measurement</p>
+      <dl class="impact-metrics">
+        <div><dt>mean retained KV · full → compressed</dt><dd>42.53 → 7.11 MiB</dd></div><div><dt>all-facts recall · full → compressed</dt><dd>83.3% → 80.0%</dd></div>
+      </dl>
+      <p class="impact-period">Report dated 31 Oct 2026</p>
+      <p class="impact-scope">V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.</p>
+      <p class="impact-limitation">The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.</p>
+
+    </div>
+            <p class="quick-view-note">Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.</p>
+            <div class="qv-project-actions">
+              <a class="quick-view-case" href="projects/kv.html#cp-chapter-cp-results" aria-label="Read case study — KV-cache Research">Read case study</a>
+              <a class="qv-project-ext" href="https://github.com/dharaksh2807-svg/iitB/blob/main/PHASE3_RESEARCH_REPORT.md" target="_blank" rel="noopener noreferrer">Research report <span aria-hidden="true">↗</span></a>
+              <a class="qv-project-ext" href="https://github.com/dharaksh2807-svg/iitB" target="_blank" rel="noopener noreferrer">GitHub source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="quick-view-project" data-qv-project="projectmatch">
+            <div class="quick-view-project-meta">
+              <span>FULL STACK / COLLABORATION · 2026</span>
+              <span class="qv-status-badge">LIVE DEMO</span>
+            </div>
+            <h4><a href="projects/projectmatch.html">ProjectMatch</a></h4>
+            <p class="quick-view-role">Independent developer</p>
+            <dl class="qv-project-brief">
+              <div><dt>Problem</dt><dd>Student teams commonly form through existing networks rather than aligning around complementary skills, time availability and project needs.</dd></div>
+              <div><dt>Solution</dt><dd>A skills-based collaboration and hackathon-discovery platform with weighted compatibility, role applications, project workflows, messaging and multi-model AI tooling.</dd></div>
+              <div><dt>Contribution</dt><dd>Connecting skills-based compatibility with authenticated project workflows, messaging and relational data modeling.</dd></div>
+            </dl>
+            <ul class="quick-view-tech" aria-label="ProjectMatch technologies">
+              <li>Next.js</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Playwright</li>
+            </ul>
+            <div class="impact-snapshot impact-snapshot-brief" data-evidence-kind="repository-structure">
+      <p class="impact-kind">Repository-supported engineering</p>
+      <dl class="impact-metrics">
+        <div><dt>Prisma model declarations</dt><dd>28</dd></div>
+      </dl>
+      <p class="impact-period">Repository revision · 24 Oct 2026 UTC</p>
+
+      <p class="impact-limitation">Schema scope is documented. Ranking quality and performance claims require separate evidence.</p>
+
+    </div>
+            <p class="quick-view-note">Development is ongoing. Features depend on application configuration and external service availability.</p>
+            <div class="qv-project-actions">
+              <a class="quick-view-case" href="projects/projectmatch.html#cp-chapter-cp-results" aria-label="Read case study — ProjectMatch">Read case study</a>
+              <a class="qv-project-ext" href="https://projectmatch-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+              <a class="qv-project-ext" href="https://github.com/dharaksh2807-svg/projectmatch" target="_blank" rel="noopener noreferrer">GitHub source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="qv-disclosures" aria-label="Detailed portfolio records">
+
+      <details class="qv-disclosure" id="qvSectionDirectory">
+        <summary>
+          <span class="qv-disclosure-heading">
+            <span class="qv-section-kicker">02 / COMPLETE PROJECT DIRECTORY</span>
+            <strong>All 12 documented projects</strong>
+          </span>
+          <span class="qv-disclosure-meta">12 records</span>
+        </summary>
+        <div class="qv-disclosure-body">
+          <div class="qv-dir-toolbar">
+            <div class="qv-dir-filters" role="group" aria-label="Filter project directory">
+              <button type="button" class="qv-filter-btn is-active" data-qv-filter="all" aria-pressed="true">All (12)</button>
+              <button type="button" class="qv-filter-btn" data-qv-filter="product" aria-pressed="false">Products &amp; Apps (5)</button>
+              <button type="button" class="qv-filter-btn" data-qv-filter="research" aria-pressed="false">AI &amp; Research (2)</button>
+              <button type="button" class="qv-filter-btn" data-qv-filter="prototype" aria-pressed="false">Prototypes &amp; 3D (5)</button>
+            </div>
+            <p class="qv-dir-count" id="qvDirCount" aria-live="polite">Showing 12 of 12 documented records</p>
+          </div>
+          <div class="qv-dir-list" id="qvDirectoryList">
+          <article class="qv-dir-item" data-qv-project="srmedu" data-qv-group="product">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">01</span>
+              <span class="qv-dir-status">LIVE PRODUCT</span>
+              <span class="qv-dir-featured">Featured</span>
+            </div>
+            <h4><a href="projects/srmedu.html">SRM Smart Study Hub</a></h4>
+            <p class="qv-dir-meta">EDTECH · PRODUCT ENGINEERING · Independent creator &amp; developer</p>
+            <p class="qv-dir-summary">Course resources, exam intelligence and study tools in one academic workspace.</p>
+            <ul class="qv-dir-tech" aria-label="SRM Smart Study Hub stack">
+              <li>JavaScript</li><li>Firebase</li><li>PWA</li><li>Google Drive API</li><li>Gemini / Claude</li><li>HTML / CSS</li>
+            </ul>
+            <p class="qv-dir-evidence">Owner-reported analytics</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/srmedu.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://www.srmedu.in/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="kv" data-qv-group="research">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">02</span>
+              <span class="qv-dir-status">EXPERIMENTAL</span>
+              <span class="qv-dir-featured">Featured</span>
+            </div>
+            <h4><a href="projects/kv.html">KV-cache Research</a></h4>
+            <p class="qv-dir-meta">LLM SYSTEMS · RESEARCH · Research contributor · Team AutonomOS</p>
+            <p class="qv-dir-summary">Researching KV-cache compression for long-context LLMs.</p>
+            <ul class="qv-dir-tech" aria-label="KV-cache Research stack">
+              <li>Python</li><li>PyTorch</li><li>Transformers</li><li>Qwen2.5</li><li>MPS</li><li>Benchmarking</li>
+            </ul>
+            <p class="qv-dir-evidence">Experimental research measurement — The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/kv.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dharaksh2807-svg/iitB/blob/main/PHASE3_RESEARCH_REPORT.md" target="_blank" rel="noopener noreferrer">Research <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dharaksh2807-svg/iitB" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="projectmatch" data-qv-group="product">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">03</span>
+              <span class="qv-dir-status">LIVE DEMO</span>
+              <span class="qv-dir-featured">Featured</span>
+            </div>
+            <h4><a href="projects/projectmatch.html">ProjectMatch</a></h4>
+            <p class="qv-dir-meta">FULL STACK · COLLABORATION · Independent developer</p>
+            <p class="qv-dir-summary">Skills-based team matching and project collaboration.</p>
+            <ul class="qv-dir-tech" aria-label="ProjectMatch stack">
+              <li>Next.js</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Playwright</li>
+            </ul>
+            <p class="qv-dir-evidence">Repository-supported engineering — Schema scope is documented. Ranking quality and performance claims require separate evidence.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/projectmatch.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://projectmatch-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dharaksh2807-svg/projectmatch" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="metro" data-qv-group="prototype">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">04</span>
+              <span class="qv-dir-status">IN DEVELOPMENT</span>
+
+            </div>
+            <h4><a href="projects/metro.html">Metro Runner 3D</a></h4>
+            <p class="qv-dir-meta">REAL-TIME 3D · GAME DEVELOPMENT · Independent developer</p>
+            <p class="qv-dir-summary">An endless runner built from geometry, systems and timing.</p>
+            <ul class="qv-dir-tech" aria-label="Metro Runner 3D stack">
+              <li>Three.js</li><li>TypeScript</li><li>WebGL</li><li>Vite</li><li>Procedural generation</li><li>Physics</li>
+            </ul>
+            <p class="qv-dir-evidence">Metro Runner is in private development. No playable deployment or source repository is linked from this portfolio; visuals are original conceptual art.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/metro.html">Case study <span aria-hidden="true">↗</span></a>
+
+
+              <span class="qv-unlinked-note">Private development — no public demo or repository</span>
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="oodp" data-qv-group="product">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">05</span>
+              <span class="qv-dir-status">LIVE PRODUCT</span>
+
+            </div>
+            <h4><a href="projects/oodp.html">OODP Mastery</a></h4>
+            <p class="qv-dir-meta">EDTECH · C++ LEARNING · Independent creator &amp; developer</p>
+            <p class="qv-dir-summary">C++ learning through explanations, runtime models and executable examples.</p>
+            <ul class="qv-dir-tech" aria-label="OODP Mastery stack">
+              <li>C++</li><li>JavaScript</li><li>HTML / CSS</li><li>Compiler integration</li><li>Netlify</li>
+            </ul>
+            <p class="qv-dir-evidence">Owner-reported analytics — Owner-reported figures. Raw analytics exports are unavailable in this portfolio.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/oodp.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://oops-mastery.netlify.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dharaksh2807-svg/oops-mastery." target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="fairshift" data-qv-group="prototype">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">06</span>
+              <span class="qv-dir-status">HACKATHON PROTOTYPE</span>
+
+            </div>
+            <h4><a href="projects/fairshift.html">FairShift</a></h4>
+            <p class="qv-dir-meta">FULL STACK · HACKATHON · Independent developer</p>
+            <p class="qv-dir-summary">Making work hours, wages and disputes easier to understand.</p>
+            <ul class="qv-dir-tech" aria-label="FairShift stack">
+              <li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>RLS</li><li>SQL testing</li>
+            </ul>
+            <p class="qv-dir-evidence">Repository audit · prototype — Repository-reported run. Real Supabase preflight failed. Production readiness remains unverified.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/fairshift.html">Case study <span aria-hidden="true">↗</span></a>
+
+              <a href="https://github.com/dharaksh2807-svg/hackathon" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="regula" data-qv-group="research">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">07</span>
+              <span class="qv-dir-status">RESEARCH PROTOTYPE</span>
+
+            </div>
+            <h4><a href="projects/regula.html">RegulaStream</a></h4>
+            <p class="qv-dir-meta">STREAMING RAG / AI SYSTEMS · Independent project / see notes</p>
+            <p class="qv-dir-summary">Retrieval before the question ends.</p>
+            <ul class="qv-dir-tech" aria-label="RegulaStream stack">
+              <li>Python</li><li>FastAPI</li><li>React</li><li>WebSockets</li><li>BM25</li><li>Gemini</li><li>Docker</li>
+            </ul>
+            <p class="qv-dir-evidence">The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/regula.html">Case study <span aria-hidden="true">↗</span></a>
+
+              <a href="https://github.com/dharaksh2807-svg/samsung-prisma" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="revalue" data-qv-group="prototype">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">08</span>
+              <span class="qv-dir-status">INTERACTIVE PROTOTYPE</span>
+
+            </div>
+            <h4><a href="projects/revalue.html">ReValue</a></h4>
+            <p class="qv-dir-meta">CIRCULAR ECONOMY · Independent project / see notes</p>
+            <p class="qv-dir-summary">Making material recovery systems understandable.</p>
+            <ul class="qv-dir-tech" aria-label="ReValue stack">
+              <li>React</li><li>Vite</li><li>Leaflet</li><li>Recharts</li><li>QR codes</li>
+            </ul>
+            <p class="qv-dir-evidence">The backend, IoT infrastructure and trading settlement remain proposed. The public source link is currently unavailable.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/revalue.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://revalue-gray.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="postpro" data-qv-group="product">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">09</span>
+              <span class="qv-dir-status">DOCUMENTED DEPLOYMENT</span>
+
+            </div>
+            <h4><a href="projects/postpro.html">LinkedInPostPro</a></h4>
+            <p class="qv-dir-meta">GENERATIVE AI / SATIRE · Independent project / see notes</p>
+            <p class="qv-dir-summary">The internet has enough corporate buzzwords.</p>
+            <ul class="qv-dir-tech" aria-label="LinkedInPostPro stack">
+              <li>Next.js</li><li>React</li><li>Tailwind</li><li>OpenAI</li><li>Groq</li>
+            </ul>
+            <p class="qv-dir-evidence">Satire and prompt-engineering exploration; not an enterprise writing tool.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/postpro.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://linkedinpostpro.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dharaksh2807-svg/linkedinpost." target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="micchami" data-qv-group="product">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">10</span>
+              <span class="qv-dir-status">DOCUMENTED DEPLOYMENT</span>
+
+            </div>
+            <h4><a href="projects/micchami.html">Micchami Dukkadam</a></h4>
+            <p class="qv-dir-meta">INTERACTIVE STORYTELLING · Independent project / see notes</p>
+            <p class="qv-dir-summary">Personalized cultural storytelling for the browser.</p>
+            <ul class="qv-dir-tech" aria-label="Micchami Dukkadam stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>Canvas</li><li>Web Audio</li>
+            </ul>
+            <p class="qv-dir-evidence">Payment integration is documented in source; live payment processing has not been independently verified.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/micchami.html">Case study <span aria-hidden="true">↗</span></a>
+              <a href="https://micchami-dukkadam.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dharaksh2807-svg/Micchami-Dukkadam." target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="alarm" data-qv-group="prototype">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">11</span>
+              <span class="qv-dir-status">EARLY PROTOTYPE</span>
+
+            </div>
+            <h4><a href="projects/alarm.html">Nexus / AlarmCluster</a></h4>
+            <p class="qv-dir-meta">MOBILE / PRODUCTIVITY · Independent project / see notes</p>
+            <p class="qv-dir-summary">An alarm that expects you to wake up.</p>
+            <ul class="qv-dir-tech" aria-label="Nexus / AlarmCluster stack">
+              <li>React</li><li>Vite</li><li>Capacitor</li><li>Android</li><li>Gradle</li>
+            </ul>
+            <p class="qv-dir-evidence">Final project name, background alarm permissions and actual device reliability remain unconfirmed.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/alarm.html">Case study <span aria-hidden="true">↗</span></a>
+
+
+              <span class="qv-unlinked-note">Private development — no public demo or repository</span>
+            </div>
+          </article>
+          <article class="qv-dir-item" data-qv-project="toll" data-qv-group="prototype">
+            <div class="qv-dir-top">
+              <span class="qv-dir-num">16</span>
+              <span class="qv-dir-status">ACADEMIC PROJECT</span>
+
+            </div>
+            <h4><a href="projects/toll.html">Smart Toll Plaza</a></h4>
+            <p class="qv-dir-meta">PYTHON / DESKTOP · Independent project / see notes</p>
+            <p class="qv-dir-summary">A practical GUI experiment for vehicle toll workflows.</p>
+            <ul class="qv-dir-tech" aria-label="Smart Toll Plaza stack">
+              <li>Python</li><li>Tkinter</li><li>GUI</li>
+            </ul>
+            <p class="qv-dir-evidence">Functional completeness and database integration are not yet verified.</p>
+            <div class="qv-dir-links">
+              <a class="qv-dir-case" href="projects/toll.html">Case study <span aria-hidden="true">↗</span></a>
+
+              <a href="https://github.com/dharaksh2807-svg/Smart-Toll-Plaza" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article></div>
+        </div>
+      </details>
+
+      <details class="qv-disclosure" id="qvSectionSkills">
+        <summary>
+          <span class="qv-disclosure-heading">
+            <span class="qv-section-kicker">03 / TECHNICAL SKILLS</span>
+            <strong>Capabilities &amp; documented technologies</strong>
+          </span>
+          <span class="qv-disclosure-meta">5 areas</span>
+        </summary>
+        <div class="qv-disclosure-body">
+          <p class="qv-disclosure-note">Skills are grouped by discipline and linked directly to canonical project evidence without synthetic proficiency scores.</p>
+          <div class="qv-skills-grid">
+        <article class="qv-skill-group">
+          <h4>PRODUCT / FULL STACK</h4>
+          <p>Interfaces, authentication, APIs, data models and real product workflows.</p>
+          <ul class="qv-skill-tools" aria-label="PRODUCT / FULL STACK technologies">
+            <li>TypeScript</li><li>Next.js</li><li>React</li><li>PostgreSQL</li><li>Prisma</li><li>Supabase</li><li>Firebase</li><li>Vercel</li>
+          </ul>
+          <div class="qv-skill-evidence">
+            <span>Applied in</span>
+            <ul>
+              <li><a href="projects/srmedu.html">SRM Smart Study Hub</a></li><li><a href="projects/projectmatch.html">ProjectMatch</a></li><li><a href="projects/metro.html">Metro Runner 3D</a></li><li><a href="projects/fairshift.html">FairShift</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="qv-skill-group">
+          <h4>APPLIED AI / LLM SYSTEMS</h4>
+          <p>Multi-provider inference, retrieval, evaluation design and cache-efficiency experiments.</p>
+          <ul class="qv-skill-tools" aria-label="APPLIED AI / LLM SYSTEMS technologies">
+            <li>Python</li><li>PyTorch</li><li>Transformers</li><li>Gemini</li><li>Claude</li><li>OpenAI</li><li>RAG</li><li>BM25</li>
+          </ul>
+          <div class="qv-skill-evidence">
+            <span>Applied in</span>
+            <ul>
+              <li><a href="projects/srmedu.html">SRM Smart Study Hub</a></li><li><a href="projects/kv.html">KV-cache Research</a></li><li><a href="projects/projectmatch.html">ProjectMatch</a></li><li><a href="projects/regula.html">RegulaStream</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="qv-skill-group">
+          <h4>CREATIVE / REAL-TIME</h4>
+          <p>Real-time graphics, scene generation, input systems and deliberate interaction design.</p>
+          <ul class="qv-skill-tools" aria-label="CREATIVE / REAL-TIME technologies">
+            <li>Three.js</li><li>WebGL</li><li>Canvas</li><li>SVG</li><li>TypeScript</li><li>Web Audio</li><li>Vite</li>
+          </ul>
+          <div class="qv-skill-evidence">
+            <span>Applied in</span>
+            <ul>
+              <li><a href="projects/projectmatch.html">ProjectMatch</a></li><li><a href="projects/metro.html">Metro Runner 3D</a></li><li><a href="projects/fairshift.html">FairShift</a></li><li><a href="projects/revalue.html">ReValue</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="qv-skill-group">
+          <h4>RELIABILITY / TESTING</h4>
+          <p>Benchmark discipline, transactional logic, browser automation and transparent limitations.</p>
+          <ul class="qv-skill-tools" aria-label="RELIABILITY / TESTING technologies">
+            <li>Playwright</li><li>Vitest</li><li>SQL</li><li>RLS</li><li>Git</li><li>Docker</li><li>Profiling</li>
+          </ul>
+          <div class="qv-skill-evidence">
+            <span>Applied in</span>
+            <ul>
+              <li><a href="projects/projectmatch.html">ProjectMatch</a></li><li><a href="projects/fairshift.html">FairShift</a></li><li><a href="projects/regula.html">RegulaStream</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="qv-skill-group">
+          <h4>LANGUAGES &amp; DOCUMENTED PLATFORMS</h4>
+          <p>Languages and tooling documented across case studies, supporting builds and the résumé.</p>
+          <ul class="qv-skill-tools" aria-label="LANGUAGES &amp; DOCUMENTED PLATFORMS technologies">
+            <li>C</li><li>C++</li><li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>PWA</li><li>Google Drive API</li><li>Gemini / Claude</li><li>HTML / CSS</li><li>Qwen2.5</li><li>MPS</li><li>Benchmarking</li><li>Procedural generation</li><li>Physics</li><li>Compiler integration</li><li>Netlify</li><li>SQL testing</li><li>FastAPI</li><li>WebSockets</li><li>Leaflet</li><li>Recharts</li><li>QR codes</li><li>Tailwind</li><li>Groq</li><li>HTML</li><li>CSS</li><li>Capacitor</li><li>Android</li><li>Gradle</li><li>Tkinter</li><li>GUI</li>
+          </ul>
+          <div class="qv-skill-evidence">
+            <span>Applied in</span>
+            <ul>
+              <li><a href="projects/srmedu.html">SRM Smart Study Hub</a></li><li><a href="projects/kv.html">KV-cache Research</a></li><li><a href="projects/projectmatch.html">ProjectMatch</a></li><li><a href="projects/metro.html">Metro Runner 3D</a></li>
+            </ul>
+          </div>
+        </article></div>
+        </div>
+      </details>
+          <div class="qv-records-group" id="qvRecordsAnchor">
+            <h3 id="qvRecordsHeading" class="qv-records-heading" tabindex="-1">
+              <span class="qv-section-kicker">04 / VERIFIED RECORDS &amp; WRITING</span>
+              Credentials, hackathons &amp; research
+            </h3>
+
+      <details class="qv-disclosure" id="qvSectionCredentials">
+        <summary>
+          <span class="qv-disclosure-heading">
+            <span class="qv-section-kicker">CREDENTIALS</span>
+            <strong>Course &amp; training certificates</strong>
+          </span>
+          <span class="qv-disclosure-meta">3 records</span>
+        </summary>
+        <div class="qv-disclosure-body">
+          <div class="qv-records-list">
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>IBM / 01 · IBM SkillsBuild</span>
+              <span class="qv-record-status">Certificate PDF</span>
+            </div>
+            <h4>Build Your Own Chatbot</h4>
+            <p class="qv-record-detail">Issued to DHARAKSH KATARIA</p>
+            <p class="qv-record-date">30 June 2026</p>
+
+            <div class="qv-record-links">
+              <a href="assets/evidence/certificates/ibm-build-your-own-chatbot.pdf" target="_blank" rel="noopener noreferrer" aria-label="VIEW CERTIFICATE — Build Your Own Chatbot (PDF, opens in a new tab)">VIEW CERTIFICATE (PDF) <span aria-hidden="true">↗</span></a>
+
+
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>IBM / 02 · IBM SkillsBuild</span>
+              <span class="qv-record-status">Issuer verification</span>
+            </div>
+            <h4>AI Fundamentals: Language and Vision in AI</h4>
+
+            <p class="qv-record-date">June 2026</p>
+
+            <div class="qv-record-links">
+
+              <a href="https://www.credly.com/badges/b568356d-2141-4811-a827-b7df76824b75" target="_blank" rel="noopener noreferrer" aria-label="Open issuer verification — AI Fundamentals: Language and Vision in AI">Verify with issuer <span aria-hidden="true">↗</span></a>
+
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>ANT / 03 · Anthropic</span>
+              <span class="qv-record-status">Certificate PDF</span>
+            </div>
+            <h4>Claude Code 101</h4>
+            <p class="qv-record-detail">Issued to Dharaksh Kataria</p>
+            <p class="qv-record-date">Completion date not printed</p>
+
+            <div class="qv-record-links">
+              <a href="assets/evidence/certificates/anthropic-claude-code-101.pdf" target="_blank" rel="noopener noreferrer" aria-label="VIEW CERTIFICATE — Claude Code 101 (PDF, opens in a new tab)">VIEW CERTIFICATE (PDF) <span aria-hidden="true">↗</span></a>
+
+
+            </div>
+          </article></div>
+        </div>
+      </details>
+
+      <details class="qv-disclosure" id="qvSectionHackathons">
+        <summary>
+          <span class="qv-disclosure-heading">
+            <span class="qv-section-kicker">HACKATHONS &amp; CHALLENGES</span>
+            <strong>Participation, submissions &amp; prototypes</strong>
+          </span>
+          <span class="qv-disclosure-meta">4 records</span>
+        </summary>
+        <div class="qv-disclosure-body">
+          <p class="qv-disclosure-note">Participation records are documented with supplied certificates or repositories. Participation is never presented as winning unless verified by an official award record.</p>
+          <div class="qv-records-list">
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>ENTRY 01</span>
+              <span class="qv-record-status">Research submission · project repository</span>
+            </div>
+            <h4>IIT Bombay Techfest / Perceptron</h4>
+            <p class="qv-record-detail">Team AutonomOS · KV-cache compression research</p>
+
+            <p class="qv-record-note">Project and code submitted by Team AutonomOS.</p>
+            <div class="qv-record-links">
+              <a href="https://github.com/dharaksh2807-svg/iitB" target="_blank" rel="noopener noreferrer" aria-label="VIEW PROJECT REPOSITORY — IIT Bombay Techfest / Perceptron">VIEW PROJECT REPOSITORY <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>ENTRY 03</span>
+              <span class="qv-record-status">Certificate of participation</span>
+            </div>
+            <h4>PromptWars × SRM ACM Student Chapter</h4>
+            <p class="qv-record-detail">FairShift · workforce and wage transparency</p>
+            <p class="qv-record-date">27 October 2026 · DHARAKSH KATARIA</p>
+            <p class="qv-record-note">Certificate records participation and deployment of a functional AI prototype using Google Antigravity.</p>
+            <div class="qv-record-links">
+              <a href="assets/evidence/certificates/promptwars-srm-acm-participation-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="VIEW CERTIFICATE — PromptWars × SRM ACM Student Chapter (PDF, opens in a new tab)">VIEW CERTIFICATE (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>ENTRY 04</span>
+              <span class="qv-record-status">Certificate of participation</span>
+            </div>
+            <h4>PromptWars × F.A.S.T SRM</h4>
+            <p class="qv-record-detail">AI and software prototype development</p>
+            <p class="qv-record-date">25 August 2026 · DHARAKSH KATARIA</p>
+            <p class="qv-record-note">Certificate records participation in the one-day hackathon and deployment of a working AI prototype using Google Antigravity.</p>
+            <div class="qv-record-links">
+              <a href="assets/evidence/certificates/promptwars-fast-srm-participation-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="VIEW CERTIFICATE — PromptWars × F.A.S.T SRM (PDF, opens in a new tab)">VIEW CERTIFICATE (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>ENTRY 05</span>
+              <span class="qv-record-status">Certificate of participation</span>
+            </div>
+            <h4>Code Merge Hackathon v2.0 — AI for Impact</h4>
+            <p class="qv-record-detail">ReValue · sustainability track</p>
+            <p class="qv-record-date">9–11 September 2026 · Dharaksh Kataria</p>
+            <p class="qv-record-note">Issued by SRMIST, Department of Data Science and Business Systems. The participant line includes a handwritten “FINALIST” annotation.</p>
+            <div class="qv-record-links">
+              <a href="assets/evidence/certificates/code-merge-v2-ai-for-impact-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="VIEW CERTIFICATE — Code Merge Hackathon v2.0 — AI for Impact (PDF, opens in a new tab)">VIEW CERTIFICATE (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
+          </article></div>
+        </div>
+      </details>
+
+      <details class="qv-disclosure" id="qvSectionResearch">
+        <summary>
+          <span class="qv-disclosure-heading">
+            <span class="qv-section-kicker">RESEARCH &amp; WRITING</span>
+            <strong>Academic &amp; applied systems work</strong>
+          </span>
+          <span class="qv-disclosure-meta">3 records</span>
+        </summary>
+        <div class="qv-disclosure-body">
+          <p class="qv-disclosure-note">Academic and applied systems research. Not presented as peer-reviewed publication.</p>
+          <div class="qv-records-list">
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>RESEARCH / 01</span>
+              <span class="qv-record-status">Repository linked</span>
+            </div>
+            <h4>Observation-Guided KV-Cache Compression</h4>
+            <p class="qv-record-detail">IIT Bombay hackathon project · corrected inference benchmarks</p>
+            <div class="qv-record-links">
+              <a href="https://github.com/dharaksh2807-svg/iitB" target="_blank" rel="noopener noreferrer" aria-label="View research repository — Observation-Guided KV-Cache Compression">View research repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>RESEARCH / 02</span>
+              <span class="qv-record-status">Academic work</span>
+            </div>
+            <h4>Systems Thinking in Engineering</h4>
+            <p class="qv-record-detail">Co-authored academic research poster · 2026</p>
+            <div class="qv-record-links">
+              <span class="qv-unlinked-note">Academic work · no public link</span>
+            </div>
+          </article>
+          <article class="qv-record-card">
+            <div class="qv-record-meta">
+              <span>RESEARCH / 03</span>
+              <span class="qv-record-status">Academic work</span>
+            </div>
+            <h4>Ontology-Based Electric Car Conceptual Model</h4>
+            <p class="qv-record-detail">Academic ontology and system design report · 2026</p>
+            <div class="qv-record-links">
+              <span class="qv-unlinked-note">Academic work · no public link</span>
+            </div>
+          </article></div>
+        </div>
+      </details>
+          </div>
+
+      <details class="qv-disclosure" id="qvSectionBackground">
+        <summary>
+          <span class="qv-disclosure-heading">
+            <span class="qv-section-kicker">05 / BACKGROUND</span>
+            <strong>Education &amp; documented experience</strong>
+          </span>
+          <span class="qv-disclosure-meta">B.Tech CSE · SRMIST</span>
+        </summary>
+        <div class="qv-disclosure-body">
+          <div class="qv-background-grid">
+        <article class="qv-bg-card">
+          <div class="qv-record-meta">
+            <span>EDUCATION</span>
+            <span>2025 — 2029</span>
+          </div>
+          <h4>B.Tech in Computer Science &amp; Engineering</h4>
+          <p class="qv-record-detail">SRM Institute of Science and Technology, Kattankulathur (SRMIST) · Specialization: Software Engineering · Chennai, India</p>
+          <p class="qv-record-note">Undergraduate engineering studies alongside independent product builds, applied AI experiments and team hackathons.</p>
+        </article>
+          <article class="qv-bg-card">
+            <div class="qv-record-meta">
+              <span>DOCUMENTED EXPERIENCE</span>
+              <span>May 2026 — Present</span>
+            </div>
+            <h4>Independent Software &amp; EdTech Builder</h4>
+            <p class="qv-record-detail">Independent platforms · Chennai, India</p>
+            <p class="qv-record-note">Designed, shipped and maintained student-facing web platforms (SRM Smart Study Hub, OODP Mastery) alongside full-stack collaboration and real-time 3D projects.</p>
+
+          </article>
+          <article class="qv-bg-card">
+            <div class="qv-record-meta">
+              <span>DOCUMENTED EXPERIENCE</span>
+              <span>Oct — Nov 2026</span>
+            </div>
+            <h4>Applied AI Research Contributor · Team AutonomOS</h4>
+            <p class="qv-record-detail">IIT Bombay Techfest / Perceptron · KV-Cache Compression</p>
+            <p class="qv-record-note">Implemented and benchmarked observation-guided KV-cache retention on Qwen2.5-1.5B with strict decode-budget enforcement, baseline comparisons and documented limitations.</p>
+            <div class="qv-record-links"><a href="projects/kv.html">KV-cache Research case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="qv-bg-card">
+            <div class="qv-record-meta">
+              <span>DOCUMENTED EXPERIENCE</span>
+              <span>Aug — Oct 2026</span>
+            </div>
+            <h4>Hackathon Prototype Builder</h4>
+            <p class="qv-record-detail">PromptWars (SRM ACM &amp; F.A.S.T SRM) · Code Merge Hackathon v2.0</p>
+            <p class="qv-record-note">Built and deployed working AI and full-stack software prototypes including FairShift (PostgreSQL RLS &amp; integer-paise wage logic) and ReValue.</p>
+            <div class="qv-record-links"><a href="#qvSectionHackathons">Participation records <span aria-hidden="true">↗</span></a></div>
+          </article></div>
+        </div>
+      </details>
+        </section>
+
+        <footer class="qv-profiles-footer" id="quickViewProfiles" aria-labelledby="qvProfilesTitle">
+          <div class="qv-section-head">
+            <p class="qv-section-kicker">06 / CODING &amp; PROFESSIONAL PROFILES</p>
+            <h3 id="qvProfilesTitle">External &amp; evaluation links</h3>
+          </div>
+          <div class="qv-profiles-grid">
+
+        <a class="qv-profile-item" href="https://github.com/dharaksh2807-svg" target="_blank" rel="noopener noreferrer">
+          <strong>GitHub <span aria-hidden="true">↗</span></strong>
+          <span>github.com/dharaksh2807-svg</span>
+        </a>
+        <a class="qv-profile-item" href="https://www.linkedin.com/in/dharaksh-kataria-a24353305/" target="_blank" rel="noopener noreferrer">
+          <strong>LinkedIn <span aria-hidden="true">↗</span></strong>
+          <span>linkedin.com/in/dharaksh-kataria-a24353305</span>
+        </a>
+        <a class="qv-profile-item" href="https://leetcode.com/u/p7m2YOu0HE/" target="_blank" rel="noopener noreferrer">
+          <strong>LeetCode <span aria-hidden="true">↗</span></strong>
+          <span>leetcode.com/u/p7m2YOu0HE</span>
+        </a>
+        <a class="qv-profile-item" href="https://www.hackerrank.com/profile/dharaksh2807" target="_blank" rel="noopener noreferrer">
+          <strong>HackerRank <span aria-hidden="true">↗</span></strong>
+          <span>hackerrank.com/profile/dharaksh2807</span>
+        </a>
+        <a class="qv-profile-item" href="profile.html">
+          <strong>Engineering profile <span aria-hidden="true">↗</span></strong>
+          <span>Static printable brief (profile.html)</span>
+        </a>
+        <a class="qv-profile-item" href="mailto:dharaksh2807@gmail.com?subject=Project%20inquiry">
+          <strong>Email <span aria-hidden="true">↗</span></strong>
+          <span>dharaksh2807@gmail.com</span>
+        </a>
+        <a class="qv-profile-item" href="assets/Dharaksh_Kataria_Resume.pdf" download target="_blank" rel="noopener noreferrer">
+          <strong>Résumé PDF <span aria-hidden="true">↗</span></strong>
+          <span>Download approved curriculum vitae</span>
+        </a>
+          </div>
+        </footer>
+      </div>
+<!-- GENERATED QUICK_VIEW END --></div>
     </div>
   </dialog>
 

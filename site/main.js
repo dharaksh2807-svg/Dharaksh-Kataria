@@ -235,7 +235,7 @@
   const paletteItems = [
     ...projects.map((p) => ({ label: p.title, description: p.categories.join(' / '), run: () => openCase(p) })),
     ...data.archive.map((a)=>({label:a.name,description:a.kind,run:()=>openCase(a)})),
-    {label:'Recruiter Quick View',description:'PROFILE, SELECTED ENGINEERING AND RÉSUMÉ',run:()=>openQuickView()},
+    {label:'Quick View',description:'RECRUITER QUICK VIEW · PROFILE, ALL PROJECTS, SKILLS, RECORDS & RÉSUMÉ',run:()=>openQuickView()},
     {label:'All projects',description:'JUMP TO SELECTED WORK',run:()=>$('#work').scrollIntoView()},
     {label:'Technical approach',description:'JUMP TO CAPABILITIES',run:()=>$('#lab').scrollIntoView()},
     {label:'Project archive',description:'JUMP TO MORE WORK',run:()=>$('#archive').scrollIntoView()},
@@ -295,11 +295,14 @@
     if(event.key==='Enter'){event.preventDefault();activatePalette(selected)}
   });
   function focusTrap(event, element) {
-    const focusables = $$('a[href],button:not([disabled]),input:not([disabled]),[tabindex="0"]',element)
-      .filter(node=>node.tabIndex>=0 && node.getClientRects().length);
+    const focusables = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),summary,[tabindex]:not([tabindex="-1"])',element)
+      .filter(node=>node.tabIndex>=0 && !node.closest('[hidden],[inert]') && node.getClientRects().length);
     if(!focusables.length) return;
     const first = focusables[0], last = focusables[focusables.length-1];
-    if(event.shiftKey && document.activeElement===first){
+    if(!element.contains(document.activeElement)){
+      event.preventDefault();
+      first.focus();
+    }else if(event.shiftKey && document.activeElement===first){
       event.preventDefault();
       last.focus();
     }else if(!event.shiftKey && document.activeElement===last){
@@ -346,38 +349,87 @@
 
   // Native modal semantics keep all background controls out of the focus order.
   const quickView = $('#quickView');
+  const quickViewScroll = $('.quick-view-scroll', quickView);
   const quickViewTriggers = $$('[data-quick-view]');
+  const recordsShortcut = $('#recognitionRecordsShortcut');
   let quickViewReturnFocus = null;
   let quickViewOverflow = '';
-  const quickViewStories = data.recruiterStories;
-  $('#quickViewProjects').innerHTML = quickViewStories.map(story => {
-    const project = projects.find(project => project.id === story.id);
-    const title = story.title || project.title;
-    return `
-      <article class="quick-view-project">
-        <div class="quick-view-project-meta">${escape(project.categories.join(' / '))}<span>${escape(project.status)}</span></div>
-        <h4><a href="${escape(detailUrl(project))}">${escape(title)}</a></h4>
-        <p class="quick-view-role">${escape(project.role)}</p>
-        <p>${escape(story.value)}</p>
-        <ul class="quick-view-tech" aria-label="${escape(title)} technologies">
-          ${project.technologies.slice(0, 4).map(technology => `<li>${escape(technology)}</li>`).join('')}
-        </ul>
-        ${impactSnapshot(project, true)}
-        <a class="quick-view-case" href="${escape(detailUrl(project))}#cp-chapter-cp-results" aria-label="Read case study — ${escape(title)}">Read case study</a>
-      </article>`;
-  }).join('');
-  // Keep the same destinations as the existing about/contact actions.
-  for (const source of $$('.about-actions a')) {
-    const link = source.cloneNode(true);
-    link.removeAttribute('class');
-    $('#quickViewLinks').append(link);
+
+  function collectQuickViewLinks() {
+    const emailSource = $('.email-link');
+    const aboutLinks = $$('.about-actions a').map(node => ({
+      href: node.getAttribute('href'),
+      label: node.textContent.replace(/\s+/g, ' ').trim()
+    }));
+    const socialLinks = $$('.footer-social a').map(node => ({
+      href: node.getAttribute('href'),
+      label: node.textContent.replace(/\s+/g, ' ').trim()
+    }));
+    const resumeHref = aboutLinks.find(link => /\.pdf(?:$|\?)/i.test(link.href || ''))?.href || 'assets/Dharaksh_Kataria_Resume.pdf';
+    return {
+      aboutLinks,
+      socialLinks,
+      resumeHref,
+      emailHref: emailSource?.getAttribute('href') || 'mailto:dharaksh2807@gmail.com?subject=Project%20inquiry',
+      emailLabel: emailSource?.childNodes[0]?.textContent?.trim() || 'dharaksh2807@gmail.com'
+    };
   }
-  const emailSource = $('.email-link');
-  $('#quickViewEmail').href = emailSource.getAttribute('href');
-  $('#quickViewEmail').textContent = emailSource.childNodes[0].textContent.trim();
+
+  try {
+    if (quickViewScroll && window.PORTFOLIO_QUICK_VIEW?.renderQuickViewBody) {
+      quickViewScroll.innerHTML = window.PORTFOLIO_QUICK_VIEW.renderQuickViewBody(
+        data,
+        window.PORTFOLIO_RENDER,
+        collectQuickViewLinks()
+      );
+    }
+    if (quickViewScroll) {
+      quickViewScroll.addEventListener('click', event => {
+        const filterBtn = event.target.closest('[data-qv-filter]');
+        if (filterBtn) {
+          const filter = filterBtn.dataset.qvFilter;
+          const items = $$('#qvDirectoryList .qv-dir-item', quickViewScroll);
+          let shown = 0;
+          items.forEach(item => {
+            const match = filter === 'all' || item.dataset.qvGroup === filter;
+            item.hidden = !match;
+            if (match) shown++;
+          });
+          $$('[data-qv-filter]', quickViewScroll).forEach(btn => {
+            const active = btn === filterBtn;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+          const countEl = $('#qvDirCount', quickViewScroll);
+          if (countEl) countEl.textContent = `Showing ${shown} of ${items.length} documented records`;
+          return;
+        }
+        const jump = event.target.closest('a[href^="#qvSection"]');
+        if (jump) {
+          const target = $(jump.getAttribute('href'), quickViewScroll);
+          if (target instanceof HTMLDetailsElement) {
+            event.preventDefault();
+            target.open = true;
+            target.scrollIntoView({
+              block: 'start',
+              behavior: reduceMotion || window.portfolioMotion?.disabled ? 'instant' : 'smooth'
+            });
+            $('summary', target)?.focus({ preventScroll: true });
+          }
+        }
+      });
+    }
+    if (recordsShortcut) recordsShortcut.hidden = false;
+  } catch {
+    document.documentElement.classList.add('content-fallback');
+  }
 
   function openQuickView(event) {
-    if (quickView.open) return;
+    if (quickView?.open) return;
+    if (typeof quickView?.showModal !== 'function') {
+      location.href = 'profile.html';
+      return;
+    }
     if (openUI === 'case') closeCase();
     if (openUI === 'palette') closePalette();
     const trigger = event?.currentTarget || document.activeElement;
@@ -390,10 +442,33 @@
     openUI = 'quick-view';
     document.documentElement.classList.add('quick-view-active');
     document.dispatchEvent(new CustomEvent('portfolio:quick-view', {detail:{open:true}}));
-    quickView.showModal();
-    $('.quick-view-scroll').scrollTop = 0;
+    try {
+      quickView.showModal();
+    } catch {
+      document.documentElement.classList.remove('quick-view-active');
+      document.body.style.overflow = quickViewOverflow;
+      openUI = null;
+      location.href = 'profile.html';
+      return;
+    }
     quickViewTriggers.forEach(button => button.setAttribute('aria-expanded', 'true'));
-    $('#quickViewClose').focus({preventScroll:true});
+    if (trigger?.dataset?.quickViewTarget === 'records') {
+      ['qvSectionCredentials', 'qvSectionHackathons', 'qvSectionResearch'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.open = true;
+      });
+      const recordsHeading = $('#qvRecordsHeading');
+      if (recordsHeading) {
+        recordsHeading.scrollIntoView({ block: 'start', behavior: 'instant' });
+        recordsHeading.focus({ preventScroll: true });
+      } else {
+        $('#quickViewClose').focus({ preventScroll: true });
+      }
+    } else {
+      $$('.qv-disclosure', quickViewScroll).forEach(el => { el.open = false; });
+      if (quickViewScroll) quickViewScroll.scrollTop = 0;
+      $('#quickViewClose').focus({preventScroll:true});
+    }
   }
   function closeQuickView() {
     if (!quickView.open) return;
