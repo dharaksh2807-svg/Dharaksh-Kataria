@@ -186,6 +186,7 @@ useGL=initGL();
 uploadGeometry();
 
 const markers=[];
+const markerSizes=[];
 const sectorEls=[...document.querySelectorAll('.world-sector')];
 let ignoreMarkerClick=false;
 sectors.forEach((sector,index)=>{
@@ -200,7 +201,14 @@ sectors.forEach((sector,index)=>{
   button.addEventListener('blur',()=>requestFrame());
   $('#worldLabels').append(button);
   markers.push(button);
+  markerSizes.push({w:120,h:44});
 });
+function measureMarkers(){
+  markers.forEach((marker,index)=>{
+    if(marker.offsetWidth>0)markerSizes[index]={w:marker.offsetWidth,h:marker.offsetHeight};
+  });
+}
+document.fonts?.ready?.then(measureMarkers);
 let audio;
 function updateSound() {
   $('#worldSound').setAttribute('aria-pressed',String(opts.audio));
@@ -317,12 +325,16 @@ function positionMarkers(matrix) {
     const position=project([sector.pos[0],4.45,sector.pos[2]],matrix,w,h), marker=markers[index];
     if(!marker)return;
     const keyboardFocused=marker===document.activeElement;
-    marker.hidden=!position?.visible && !keyboardFocused;
+    const shouldHide=!position?.visible && !keyboardFocused;
+    if(marker.hidden!==shouldHide)marker.hidden=shouldHide;
     if(position && (position.visible || keyboardFocused)){
-      const halfW=Math.min(w*.42,(marker.offsetWidth||120)/2+8);
-      const markerH=(marker.offsetHeight||44)+12;
-      marker.style.left=clamp(position.x,halfW,Math.max(halfW,w-halfW))+'px';
-      marker.style.top=clamp(position.y,markerH,Math.max(markerH,h-16))+'px';
+      const size=markerSizes[index]||{w:120,h:44};
+      const halfW=Math.min(w*.42,size.w/2+8);
+      const markerH=size.h+12;
+      const mx=Math.round(clamp(position.x,halfW,Math.max(halfW,w-halfW))*2)/2;
+      const my=Math.round(clamp(position.y,markerH,Math.max(markerH,h-16))*2)/2;
+      if(marker._mx!==mx){marker._mx=mx;marker.style.setProperty('--mx',mx+'px');}
+      if(marker._my!==my){marker._my=my;marker.style.setProperty('--my',my+'px');}
     }
   });
 }
@@ -334,6 +346,7 @@ function resize() {
     surface.width=Math.floor(w*dpr);surface.height=Math.floor(h*dpr);
   }
   if(useGL)gl.viewport(0,0,canvas.width,canvas.height);
+  measureMarkers();
   scrollDirty=true;
   if(w&&h&&(useGL||ctx))positionMarkers(getMatrix(w,h));
   requestFrame();

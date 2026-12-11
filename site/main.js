@@ -511,6 +511,14 @@
   const header=$('#siteHeader'),indicator=$('#scrollIndicator');let ticking=false;
   function renderScroll(){const scroll=Math.max(0,window.scrollY),total=Math.max(1,document.documentElement.scrollHeight-innerHeight);if(indicator)indicator.style.width=`${Math.min(100,scroll/total*100)}%`;header.classList.toggle('scrolled',scroll>40);ticking=false}
   window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(renderScroll);ticking=true}},{passive:true});renderScroll();
+  if('IntersectionObserver' in window){
+    const sectionObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries)entry.target.classList.toggle('perf-offscreen',!entry.isIntersecting);
+    },{threshold:0,rootMargin:'250px 0px'});
+    ['#work','#journey','#dimensions','#motion-lab','#capabilities','#recognition','#about','#lab'].forEach(sel=>{
+      const sec=$(sel);if(sec)sectionObserver.observe(sec);
+    });
+  }
   function updateIST(){const clock=$('#liveTime');if(!clock)return;try{clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' IST'}catch{clock.textContent='INDIA / IST'}}
   updateIST();setInterval(updateIST,60000);
   $('#year').textContent=new Date().getFullYear();

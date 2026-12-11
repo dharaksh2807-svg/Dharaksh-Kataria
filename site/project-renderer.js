@@ -80,7 +80,7 @@
     const linkHtml = live ? `<a class="project-direct project-live" href="${escape(live)}" target="_blank" rel="noopener noreferrer" aria-label="${p.category === 'research' ? 'RESEARCH' : 'LIVE WEBSITE'} — ${escape(p.title)}">${p.category === 'research' ? 'RESEARCH' : 'LIVE WEBSITE'} <span>↗</span></a>` : '';
     const sourceHtml = source && !same ? `<a class="project-direct project-source" href="${escape(source)}" target="_blank" rel="noopener noreferrer" aria-label="GITHUB — ${escape(p.title)} source code">GITHUB <span>↗</span></a>` : '';
     const preview = p.preview;
-    const visual = preview ? `<img class="project-screenshot" src="${escape(preview.src)}" alt="${escape(preview.alt)}" width="${preview.width}" height="${preview.height}" loading="${p.id === 'srmedu' ? 'eager' : 'lazy'}" decoding="async">` : artFor(p.theme);
+    const visual = preview ? `<img class="project-screenshot" src="${escape(preview.src)}" alt="${escape(preview.alt)}" width="${preview.width}" height="${preview.height}" loading="lazy" decoding="async">` : artFor(p.theme);
     const visualLabel = preview ? preview.label : p.id === 'metro' ? 'ORIGINAL CONCEPT ART · IN DEVELOPMENT' : 'ORIGINAL SYSTEM VISUAL';
     return `
       ${p.size === 'wide' ? `<header class="project-editorial-heading"><div class="project-num">FEATURED BUILD <span>${escape(p.status)} · ${escape(p.year)}</span></div><h3 class="project-title">${escape(p.title)}</h3><p>${escape(p.lead)}</p></header>` : ''}

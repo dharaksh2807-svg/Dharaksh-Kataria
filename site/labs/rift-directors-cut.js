@@ -53,7 +53,13 @@
   const smooth = v => { const x=clamp(v); return x*x*(3-2*x); };
   const range = (v,a,b) => smooth((v-a)/(b-a));
   const pulse = (v,a,b,c) => range(v,a,b)*(1-range(v,b,c));
-  const css = (key,val) => html.style.setProperty(key, String(val));
+  const cssCache = Object.create(null);
+  const css = (key,val) => {
+    const next = String(val);
+    if (cssCache[key] === next) return;
+    cssCache[key] = next;
+    html.style.setProperty(key, next);
+  };
   const deg = Math.PI / 180;
   const finale = {cameraEnd:.86, openingEnd:.90, pulseStart:.90, pulsePeak:.925, pulseEnd:.985, revealStart:.92, revealEnd:.985};
   const exitEnergy = p => pulse(p,finale.pulseStart,finale.pulsePeak,finale.pulseEnd);
@@ -150,7 +156,7 @@
     const outer=octagon(THREE,2.1,2.47,.38);
     outer.holes.push(cinematicOpening ? octagon(THREE,1.87,2.24,.30,true) : octagon(THREE,1.77,2.14,.29,true));
     const geometry=new THREE.ExtrudeGeometry(outer,{
-      depth:cinematicOpening?.25:.19,steps:1,bevelEnabled:true,bevelSize:cinematicOpening?.036:.045,bevelThickness:cinematicOpening?.055:.047,bevelSegments:3,curveSegments:1
+      depth:cinematicOpening?.25:.19,steps:1,bevelEnabled:true,bevelSize:cinematicOpening?.036:.045,bevelThickness:cinematicOpening?.055:.047,bevelSegments:2,curveSegments:1
     });
     geometry.translate(0,0,cinematicOpening?-.125:-.095);
     geometries.push(geometry);
@@ -159,19 +165,19 @@
 
   function studioEnvironment(THREE){
     const texCanvas=document.createElement('canvas');
-    texCanvas.width=1024;texCanvas.height=512;
+    texCanvas.width=512;texCanvas.height=256;
     const ctx=texCanvas.getContext('2d');
-    const g=ctx.createLinearGradient(0,0,0,512);
+    const g=ctx.createLinearGradient(0,0,0,256);
     g.addColorStop(0,'#191b1c');g.addColorStop(.36,'#66574c');
     g.addColorStop(.55,cinematicOpening?'#413b36':'#a58b6e');g.addColorStop(.72,'#282d2a');g.addColorStop(1,'#101414');
-    ctx.fillStyle=g;ctx.fillRect(0,0,1024,512);
+    ctx.fillStyle=g;ctx.fillRect(0,0,512,256);
     // Luminous studio strips are reflected by PBR metal rather than rendered as arbitrary glow.
     const panels=[
-      [72,92,62,330,'rgba(255,247,222,.95)'],
-      [180,60,125,250,'rgba(255,237,204,.8)'],
-      [475,114,38,305,'rgba(250,202,154,.96)'],
-      [650,90,168,200,'rgba(255,246,224,.87)'],
-      [875,148,52,285,'rgba(255,208,170,.94)']
+      [36,46,31,165,'rgba(255,247,222,.95)'],
+      [90,30,62,125,'rgba(255,237,204,.8)'],
+      [237,57,19,152,'rgba(250,202,154,.96)'],
+      [325,45,84,100,'rgba(255,246,224,.87)'],
+      [437,74,26,142,'rgba(255,208,170,.94)']
     ];
     for(const [x,y,w,h,color] of panels){
       const grad=ctx.createLinearGradient(x,0,x+w,0);
@@ -192,16 +198,13 @@
 
   function buildScene(THREE){
     renderer=new THREE.WebGLRenderer({
-      canvas,alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false
+      canvas,alpha:true,antialias:(devicePixelRatio||1)<1.5,powerPreference:'high-performance',preserveDrawingBuffer:false
     });
     renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure=cinematicOpening?1.01:1.13;
     renderer.setClearColor(0x000000,0);
-    // Deliberately budget real shadow maps to desktop-quality renderers only.
-    const shadowQuality=innerWidth>=960 && params.get('quality')!=='low' && !adaptiveLow;
-    renderer.shadowMap.enabled=shadowQuality;
-    if(shadowQuality)renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled=false;
     scene=new THREE.Scene();
     scene.fog=new THREE.FogExp2(0x100e0c,.032);
     camera=new THREE.PerspectiveCamera(42,1,.07,100);
@@ -211,15 +214,15 @@
     scene.environment=studioEnvironment(THREE);
     scene.environmentIntensity=cinematicOpening?1.38:1.2;
 
-    const bronze=new THREE.MeshPhysicalMaterial({
+    const bronze=new THREE.MeshStandardMaterial({
       color:cinematicOpening?0x815039:0xa97650,metalness:.94,roughness:cinematicOpening?.17:.23,
-      clearcoat:.25,clearcoatRoughness:.2,envMapIntensity:cinematicOpening?2.0:1.7
+      envMapIntensity:cinematicOpening?2.0:1.7
     });
-    const silver=new THREE.MeshPhysicalMaterial({
+    const silver=new THREE.MeshStandardMaterial({
       color:cinematicOpening?0xb6a28b:0xd8c4ae,metalness:.92,roughness:cinematicOpening?.20:.29,
-      clearcoat:.18,clearcoatRoughness:.19,envMapIntensity:cinematicOpening?1.85:1.5
+      envMapIntensity:cinematicOpening?1.85:1.5
     });
-    const dark=new THREE.MeshPhysicalMaterial({
+    const dark=new THREE.MeshStandardMaterial({
       color:cinematicOpening?0x25211f:0x282522,metalness:.87,roughness:cinematicOpening?.26:.34,envMapIntensity:cinematicOpening?1.35:1.15
     });
     const edgeMaterial=new THREE.LineBasicMaterial({
@@ -247,8 +250,6 @@
       const frontMat=i===0?(cinematicOpening?dark.clone():original.clone()):original;
       if(i===0){frontMat.transparent=true;materials.push(frontMat);}
       const frame=new THREE.Mesh(frameGeometry,[frontMat,cinematicOpening?(i%3===0?silver:bronze):dark]);
-      frame.castShadow=shadowQuality;
-      frame.receiveShadow=shadowQuality;
       layer.add(frame);
       if(i<7){
         const edges=new THREE.LineSegments(edgeGeometry,edgeMaterial);
@@ -288,17 +289,17 @@
     // The word also exists inside real scene depth, so the camera can pass its plane.
     // The HTML ghost version is an art-direction layer; this plane is depth-tested geometry.
     const wordCanvas=document.createElement('canvas');
-    wordCanvas.width=2048;wordCanvas.height=256;
+    wordCanvas.width=1024;wordCanvas.height=128;
     const wordCtx=wordCanvas.getContext('2d');
-    wordCtx.clearRect(0,0,2048,256);
+    wordCtx.clearRect(0,0,1024,128);
     wordCtx.textAlign='center';wordCtx.textBaseline='middle';
-    wordCtx.font='700 210px Arial, sans-serif';
-    wordCtx.strokeStyle='rgba(255,235,204,.68)';wordCtx.lineWidth=3;
-    wordCtx.shadowColor='rgba(234,147,84,.55)';wordCtx.shadowBlur=23;
-    wordCtx.strokeText('SUBSTANCE',1024,136,1990);
+    wordCtx.font='700 105px Arial, sans-serif';
+    wordCtx.strokeStyle='rgba(255,235,204,.68)';wordCtx.lineWidth=1.5;
+    wordCtx.shadowColor='rgba(234,147,84,.55)';wordCtx.shadowBlur=12;
+    wordCtx.strokeText('SUBSTANCE',512,68,995);
     wordCtx.shadowBlur=0;
     wordCtx.fillStyle='rgba(245,201,163,.30)';
-    wordCtx.fillText('SUBSTANCE',1024,136,1990);
+    wordCtx.fillText('SUBSTANCE',512,68,995);
     const wordTexture=new THREE.CanvasTexture(wordCanvas);
     wordTexture.colorSpace=THREE.SRGBColorSpace;textures.push(wordTexture);
     const wordMat=new THREE.MeshBasicMaterial({map:wordTexture,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
@@ -355,14 +356,6 @@
     lights.ambient=new THREE.AmbientLight(0xb3ad9f,.25);scene.add(lights.ambient);
     lights.key=new THREE.DirectionalLight(0xffe1ba,3.4);
     lights.key.position.set(3.5,7,8);
-    if(shadowQuality){
-      lights.key.castShadow=true;
-      lights.key.shadow.mapSize.set(1024,1024);
-      Object.assign(lights.key.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:.8,far:37});
-      lights.key.shadow.camera.updateProjectionMatrix();
-      lights.key.shadow.normalBias=.025;
-      lights.key.shadow.bias=-.0001;
-    }
     scene.add(lights.key);
     lights.rim=new THREE.DirectionalLight(0xbcc8ce,2.4);
     lights.rim.position.set(-5,-1,5);scene.add(lights.rim);
@@ -606,42 +599,39 @@
     const width=Math.max(1,Math.round(rect.width));
     const height=Math.max(1,Math.round(rect.height));
     const low=params.get('quality')==='low'||adaptiveLow;
-    const maxDpr=low?1:innerWidth<700?1.25:1.5;
-    const pixels=Math.min(devicePixelRatio||1,maxDpr,Math.sqrt(2500000/(width*height)));
+    const maxDpr=low?0.8:innerWidth<700?1.2:1.35;
+    const pixels=Math.min(devicePixelRatio||1,maxDpr,Math.sqrt((low?1100000:1700000)/(width*height)));
     renderer.setPixelRatio(Math.max(.65,pixels));
     renderer.setSize(width,height,false);
     camera.aspect=width/height;
     camera.fov=innerWidth<700?51:42;
     camera.updateProjectionMatrix();
-    const useShadows=innerWidth>=960 && params.get('quality')!=='low' && !adaptiveLow;
-    if(renderer.shadowMap.enabled!==useShadows){
-      renderer.shadowMap.enabled=useShadows;
-      if(lights.key)lights.key.castShadow=useShadows;
-      for(const ring of rings){
-        ring.frame.castShadow=useShadows;
-        ring.frame.receiveShadow=useShadows;
-      }
-      renderer.shadowMap.needsUpdate=true;
-    }
     // Bring the portal up and nearer the center on mobile to keep text clear.
     if(portal)portal.position.y=innerWidth<700?1.9:0.03;
     if(portal)portal.scale.setScalar(innerWidth<700?.48:1);
   }
 
+  let lastRenderAt=0, skippedIdle=false;
   function frame(now){
     raf=0;
     if(quickViewSuspendedAt !== null || disposed||document.hidden||!inView||(integrated&&window.__portfolioOpening?.ready))return;
-    const interval=lastFrame?now-lastFrame:0;
-    const dt=lastFrame?Math.min(60,interval):16;
+    const resting=integrated&&!paused&&!reduced&&!compactViewport.matches&&progress===0&&releaseStarted===null&&releaseFloor===0&&Math.abs(pointerX-targetX)<.002&&Math.abs(pointerY-targetY)<.002;
+    if(resting&&renderedFrames>2&&lastRenderAt&&now-lastRenderAt<42){
+      skippedIdle=true;
+      schedule();
+      return;
+    }
+    const interval=lastFrame&&!skippedIdle?now-lastFrame:0;
+    const dt=lastFrame?Math.min(60,now-lastFrame):16;
+    skippedIdle=false;
     if(interval>0){
       frameIntervals.push(interval);if(frameIntervals.length>180)frameIntervals.shift();
-      // A low-cost RAF timing heuristic, not a GPU benchmark. Degrade only
-      // after sustained delivery delays, and never oscillate quality.
-      if(!paused&&!reduced&&webglReady&&!adaptiveLow&&elapsed>2000){
+      // Adapt resolution cleanly when sustained slow frame delivery is observed.
+      if(!paused&&!reduced&&webglReady&&!adaptiveLow&&renderedFrames>4){
         measuredFrameCount++;
-        if(interval>29)slowFrameCount++;
-        if(measuredFrameCount>=120){
-          if(slowFrameCount>=48){
+        if(interval>34)slowFrameCount++;
+        if(measuredFrameCount>=16){
+          if(slowFrameCount>=8){
             adaptiveLow=true;
             resize();
             if(readout)readout.textContent='LIVE 3D / ADAPTIVE QUALITY';
@@ -651,6 +641,7 @@
       }
     }
     lastFrame=now;
+    lastRenderAt=now;
     if(!paused&&!reduced)elapsed+=dt;
     pointerX+=(targetX-pointerX)*.075;
     pointerY+=(targetY-pointerY)*.075;
@@ -687,6 +678,7 @@
   function onScroll(){
     if (quickViewSuspendedAt !== null) return;
     if(integrated&&window.__portfolioOpening?.ready)return;
+    lastRenderAt=0;
     const previous = progress;
     readProgress();
     if (integrated && !paused && !reduced && !compactViewport.matches) {
@@ -709,6 +701,7 @@
   function onResize(){if(quickViewSuspendedAt !== null)return;if(integrated&&window.__portfolioOpening?.ready)return;readProgress();resize();if(!reduced&&!paused)updateText(integrated&&compactViewport.matches?0:integrated?releaseProgress(performance.now()):progress,1);schedule();}
   function onPointer(e){
     if(quickViewSuspendedAt !== null || paused||reduced||e.pointerType==='touch')return;
+    lastRenderAt=0;
     targetX=clamp(e.clientX/innerWidth*2-1,-1,1);
     targetY=clamp(e.clientY/innerHeight*2-1,-1,1);
   }
