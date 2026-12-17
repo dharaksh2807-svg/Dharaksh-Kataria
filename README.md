@@ -4,7 +4,7 @@
 
 This repository contains my portfolio: a responsive collection of project case studies, an explorable 3D engineering universe, and a concise recruiter edition. It is built as a static site, so the published experience needs no application server or runtime package installation.
 
-> **Explore the portfolio:** [Open the live site](https://dharaksh-kataria.vercel.app/) · [Browse the engineering universe](https://dharaksh-kataria.vercel.app/#universe) · [View the project index](https://dharaksh-kataria.vercel.app/projects.html) · [Read the recruiter edition](https://dharaksh-kataria.vercel.app/profile.html)
+> **Explore the portfolio:** [Open the live site](https://dharaksh-kataria-site.vercel.app/) · [Browse the engineering universe](https://dharaksh-kataria-site.vercel.app/#universe) · [View the project index](https://dharaksh-kataria-site.vercel.app/projects.html) · [Read the recruiter edition](https://dharaksh-kataria-site.vercel.app/profile.html)
 
 ## What you’ll find
 
@@ -121,4 +121,4 @@ The script updates canonical URLs and social image metadata across the supported
 
 ## Contact
 
-For software projects, collaboration, or engineering opportunities, use [email](mailto:dharaksh2807@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/dharaksh-kataria-a24353305/). More work and contact links are available on the [portfolio homepage](https://dharaksh-kataria.vercel.app/).
+For software projects, collaboration, or engineering opportunities, use [email](mailto:dharaksh2807@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/dharaksh-kataria-a24353305/). More work and contact links are available on the [portfolio homepage](https://dharaksh-kataria-site.vercel.app/).

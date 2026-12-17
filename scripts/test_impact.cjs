@@ -13,7 +13,7 @@ vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../site/projects.js'
 vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../site/content-extra.js'), 'utf8'), data);
 const projects = data.window.PORTFOLIO.projects;
 const expected = {
-  srmedu: { values: ['2600+', '26000+'], period: null, kind: 'owner-analytics' },
+  srmedu: { values: ['802', '7,853'], period: '2 Oct–10 Nov 2026', kind: 'owner-analytics' },
   oodp: { values: ['2,765', '71,726'], period: '1–28 May 2026', kind: 'owner-analytics' },
   kv: { values: ['42.53 → 7.11 MiB', '83.3% → 80.0%'], period: 'Report dated 31 Oct 2026', kind: 'experimental' },
   projectmatch: { values: ['28'], period: 'Repository revision · 24 Oct 2026 UTC', kind: 'repository-structure' },
@@ -28,13 +28,7 @@ const errors = [];
     assert.equal(project.impact.period, record.period);
     assert.equal(project.impact.kind, record.kind);
     assert.equal(project.metrics.length, record.values.length);
-    assert(project.impact.source.href);
-    if (id === 'srmedu') {
-      assert.equal(project.impact.limitation, null);
-      assert.equal(project.impact.scope, null);
-    } else {
-      assert(project.impact.limitation && project.impact.scope);
-    }
+    assert(project.impact.limitation && project.impact.scope && project.impact.source.href);
     for (const [value, label] of project.metrics) {
       assert(record.values.includes(value));
       assert.equal(label.includes(' · '), Boolean(record.period));

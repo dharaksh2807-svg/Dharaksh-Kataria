@@ -21,17 +21,17 @@ window.PORTFOLIO = {
       architecture: 'Modular vanilla JavaScript, offline-first PWA caching, Firebase Auth / Firestore modules, cloud document integration and a BYOK multi-model tutor. Some cloud features may vary by production rollout.',
       impact: {
         kind: 'owner-analytics', label: 'Owner-reported analytics',
-        period: null, scope: null,
+        period: '2 Oct–10 Nov 2026', scope: 'GA4 figures reported in the résumé.',
         metrics: [
-          { id: 'active-users', value: '2600+', label: 'active users' },
-          { id: 'events', value: '26000+', label: 'events' }
+          { id: 'active-users', value: '802', label: 'active users' },
+          { id: 'events', value: '7,853', label: 'events' }
         ],
-        limitation: null,
+        limitation: 'Owner-reported figures. Raw analytics exports are unavailable in this portfolio.',
         source: { label: 'Résumé · analytics record', href: 'assets/Dharaksh_Kataria_Resume.pdf#page=1' }
       },
       get proof() {
         const [users, events] = this.impact.metrics;
-        return `Reported ${users.value} active users and ${events.value} events. Analytics figures are owner-reported.`;
+        return `Reported ${users.value} active users and ${events.value} events during ${this.impact.period}. Analytics figures are owner-reported.`;
       },
       note: 'Student-built, independent and not officially affiliated with SRMIST. Usage figures are from project analytics as reported in the CV.',
       technologies: ['JavaScript', 'Firebase', 'PWA', 'Google Drive API', 'Gemini / Claude', 'HTML / CSS'],
