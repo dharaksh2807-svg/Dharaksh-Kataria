@@ -53,6 +53,34 @@ async function scenePixels(page) {
 function difference(first, second) {
   return first.reduce((sum, value, index) => sum + Math.abs(value - second[index]), 0) / first.length;
 }
+async function checkGuideDock(page) {
+  const state = await page.evaluate(() => {
+    const host = document.querySelector('#kioGuide');
+    const box = host.getBoundingClientRect();
+    const visible = host.checkVisibility({ checkVisibilityCSS: true });
+    const collisions = [];
+    if (visible) for (const node of document.querySelectorAll('main :is(a,button,input,select,textarea,summary,canvas,img,video,iframe)')) {
+      if (node.id === 'riftCanvas' || !node.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })) continue;
+      const rect = node.getBoundingClientRect();
+      let left = rect.left, right = rect.right, top = rect.top, bottom = rect.bottom;
+      for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent), clip = parent.getBoundingClientRect();
+        if (/(auto|scroll|hidden|clip)/.test(style.overflowX)) { left = Math.max(left, clip.left); right = Math.min(right, clip.right); }
+        if (/(auto|scroll|hidden|clip)/.test(style.overflowY)) { top = Math.max(top, clip.top); bottom = Math.min(bottom, clip.bottom); }
+      }
+      if (right > left && bottom > top && left < box.right && right > box.left && top < box.bottom && bottom > box.top) collisions.push(node.id || node.className || node.tagName);
+    }
+    return { dock: host.dataset.dock, visible, box: box.toJSON(), collisions, width: innerWidth, height: innerHeight,
+      headerVisible: document.querySelector('#v6GuideToggle').checkVisibility({checkVisibilityCSS:true}) };
+  });
+  assert(['full', 'compact', 'header'].includes(state.dock));
+  assert(state.headerVisible, 'Guide header control must remain available');
+  if (!state.visible) { assert.equal(state.dock, 'header'); return; }
+  assert.equal(state.box.width, state.dock === 'full' ? 144 : 124);
+  assert(state.box.left >= 0 && state.box.top >= 0 && state.box.right <= state.width && state.box.bottom <= state.height, 'Guide outside viewport');
+  assert.deepEqual(state.collisions, [], 'Guide overlaps interactive or visual content');
+  assert(await page.locator('#kioLaunch').isVisible());
+}
 async function layout(page, width, height) {
   await page.setViewportSize({ width, height });
   await seek(page, 0);
@@ -82,7 +110,7 @@ async function layout(page, width, height) {
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards => cards.map(card => card.dataset.project)), await page.evaluate(() => PORTFOLIO.projects.map(project => project.id)));
     assert.equal(await page.locator('.hero-action').count(), 1);
     assert.equal(await page.locator('.motion-button').count(), 0);
-    assert((await page.locator('#kioGuide').boundingBox()).width <= 80);
+    await checkGuideDock(page);
     if (process.env.RIFT_QA_SCENES !== '0') {
       for (const [width, height] of [[1440,900],[1280,720],[1024,768],[768,1024],[390,844],[360,640],[320,568]])
         await layout(page, width, height);
@@ -191,11 +219,16 @@ async function layout(page, width, height) {
       await linked.close();
     }
     await seek(page, 0);
-    await page.locator('#kioLaunch').click();
+    await page.locator('#kioLaunch').focus();
+    await page.keyboard.press('Enter');
     assert(await page.locator('#kioClose').isVisible());
+    assert.equal(await page.locator('#kioLaunch').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.locator('#kioPanelTitle').innerText(), 'Meet Dharaksh.');
     assert.match(await page.locator('#kioMessage').innerText(), /explore the projects or revisit the Rift/);
-    await page.locator('#kioClose').click();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#kioLaunch').getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'kioLaunch');
+    await checkGuideDock(page);
     await page.locator('#searchTrigger').click();
     assert(await page.locator('#paletteInput').isVisible());
     await page.keyboard.press('Escape');
@@ -230,7 +263,7 @@ async function layout(page, width, height) {
     await phone.locator('#menuToggle').click();
     await phone.locator('#mobileMenu a[href="#work"]').click();
     await phone.waitForTimeout(800);
-    assert((await phone.locator('#kioGuide').boundingBox()).width <= 80);
+    await checkGuideDock(phone);
     if (captureScreenshots) await phone.screenshot({ path: path.join(out, 'mobile-work.png') });
     await phone.locator('.project-case-open').first().click();
     await phone.waitForURL('**/projects/srmedu.html');

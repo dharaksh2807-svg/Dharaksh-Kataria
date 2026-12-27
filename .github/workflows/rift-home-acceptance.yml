@@ -2,16 +2,8 @@ name: Rift Homepage Acceptance
 on:
   push:
     branches:
+      - main
       - feat/v8-technical-showcases
-    paths:
-      - 'site/index.html'
-      - 'site/main.js'
-      - 'site/guide.js'
-      - 'scripts/test_motion.cjs'
-      - 'site/rift-home.css'
-      - 'site/labs/rift-directors-cut.*'
-      - 'scripts/qa_rift_home.cjs'
-      - '.github/workflows/rift-home-acceptance.yml'
   pull_request:
     branches:
       - main
@@ -53,5 +45,5 @@ jobs:
         if: always()
         with:
           name: rift-home-browser-evidence
-          path: screenshots/rift-home/
+          path: test-results/rift-home/
           if-no-files-found: ignore

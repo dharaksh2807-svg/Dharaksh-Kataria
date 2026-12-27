@@ -325,6 +325,7 @@
         "cp-capture-srmedu-capture-02-annotations",
         "cp-chapter-cp-results",
         "cp-evidence-record",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -504,6 +505,7 @@
         "cp-chapter-cp-results",
         "cp-experiment",
         "cp-research-charts",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -806,6 +808,7 @@
         "cp-capture-projectmatch-capture-02",
         "cp-capture-projectmatch-capture-02-annotations",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -871,6 +874,7 @@
         "cp-chapter-cp-function",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1153,6 +1157,7 @@
         "cp-capture-oodp-capture-02-annotations",
         "cp-chapter-cp-results",
         "cp-evidence-record",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1300,6 +1305,7 @@
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
         "cp-research-charts",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1359,6 +1365,7 @@
         "cp-chapter-cp-function",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1435,6 +1442,7 @@
         "cp-chapter-cp-function",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1627,6 +1635,7 @@
         "cp-capture-postpro-capture-02",
         "cp-capture-postpro-capture-02-annotations",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1821,6 +1830,7 @@
         "cp-capture-micchami-capture-02",
         "cp-capture-micchami-capture-02-annotations",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1877,6 +1887,7 @@
         "cp-chapter-cp-function",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     },
@@ -1936,6 +1947,7 @@
         "cp-chapter-cp-function",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
+        "cp-provenance",
         "cp-related-projects"
       ]
     }

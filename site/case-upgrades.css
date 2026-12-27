@@ -79,7 +79,7 @@ body[data-case-id="srmedu"] .cp-media-head{margin-bottom:30px}
 .cp-source-record a{text-decoration:underline;text-underline-offset:3px}
 .cp-source-record dl{margin:12px 0}.cp-source-record dl>div{margin-block:10px}.cp-source-record dt{font-weight:600}.cp-source-record dd{margin:3px 0 0;line-height:1.7}
 .cp-source-revision{font-family:'DM Mono',monospace}
-.cp-prose :is(h3[id],figure[id]),.cp-provenance,.cp-source-record{scroll-margin-top:calc(var(--cp-chapters-height,110px) + 24px)}
+.cp-prose :is(h3[id],figure[id]),#cp-limitations,.cp-provenance,.cp-source-record{scroll-margin-top:calc(var(--cp-chapters-height,110px) + 24px)}
 @media print{.cp-copy-section,.cp-section-link-status{display:none}.cp-provenance{break-inside:avoid}}
 .cp-media .cp-section-tools :is(a,button):focus-visible{outline-color:#d7b68a}
 

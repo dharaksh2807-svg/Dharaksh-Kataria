@@ -93,7 +93,12 @@ try {
       try{
         await page.goto(origin+"/projects/"+slug+".html");
         await page.locator(".cp-chapters-link").first().waitFor();
-        assert.equal(await page.locator(".cp-chapters-link").count(),7);
+        const links = await page.locator('.cp-chapters-link').evaluateAll(nodes => nodes.map(node => ({label: node.textContent.trim().replace(/^\d+\s+/, ''), href: node.getAttribute('href'), target: !!document.getElementById(node.hash.slice(1))})));
+        assert.deepEqual(links.map(link => link.label), ['Overview', 'Challenge', 'Architecture', 'Systems', 'Evidence gallery', 'Results']);
+        assert(links.every(link => link.href.startsWith('#') && link.target));
+        assert(await page.locator('#cp-limitations').isVisible());
+        assert((await page.locator('#cp-limitations').innerText()).trim().length > 30);
+        assert(await page.locator('#cp-provenance summary').isVisible());
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
         assert.deepEqual(page.errors,[]);
       }finally{await page.close()}

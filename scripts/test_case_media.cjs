@@ -52,8 +52,10 @@ const server = http.createServer((request, response) => {
           page.on('pageerror', error => errors.push(error.message));
           const response = await page.goto(`${origin}/projects/${slug}.html`);
           assert.equal(response.status(), 200);
-          for (const heading of ['Problem', 'Solution', 'Implementation', 'Result', 'Engineering challenge', 'Trade-offs', 'Limitations & verification'])
+          for (const heading of ['Problem', 'Solution', 'Implementation', 'Result', 'Limitations & verification'])
             assert.equal(await page.getByRole('heading', { name: heading, exact: true }).count(), 1);
+          assert((await page.locator('#cp-limitations').innerText()).trim().length > 30);
+          assert(await page.locator('#cp-provenance summary').isVisible());
           assert.equal(await page.locator('.cp-architecture li').count(), architectureCount(slug));
           assert.equal(await page.locator('.cp-gallery-open').count(), (media[slug] || []).filter(item => item.type === 'image').length);
           await page.locator('#cpCaptures').scrollIntoViewIfNeeded();

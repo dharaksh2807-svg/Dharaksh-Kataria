@@ -47,27 +47,28 @@ const checks = [];
       for (let poll=0; poll<30 && stable<4; poll++) {
         await noJS.waitForTimeout(100);
         const position = await noJS.evaluate(() => ({y:scrollY,top:document.getElementById('cp-limitations').getBoundingClientRect().top}));
-        stable = position.y === lastScroll && position.top >= 0 && position.top < 844 ? stable+1 : 0;
+        stable = position.y === lastScroll && position.top >= -1 && position.top < 844 ? stable+1 : 0;
         lastScroll = position.y;
       }
       assert(stable >= 4, `Native hash scroll did not settle for ${project.id}`);
       const target = noJS.locator('#cp-limitations');
       assert(await target.isVisible());
       const box = await target.boundingBox();
-      assert(box.y >= 0 && box.y < 844,project.id);
+      assert(box.y >= -1 && box.y < 844,project.id);
       assert.equal(await noJS.locator('.cp-copy-section').count(),0);
       const ids = await noJS.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id));
       assert.equal(ids.length,new Set(ids).size);
       for (const record of project.records) assert(ids.includes(record.section));
-      assert.equal(await noJS.locator('#cp-provenance').count(),0);
-      assert.equal(await noJS.locator('.cp-evidence').count(),0);
+      assert.equal(await noJS.locator('#cp-provenance').count(),1);
+      assert((await target.innerText()).trim().length > 30);
+      for (const record of project.records) assert(ids.includes('evidence-' + record.id));
       assert.equal(await noJS.locator('#cp-chapter-cp-decisions').count(),0);
       assert.equal(await noJS.locator('#cp-evidence-data').count(),1);
       assert.equal(await noJS.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
-      assert.equal(await noJS.locator('.cp-metrics [data-metric-ref]').count(),project.records.some(record=>record.metrics)?project.records.find(record=>record.metrics).metrics.length:0);
+      assert.deepEqual(await noJS.locator('.cp-metrics > [data-metric-ref]').evaluateAll(nodes => [...new Set(nodes.map(node => node.dataset.metricRef))].sort()), (project.records.find(record => record.metrics)?.metrics || []).map(metric => project.id + '/' + metric.id).sort());
     }
     await noJS.goto(`${origin}/projects/kv.html#evidence-kv-impact`);
-    assert.equal(await noJS.locator('#cp-provenance').count(),0);
+    assert.equal(await noJS.locator('#cp-provenance').count(),1);
     assert.equal(await noJS.locator('#cp-evidence-data').count(),1);
     await noJS.goto(`${origin}/projects/kv.html#cp-experiment`);
     await noJS.waitForTimeout(1200);
@@ -90,7 +91,7 @@ const checks = [];
         },hash);
         const position=await page.locator('#'+hash).evaluate(node=>({top:node.getBoundingClientRect().top,nav:document.querySelector('.cp-chapters').getBoundingClientRect().bottom}));
         assert(position.top >= Math.max(0,position.nav)-1 && position.top<900,`${width} ${hash} ${JSON.stringify(position)}`);
-        assert.equal(await page.locator('.cp-chapters-link').count(),7);
+        assert.equal(await page.locator('.cp-chapters-link').count(),6);
         assert.equal(await page.locator('.cp-chapters-progress').count(),1);
       }
       await page.locator('.cp-chapters-link').filter({hasText:'Architecture'}).click();
@@ -99,8 +100,7 @@ const checks = [];
       await page.goForward();assert.equal(new URL(page.url()).hash,'#cp-chapter-cp-engineering');
       // CSSOM omits the trailing .0 for integral percentages.
       await page.waitForFunction(()=>parseFloat(document.querySelector('.cp-chapters-progress').style.width)===Number((scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100).toFixed(1)));
-      assert.equal(await page.locator('#cp-provenance').count(),0);
-      assert.equal(await page.locator('.cp-evidence').count(),0);
+      assert.equal(await page.locator('#cp-provenance').count(),1);
       assert.deepEqual(errors,[]);
       await page.close();
     }

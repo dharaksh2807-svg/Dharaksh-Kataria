@@ -24,7 +24,7 @@ function provenance(project, kinds) {
       ${record.observedAt ? `<p>Public source observed — ${escape(record.observedAt)}</p>` : ''}
       ${record.contentSha256 ? `<p class="cp-source-revision">Observed source SHA-256 — ${escape(record.contentSha256)}</p>` : ''}
     </div>`).join('\n')}
-  </details>`;
+  </details>`.replace(/^[ \t]+$/gm, '');
 }
 module.exports = function generateCases(site, records, kinds, discovery, graphics, walkthroughs) {
   return records.map(project => {
@@ -104,20 +104,24 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
           return metric ? `<div data-metric-ref="${project.id}/${metric.id}"><strong>${escape(value ?? metric.value)}</strong><span>${label}</span></div>` : cell;
         }));
     }
+    // The visible evidence summary shares the same authoritative proof as the
+    // project cards, so metric edits cannot leave an older claim on the case.
+    html = html.replace(/(<h3 id="cp-evidence-record">[^<]*<\/h3>\s*<p>)[\s\S]*?(<\/p>)/,
+      (_, start, end) => start + escape(project.summary) + end);
     if (impact) {
     }
     const evidenceData = `<script type="application/json" id="cp-evidence-data">${JSON.stringify(impact || null).replace(/</g,'\\u003c')}</script>`;
-    const generated = ['srmedu', 'oodp'].includes(project.id) ? '' : `<!-- GENERATED PROVENANCE START -->\n${evidenceData}\n<!-- GENERATED PROVENANCE END -->`;
+    const generated = `<!-- GENERATED PROVENANCE START -->\n${evidenceData}\n<div id="cp-limitations"><h3>Limitations &amp; verification</h3>${tools('cp-limitations','Limitations & verification')}${[...new Set(project.records.flatMap(record => [record.kind === 'known-limitation' ? record.description : '', record.limitation]).filter(Boolean))].map(text => `<p>${escape(text)}</p>`).join('')}</div>\n${provenance(project, kinds)}\n<!-- GENERATED PROVENANCE END -->`;
     html = html.replace(/<details class="cp-provenance"[\s\S]*?<\/details>/g, '');
     if (html.includes('<!-- GENERATED PROVENANCE START -->')) html=html.replace(/<!-- GENERATED PROVENANCE START -->[\s\S]*?<!-- GENERATED PROVENANCE END -->/,()=>generated);
     else html=html.replace('<div class="cp-actions cp-bottom-actions">',()=>generated+'<div class="cp-actions cp-bottom-actions">');
-    if (!['srmedu', 'oodp'].includes(project.id) && !html.includes('<!-- GENERATED PROVENANCE START -->')) throw new Error(`Missing provenance mount in ${project.route}`);
+    if (!html.includes('<!-- GENERATED PROVENANCE START -->')) throw new Error(`Missing provenance mount in ${project.route}`);
     const related = require('./render_project_index.cjs').related(discovery.projects.find(item=>item.id===project.id));
     const relatedBlock = `<!-- GENERATED RELATED START -->\n${related}\n<!-- GENERATED RELATED END -->`;
     if (html.includes('<!-- GENERATED RELATED START -->')) html=html.replace(/<!-- GENERATED RELATED START -->[\s\S]*?<!-- GENERATED RELATED END -->/,()=>relatedBlock);
     else html=html.replace('<nav class="cp-next"',()=>relatedBlock+'<nav class="cp-next"');
     project.sections = [...html.matchAll(/<(?:section|h[1-6]|figure|details)\b[^>]*\bid="([^"]+)"/g)].map(match=>match[1]).filter(id=>id.startsWith('cp-') || id==='cpStory');
-    for (const record of project.records) if (record.section === 'cp-limitations' && !html.includes(`id="${record.section}"`)) html = html.replace('</main>', `<span id="${record.section}" hidden></span></main>`);
+    html = html.replace(/<span id="cp-limitations" hidden><\/span>/g, '');
     const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
     if (ids.length !== new Set(ids).size) throw new Error(`Duplicate identifiers in ${project.route}`);
     for (const record of project.records) if (!ids.includes(record.section)) throw new Error(`Missing target ${project.route}#${record.section}`);
