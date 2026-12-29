@@ -51,6 +51,143 @@ window.PORTFOLIO_READING = {
       ]
     },
     {
+      "id": "case:custodian",
+      "route": "projects/custodian.html",
+      "title": "Custodian",
+      "sections": [
+        {
+          "id": "cp-chapter-cp-hero",
+          "label": "Custodian"
+        },
+        {
+          "id": "cpStory",
+          "label": "The problem worth solving."
+        },
+        {
+          "id": "cp-problem",
+          "label": "Problem"
+        },
+        {
+          "id": "cp-solution",
+          "label": "Solution"
+        },
+        {
+          "id": "cp-chapter-cp-engineering",
+          "label": "Under the surface."
+        },
+        {
+          "id": "cp-implementation",
+          "label": "Implementation"
+        },
+        {
+          "id": "cp-chapter-cp-function",
+          "label": "What actually exists."
+        },
+        {
+          "id": "cp-chapter-cp-media",
+          "label": "Explore the workflow."
+        },
+        {
+          "id": "cp-chapter-cp-results",
+          "label": "Results, with context."
+        },
+        {
+          "id": "cp-evidence-record",
+          "label": "Evidence record"
+        }
+      ]
+    },
+    {
+      "id": "case:medibridge",
+      "route": "projects/medibridge.html",
+      "title": "MediBridge",
+      "sections": [
+        {
+          "id": "cp-chapter-cp-hero",
+          "label": "MediBridge"
+        },
+        {
+          "id": "cpStory",
+          "label": "The problem worth solving."
+        },
+        {
+          "id": "cp-problem",
+          "label": "Problem"
+        },
+        {
+          "id": "cp-solution",
+          "label": "Solution"
+        },
+        {
+          "id": "cp-chapter-cp-engineering",
+          "label": "Under the surface."
+        },
+        {
+          "id": "cp-implementation",
+          "label": "Implementation"
+        },
+        {
+          "id": "cp-chapter-cp-function",
+          "label": "What actually exists."
+        },
+        {
+          "id": "cp-chapter-cp-media",
+          "label": "Explore the workflow."
+        },
+        {
+          "id": "cp-chapter-cp-results",
+          "label": "Results, with context."
+        },
+        {
+          "id": "cp-evidence-record",
+          "label": "Evidence record"
+        }
+      ]
+    },
+    {
+      "id": "case:projectmatch",
+      "route": "projects/projectmatch.html",
+      "title": "ProjectMatch",
+      "sections": [
+        {
+          "id": "cp-chapter-cp-hero",
+          "label": "ProjectMatch"
+        },
+        {
+          "id": "cpStory",
+          "label": "The problem worth solving."
+        },
+        {
+          "id": "cp-problem",
+          "label": "Problem"
+        },
+        {
+          "id": "cp-solution",
+          "label": "Solution"
+        },
+        {
+          "id": "cp-chapter-cp-engineering",
+          "label": "Under the surface."
+        },
+        {
+          "id": "cp-implementation",
+          "label": "Implementation"
+        },
+        {
+          "id": "cp-chapter-cp-function",
+          "label": "What actually exists."
+        },
+        {
+          "id": "cp-chapter-cp-media",
+          "label": "Beyond the concept."
+        },
+        {
+          "id": "cp-chapter-cp-results",
+          "label": "Results, with context."
+        }
+      ]
+    },
+    {
       "id": "case:kv",
       "route": "projects/kv.html",
       "title": "Less memory. More context.",
@@ -98,49 +235,6 @@ window.PORTFOLIO_READING = {
         {
           "id": "cp-research-charts",
           "label": "Explore the retained-memory trade-off"
-        }
-      ]
-    },
-    {
-      "id": "case:projectmatch",
-      "route": "projects/projectmatch.html",
-      "title": "ProjectMatch",
-      "sections": [
-        {
-          "id": "cp-chapter-cp-hero",
-          "label": "ProjectMatch"
-        },
-        {
-          "id": "cpStory",
-          "label": "The problem worth solving."
-        },
-        {
-          "id": "cp-problem",
-          "label": "Problem"
-        },
-        {
-          "id": "cp-solution",
-          "label": "Solution"
-        },
-        {
-          "id": "cp-chapter-cp-engineering",
-          "label": "Under the surface."
-        },
-        {
-          "id": "cp-implementation",
-          "label": "Implementation"
-        },
-        {
-          "id": "cp-chapter-cp-function",
-          "label": "What actually exists."
-        },
-        {
-          "id": "cp-chapter-cp-media",
-          "label": "Beyond the concept."
-        },
-        {
-          "id": "cp-chapter-cp-results",
-          "label": "Results, with context."
         }
       ]
     },

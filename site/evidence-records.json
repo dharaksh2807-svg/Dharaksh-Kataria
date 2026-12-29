@@ -4,6 +4,7 @@
     "documented-experiment": "Documented experiment",
     "repository-fact": "Repository-backed fact",
     "owner-analytics": "Owner-reported analytics",
+    "project-hosted-result": "Project-reported hosted result",
     "local-test-result": "Source-reported local test result",
     "independently-verified": "Independently verified evidence",
     "conceptual-illustration": "Conceptual illustration",
@@ -330,55 +331,45 @@
       ]
     },
     {
-      "id": "kv",
-      "route": "projects/kv.html",
-      "summary": "One corrected 60-question experiment: 42.53 → 7.11 MiB mean retained KV; 83.3% → 80.0% all-facts recall (full-cache → compressed).",
-      "limitation": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+      "id": "custodian",
+      "route": "projects/custodian.html",
+      "summary": "In the published hosted case, Custodian linked the warehouse-loader failure to a quorum mismatch and packaged a proposal to change the producer setting from 1 to 3.",
+      "limitation": "This is a hackathon submission evaluated on scoped incidents. Recommendations can abstain when evidence is incomplete. Approval records a decision without altering a source system.",
       "records": [
         {
-          "id": "kv-impact",
-          "projectId": "kv",
-          "kind": "documented-experiment",
-          "label": "Experimental research measurement",
+          "id": "custodian-impact",
+          "projectId": "custodian",
+          "kind": "project-hosted-result",
+          "label": "Published hosted incident",
           "source": {
-            "label": "Phase 3 report · V2 results",
-            "href": "https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails"
+            "label": "Reliability sprint · hosted evidence",
+            "href": "https://github.com/dharaksh2807-svg/custodian/blob/main/submission/evidence/reliability-sprint/README.md"
           },
-          "sourceRevision": "f12dea89688bd021b75adefa8d549819b30db531",
-          "period": "Report dated 31 Oct 2026",
-          "conditions": "V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.",
-          "limitation": "The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.",
+          "sourceRevision": null,
+          "period": "28 Dec 2026",
+          "conditions": "One hosted synthetic warehouse-loader case. The investigator identified a producer setting that conflicted with the captured quorum contract.",
+          "limitation": "Human review remained pending. The change was not executed. This is one recorded run, not a latency benchmark.",
           "verifiedBy": null,
           "verifiedAt": null,
           "metrics": [
             {
-              "id": "retained-kv-memory",
-              "value": "42.53 → 7.11 MiB",
-              "label": "mean retained KV · full → compressed",
-              "definition": "Mean retained key/value cache size, full-cache baseline to compressed retention. This is not peak process memory.",
-              "comparison": {
-                "baseline": 42.53,
-                "compressed": 7.11,
-                "unit": "MiB"
-              }
+              "id": "quorum-proposal",
+              "value": "1 → 3",
+              "label": "proposed producer quorum",
+              "definition": "Observed setting and proposed producer quorum in the published synthetic incident. The recommendation was not applied."
             },
             {
-              "id": "all-facts-recall",
-              "value": "83.3% → 80.0%",
-              "label": "all-facts recall · full → compressed",
-              "definition": "All-facts recall, full-cache baseline to compressed retention, on the documented synthetic held-out questions.",
-              "comparison": {
-                "baseline": 83.3,
-                "compressed": 80,
-                "unit": "%"
-              }
+              "id": "investigation-time",
+              "value": "5.543 s",
+              "label": "recorded investigation time",
+              "definition": "Recorded investigation execution time for the single published hosted run."
             }
           ],
-          "section": "cp-experiment"
+          "section": "cp-chapter-cp-results"
         },
         {
-          "id": "kv-concept",
-          "projectId": "kv",
+          "id": "custodian-concept",
+          "projectId": "custodian",
           "kind": "conceptual-illustration",
           "source": null,
           "sourceRevision": null,
@@ -387,15 +378,29 @@
           "section": "cp-architecture-flow"
         },
         {
-          "id": "kv-limitations",
-          "projectId": "kv",
+          "id": "custodian-limitations",
+          "projectId": "custodian",
           "kind": "known-limitation",
-          "description": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+          "description": "This is a hackathon submission evaluated on scoped incidents. Recommendations can abstain when evidence is incomplete. Approval records a decision without altering a source system.",
           "section": "cp-limitations"
         },
         {
-          "id": "kv-missing",
-          "projectId": "kv",
+          "id": "custodian-architecture-source-1",
+          "projectId": "custodian",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Level 2 workflow and architecture",
+            "href": "https://github.com/dharaksh2807-svg/custodian#architecture-and-security"
+          },
+          "sourceRevision": null,
+          "observedAt": null,
+          "contentSha256": null,
+          "conditions": "Read-only evidence collection, host verification and review packaging for the documented incident workflow.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "custodian-missing",
+          "projectId": "custodian",
           "kind": "missing-evidence",
           "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
           "section": "cp-chapter-cp-media"
@@ -403,93 +408,59 @@
       ],
       "graphics": {
         "identity": {
-          "file": "assets/graphics/kv-identity.svg",
+          "file": "assets/graphics/custodian-identity.svg",
           "kind": "conceptual-illustration"
         },
         "blueprint": {
-          "file": "assets/graphics/kv-blueprint.svg",
+          "file": "assets/graphics/custodian-blueprint.svg",
           "kind": "conceptual-illustration",
-          "scope": "Documented retention and evaluation sequence for the corrected experiment. General long-context reliability remains unestablished.",
+          "scope": "Read-only evidence collection, host verification and review packaging for the documented incident workflow.",
           "evidenceRefs": [
-            "kv-impact"
+            "custodian-impact",
+            "custodian-architecture-source-1"
           ],
           "nodes": [
             {
-              "id": "kv-node-model-context",
+              "id": "custodian-node-anomaly",
               "projectNodeIndex": 0,
-              "projectNodeId": "model-context",
+              "projectNodeId": "anomaly",
               "assemblyStage": 0
             },
             {
-              "id": "kv-node-retained-states",
+              "id": "custodian-node-evidence",
               "projectNodeIndex": 1,
-              "projectNodeId": "retained-states",
+              "projectNodeId": "evidence",
               "assemblyStage": 1
             },
             {
-              "id": "kv-node-decode-budget",
+              "id": "custodian-node-verification",
               "projectNodeIndex": 2,
-              "projectNodeId": "decode-budget",
+              "projectNodeId": "verification",
               "assemblyStage": 2
             },
             {
-              "id": "kv-node-evaluation",
+              "id": "custodian-node-review",
               "projectNodeIndex": 3,
-              "projectNodeId": "evaluation",
+              "projectNodeId": "review",
               "assemblyStage": 3
             }
           ],
           "edges": [
             {
-              "from": "kv-node-model-context",
-              "to": "kv-node-retained-states"
+              "from": "custodian-node-anomaly",
+              "to": "custodian-node-evidence"
             },
             {
-              "from": "kv-node-retained-states",
-              "to": "kv-node-decode-budget"
+              "from": "custodian-node-evidence",
+              "to": "custodian-node-verification"
+            },
+            {
+              "from": "custodian-node-verification",
+              "to": "custodian-node-review"
             }
           ]
         },
-        "charts": [
-          {
-            "id": "retained-kv-memory",
-            "file": "assets/graphics/kv-retained-kv-memory.svg",
-            "mobileFile": "assets/graphics/kv-retained-kv-memory-portrait.svg",
-            "evidenceRefs": [
-              "kv-impact"
-            ],
-            "unit": "MiB",
-            "rows": [
-              {
-                "id": "baseline",
-                "value": 42.53
-              },
-              {
-                "id": "compressed",
-                "value": 7.11
-              }
-            ]
-          },
-          {
-            "id": "all-facts-recall",
-            "file": "assets/graphics/kv-all-facts-recall.svg",
-            "mobileFile": "assets/graphics/kv-all-facts-recall-portrait.svg",
-            "evidenceRefs": [
-              "kv-impact"
-            ],
-            "unit": "%",
-            "rows": [
-              {
-                "id": "baseline",
-                "value": 83.3
-              },
-              {
-                "id": "compressed",
-                "value": 80
-              }
-            ]
-          }
-        ],
+        "charts": [],
         "deferred": null
       },
       "sections": [
@@ -503,8 +474,150 @@
         "cp-chapter-cp-function",
         "cp-chapter-cp-media",
         "cp-chapter-cp-results",
-        "cp-experiment",
-        "cp-research-charts",
+        "cp-evidence-record",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "medibridge",
+      "route": "projects/medibridge.html",
+      "summary": "The public submission records hosted read-only access, five evaluator capability areas and server-side rejection of writes.",
+      "limitation": "The public demo uses synthetic data. AI explanations are advisory and the public evaluator offers a deterministic preview.",
+      "records": [
+        {
+          "id": "medibridge-impact",
+          "projectId": "medibridge",
+          "kind": "project-hosted-result",
+          "label": "Published hosted acceptance",
+          "source": {
+            "label": "Submission · hosted verification",
+            "href": "https://github.com/dharaksh2807-svg/medicbridge#verification-and-judging-evidence"
+          },
+          "sourceRevision": null,
+          "period": "9 Dec 2026",
+          "conditions": "Public synthetic evaluator on the documented submission release. The acceptance record covers scoped inspection, simulator behavior and write denial.",
+          "limitation": "The exercised data and facilities were synthetic. These checks do not establish clinical performance or production adoption.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "evaluator-write-status",
+              "value": "HTTP 403",
+              "label": "for attempted evaluator writes",
+              "definition": "HTTP response recorded when a read-only evaluator attempted a write in the hosted acceptance checks."
+            }
+          ],
+          "section": "cp-chapter-cp-results"
+        },
+        {
+          "id": "medibridge-concept",
+          "projectId": "medibridge",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "medibridge-limitations",
+          "projectId": "medibridge",
+          "kind": "known-limitation",
+          "description": "The public demo uses synthetic data. AI explanations are advisory and the public evaluator offers a deterministic preview.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "medibridge-architecture-source-1",
+          "projectId": "medibridge",
+          "kind": "project-documentation",
+          "source": {
+            "label": "Submission architecture",
+            "href": "https://github.com/dharaksh2807-svg/medicbridge#architecture"
+          },
+          "sourceRevision": null,
+          "observedAt": null,
+          "contentSha256": null,
+          "conditions": "Synthetic inventory and planning workflow with role-scoped review and a read-only public evaluator.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "medibridge-missing",
+          "projectId": "medibridge",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/medibridge-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/medibridge-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Synthetic inventory and planning workflow with role-scoped review and a read-only public evaluator.",
+          "evidenceRefs": [
+            "medibridge-impact",
+            "medibridge-architecture-source-1"
+          ],
+          "nodes": [
+            {
+              "id": "medibridge-node-inventory",
+              "projectNodeIndex": 0,
+              "projectNodeId": "inventory",
+              "assemblyStage": 0
+            },
+            {
+              "id": "medibridge-node-forecast",
+              "projectNodeIndex": 1,
+              "projectNodeId": "forecast",
+              "assemblyStage": 1
+            },
+            {
+              "id": "medibridge-node-options",
+              "projectNodeIndex": 2,
+              "projectNodeId": "options",
+              "assemblyStage": 2
+            },
+            {
+              "id": "medibridge-node-approval",
+              "projectNodeIndex": 3,
+              "projectNodeId": "approval",
+              "assemblyStage": 3
+            }
+          ],
+          "edges": [
+            {
+              "from": "medibridge-node-inventory",
+              "to": "medibridge-node-forecast"
+            },
+            {
+              "from": "medibridge-node-forecast",
+              "to": "medibridge-node-options"
+            },
+            {
+              "from": "medibridge-node-options",
+              "to": "medibridge-node-approval"
+            }
+          ]
+        },
+        "charts": [],
+        "deferred": null
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-evidence-record",
         "cp-provenance",
         "cp-related-projects"
       ]
@@ -808,6 +921,186 @@
         "cp-capture-projectmatch-capture-02",
         "cp-capture-projectmatch-capture-02-annotations",
         "cp-chapter-cp-results",
+        "cp-provenance",
+        "cp-related-projects"
+      ]
+    },
+    {
+      "id": "kv",
+      "route": "projects/kv.html",
+      "summary": "One corrected 60-question experiment: 42.53 → 7.11 MiB mean retained KV; 83.3% → 80.0% all-facts recall (full-cache → compressed).",
+      "limitation": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+      "records": [
+        {
+          "id": "kv-impact",
+          "projectId": "kv",
+          "kind": "documented-experiment",
+          "label": "Experimental research measurement",
+          "source": {
+            "label": "Phase 3 report · V2 results",
+            "href": "https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails"
+          },
+          "sourceRevision": "f12dea89688bd021b75adefa8d549819b30db531",
+          "period": "Report dated 31 Oct 2026",
+          "conditions": "V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.",
+          "limitation": "The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "metrics": [
+            {
+              "id": "retained-kv-memory",
+              "value": "42.53 → 7.11 MiB",
+              "label": "mean retained KV · full → compressed",
+              "definition": "Mean retained key/value cache size, full-cache baseline to compressed retention. This is not peak process memory.",
+              "comparison": {
+                "baseline": 42.53,
+                "compressed": 7.11,
+                "unit": "MiB"
+              }
+            },
+            {
+              "id": "all-facts-recall",
+              "value": "83.3% → 80.0%",
+              "label": "all-facts recall · full → compressed",
+              "definition": "All-facts recall, full-cache baseline to compressed retention, on the documented synthetic held-out questions.",
+              "comparison": {
+                "baseline": 83.3,
+                "compressed": 80,
+                "unit": "%"
+              }
+            }
+          ],
+          "section": "cp-experiment"
+        },
+        {
+          "id": "kv-concept",
+          "projectId": "kv",
+          "kind": "conceptual-illustration",
+          "source": null,
+          "sourceRevision": null,
+          "period": null,
+          "conditions": "Original explanatory artwork and simplified component flows. Not screenshots, deployment topology or execution evidence.",
+          "section": "cp-architecture-flow"
+        },
+        {
+          "id": "kv-limitations",
+          "projectId": "kv",
+          "kind": "known-limitation",
+          "description": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+          "section": "cp-limitations"
+        },
+        {
+          "id": "kv-missing",
+          "projectId": "kv",
+          "kind": "missing-evidence",
+          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "section": "cp-chapter-cp-media"
+        }
+      ],
+      "graphics": {
+        "identity": {
+          "file": "assets/graphics/kv-identity.svg",
+          "kind": "conceptual-illustration"
+        },
+        "blueprint": {
+          "file": "assets/graphics/kv-blueprint.svg",
+          "kind": "conceptual-illustration",
+          "scope": "Documented retention and evaluation sequence for the corrected experiment. General long-context reliability remains unestablished.",
+          "evidenceRefs": [
+            "kv-impact"
+          ],
+          "nodes": [
+            {
+              "id": "kv-node-model-context",
+              "projectNodeIndex": 0,
+              "projectNodeId": "model-context",
+              "assemblyStage": 0
+            },
+            {
+              "id": "kv-node-retained-states",
+              "projectNodeIndex": 1,
+              "projectNodeId": "retained-states",
+              "assemblyStage": 1
+            },
+            {
+              "id": "kv-node-decode-budget",
+              "projectNodeIndex": 2,
+              "projectNodeId": "decode-budget",
+              "assemblyStage": 2
+            },
+            {
+              "id": "kv-node-evaluation",
+              "projectNodeIndex": 3,
+              "projectNodeId": "evaluation",
+              "assemblyStage": 3
+            }
+          ],
+          "edges": [
+            {
+              "from": "kv-node-model-context",
+              "to": "kv-node-retained-states"
+            },
+            {
+              "from": "kv-node-retained-states",
+              "to": "kv-node-decode-budget"
+            }
+          ]
+        },
+        "charts": [
+          {
+            "id": "retained-kv-memory",
+            "file": "assets/graphics/kv-retained-kv-memory.svg",
+            "mobileFile": "assets/graphics/kv-retained-kv-memory-portrait.svg",
+            "evidenceRefs": [
+              "kv-impact"
+            ],
+            "unit": "MiB",
+            "rows": [
+              {
+                "id": "baseline",
+                "value": 42.53
+              },
+              {
+                "id": "compressed",
+                "value": 7.11
+              }
+            ]
+          },
+          {
+            "id": "all-facts-recall",
+            "file": "assets/graphics/kv-all-facts-recall.svg",
+            "mobileFile": "assets/graphics/kv-all-facts-recall-portrait.svg",
+            "evidenceRefs": [
+              "kv-impact"
+            ],
+            "unit": "%",
+            "rows": [
+              {
+                "id": "baseline",
+                "value": 83.3
+              },
+              {
+                "id": "compressed",
+                "value": 80
+              }
+            ]
+          }
+        ],
+        "deferred": null
+      },
+      "sections": [
+        "cp-chapter-cp-hero",
+        "cpStory",
+        "cp-problem",
+        "cp-solution",
+        "cp-chapter-cp-engineering",
+        "cp-implementation",
+        "cp-architecture-flow",
+        "cp-chapter-cp-function",
+        "cp-chapter-cp-media",
+        "cp-chapter-cp-results",
+        "cp-experiment",
+        "cp-research-charts",
         "cp-provenance",
         "cp-related-projects"
       ]

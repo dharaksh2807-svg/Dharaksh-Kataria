@@ -69,6 +69,8 @@ const identityBodies = {
   srmedu:'<path d="M20 30L64 10L108 30L64 50ZM20 50L64 70L108 50M20 70L64 90L108 70M20 90L64 110L108 90"/>',
   kv:'<rect x="12" y="26" width="104" height="76" rx="5"/><path d="M38 26V102M64 26V102M90 26V102M12 64H116"/><path d="M16 30H34V60H16ZM68 68H86V98H68Z" fill="#80512f"/>',
   projectmatch:'<path d="M28 28L64 64L100 28M28 100L64 64L100 100M28 28V100M100 28V100"/><circle cx="28" cy="28" r="10"/><circle cx="100" cy="28" r="10"/><circle cx="64" cy="64" r="12"/><circle cx="28" cy="100" r="10"/><circle cx="100" cy="100" r="10"/>',
+  custodian:'<rect x="16" y="16" width="60" height="82" rx="5"/><path d="M28 42H37L44 30L53 55L60 42H65M28 72H57"/><circle cx="85" cy="80" r="22"/><path d="M101 97L117 115"/>',
+  medibridge:'<rect x="12" y="16" width="42" height="34" rx="5"/><rect x="74" y="16" width="42" height="34" rx="5"/><rect x="42" y="80" width="44" height="34" rx="5"/><path d="M33 50V64H95V50M64 64V80M28 33H38M33 28V38M90 33H100M95 28V38M59 97H69M64 92V102"/>',
   metro:'<path d="M12 114L48 14M116 114L80 14M46 114L59 14M82 114L69 14M33 96H95M43 66H85M51 42H77"/><path d="M64 90V58M56 66L64 58L72 66"/>',
   oodp:'<path d="M39 18H28V50L16 64L28 78V110H39M89 18H100V50L112 64L100 78V110H89M48 40H80M48 64H72M48 88H80"/>',
   fairshift:'<path d="M64 18V110M24 110H104M18 38H110M30 38L14 78H46ZM98 38L82 78H114Z"/><circle cx="64" cy="24" r="7"/>'

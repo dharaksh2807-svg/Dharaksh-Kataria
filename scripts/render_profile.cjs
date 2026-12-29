@@ -24,7 +24,7 @@ module.exports = function profile(data, homepage, render) {
     </section>
     <nav class="profile-resources" aria-label="Professional resources">${links}<a data-resume-preview href="${escape(resume)}">Preview résumé</a><a href="${escape(email)}">${escape(email.slice(7).split('?')[0])}</a><a href="index.html?guide=about#about">Explore with Kio</a></nav>
     <section class="profile-stories" aria-labelledby="storiesTitle">
-      <div class="profile-section-heading"><p class="profile-kicker">SELECTED ENGINEERING</p><h2 id="storiesTitle">Three ways I build.</h2></div>
+      <div class="profile-section-heading"><p class="profile-kicker">SELECTED ENGINEERING</p><h2 id="storiesTitle">Selected engineering work.</h2></div>
       ${data.recruiterStories.map((story, i) => {
         const project = data.projects.find(p => p.id === story.id);
         if (!project) throw new Error(`Missing recruiter project ${story.id}`);

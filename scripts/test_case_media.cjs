@@ -43,7 +43,7 @@ const server = http.createServer((request, response) => {
     catch (error) { results.push({ name, status: 'failed', error: error.message }); console.error('FAIL', name, error.message); }
   }
   try {
-    assert.equal(slugs.length, 12);
+    assert.equal(slugs.length, 14);
     for (const width of [320, 390, 768, 1440]) for (const slug of slugs) {
       await test(`${slug} responsive ${width}`, async () => {
         const page = await pageFor(width);

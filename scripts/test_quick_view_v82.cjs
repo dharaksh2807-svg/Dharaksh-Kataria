@@ -215,7 +215,7 @@ async function runEngineSuite(engineName, browserType) {
     assert.equal(await page.locator('#quickView [data-resume-download]').isVisible(), true);
     assert.equal(await page.locator('#quickViewEmail').isVisible(), true);
     assert.equal(await page.locator('#quickView .quick-view-profile[href="profile.html"]').isVisible(), true);
-    assert.equal(await page.locator('#quickViewProjects .quick-view-project').count(), 3);
+    assert.equal(await page.locator('#quickViewProjects .quick-view-project').count(), 5);
 
     // Verify all expandable sections open/close and cover every canonical record
     const directory = page.locator('#qvSectionDirectory');

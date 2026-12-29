@@ -15,9 +15,10 @@ fs.mkdirSync(out, { recursive: true });
       await page.goto('http://127.0.0.1:4173/profile.html');
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('canvas,iframe').count(), 0);
-      assert.deepEqual(await page.locator('script[src]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('src').split('?')[0])), ['reading-documents.js','reading-tools.js']);
+      assert.deepEqual(await page.locator('script[src]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('src').split('?')[0])), ['https://cdn.vercel-insights.com/v1/script.js','reading-documents.js','reading-tools.js','guide.js']);
       assert.equal(requests.some(url => /\.js(?:\?|$)/.test(url)), false);
-      assert.equal(await page.locator('.profile-story').count(), 3);
+      assert.deepEqual(await page.locator('.profile-story').evaluateAll(stories => stories.map(story => story.dataset.project)),
+        ['srmedu', 'custodian', 'medibridge', 'projectmatch', 'kv']);
       assert.equal(await page.locator('h1').innerText(), 'Dharaksh\nKataria.');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       for (const story of await page.locator('.profile-story').all()) {
@@ -56,20 +57,20 @@ fs.mkdirSync(out, { recursive: true });
     await print.screenshot({ path: `${out}/print-layout.png`, fullPage: true });
     await print.pdf({ path: `${out}/profile-print.pdf`, preferCSSPageSize: true, printBackground: true });
     await print.close();
-    checks.push('Print styles retain all three stories, avoid story splits and fit A4 width');
+    checks.push('Print styles retain all five stories, avoid story splits and fit A4 width');
     const home = await browser.newPage();
     const errors = [];
     home.on('pageerror', error => errors.push(error.message));
     await home.goto('http://127.0.0.1:4173/#work');
     await home.locator('#quickViewTrigger').click();
-    assert.equal(await home.locator('#quickViewProjects .quick-view-project').count(), 3);
+    assert.equal(await home.locator('#quickViewProjects .quick-view-project').count(), 5);
     await home.locator('.quick-view-profile[href="profile.html"]').click();
     await home.waitForURL('**/profile.html');
     await home.locator('.profile-header a[href="index.html"]').last().click();
     await home.waitForURL('**/index.html');
     assert.deepEqual(errors, []);
     await home.close();
-    checks.push('Quick View keeps three stories and links to profile, with a working cinematic return');
+    checks.push('Quick View keeps five stories and links to profile, with a working cinematic return');
     fs.writeFileSync(`${out}/report.json`, JSON.stringify({ checks }, null, 2));
     console.log(JSON.stringify({ checks }, null, 2));
   } finally { await browser.close(); }

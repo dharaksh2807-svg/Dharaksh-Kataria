@@ -17,7 +17,9 @@ module.exports = function productionMetadata(root, outputs, interactionVersion) 
     if (!output.html || !output.file.endsWith('.html')) continue;
     const route = path.relative(site, output.file).split(path.sep).join('/');
     const canonical = origin + '/' + (route === 'index.html' ? '' : route);
-    const image = origin + (route.startsWith('projects/') ? '/assets/og/' + path.basename(route, '.html') + '.png' : '/assets/og-cover.png');
+    const projectImage = 'assets/og/' + path.basename(route, '.html') + '.png';
+    const hasProjectImage = route.startsWith('projects/') && fs.existsSync(path.join(site, projectImage));
+    const image = origin + '/' + (hasProjectImage ? projectImage : 'assets/og-cover.png');
     if (route !== 'index.html') {
       const prefix = route.startsWith('projects/') ? '../' : '';
       output.html = output.html.replace(/<link rel="stylesheet" href="(?:\.\.\/)?guide\.css[^"]*">|<script defer src="(?:\.\.\/)?guide\.js[^"]*"><\/script>/g, '');

@@ -14,7 +14,7 @@ window.PORTFOLIO = {
       category: 'product', categories: ['EDTECH', 'PRODUCT ENGINEERING'], year: '2026', status: 'LIVE PRODUCT',
       highlights: [['Content', '67 subjects · 6 semesters'], ['Delivery', 'Offline-first PWA'], ['Integrations', 'Firebase · Drive · BYOK tutor']],
       theme: 'study', size: 'wide', role: 'Independent creator & developer',
-      link: 'https://www.srmedu.in/', linkLabel: 'Visit live platform', source: null,
+      link: 'https://www.srmedu.in/', linkLabel: 'Visit live platform', source: 'https://github.com/dharaksh2807-svg/SRMedu',
       lead: 'Making university learning less fragmented, more focused, and actually useful.',
       problem: 'Notes, slides, exam papers and study tools often live in disconnected folders and apps. Finding the right material — and figuring out what matters — takes time students do not have.',
       solution: 'An independent academic workspace organizing 67 listed subjects across six semesters, with previous-year question analysis, topic heatmaps, an embedded compiler, formula tools, active recall and subject-aware AI support.',
@@ -38,6 +38,98 @@ window.PORTFOLIO = {
       concepts: ['Exam-intelligence architecture', 'Offline-first content access', 'Study workflows', 'Multi-model learning assistance']
     },
     {
+      id: 'custodian',
+      systemFlow: { layout: 'pipeline', nodes: [
+        { id: 'anomaly', name: 'Abnormal signal', layer: 'Data platform metrics', detail: 'A pipeline anomaly or imported incident gives the investigator a bounded starting point.', connects: [1] },
+        { id: 'evidence', name: 'Gather evidence', layer: 'Read-only tools', detail: 'Typed tools inspect curated operational views or imported evidence. Source systems are accessed read-only.', connects: [2] },
+        { id: 'verification', name: 'Verify diagnosis', layer: 'Deterministic Python checks', detail: 'Host-side verification checks whether the captured evidence supports the root cause and proposed intervention.', connects: [3] },
+        { id: 'review', name: 'Engineer review', layer: 'Approval package', detail: 'A reviewer sees the proposed change, the supporting evidence and unresolved risks. Recording approval does not apply the change.', connects: [] }
+      ] },
+      num: '02', title: 'Custodian', short: 'Read-only incident investigation with evidence-backed remediation proposals for engineer review.',
+      category: 'product', categories: ['APPLIED AI', 'DATA RELIABILITY', 'HACKATHON'], year: '2026', status: 'LEVEL 2 SUBMISSION',
+      theme: 'custodian', size: 'normal', role: 'Software lead · Team Vibe',
+      link: 'https://custodian-production-aa92298d.up.railway.app/', linkLabel: 'Open hosted application', source: 'https://github.com/dharaksh2807-svg/custodian',
+      lead: 'From an abnormal signal to an engineering decision.',
+      problem: 'Pipeline failures surface as metrics, logs and symptoms across multiple stages. Engineers need to know which observation supports a diagnosis before they can review a change.',
+      solution: 'I led development of the investigator, evidence checks and review workflow for Team Vibe’s IIT Madras SHAASTRA 2027 × FedEx SMART Center Level 2 submission.',
+      architecture: 'A browser dashboard calls a Python/FastAPI service with typed tools, PostgreSQL evidence views, Gemini-assisted investigation and deterministic checks before recommendations reach the review workflow.',
+      decision: 'Keep production-like source access read-only and persist case evidence and review decisions separately. The workflow can prepare a package while an engineer retains control of the proposed intervention.',
+      impact: {
+        kind: 'hosted-verification', label: 'Published hosted incident',
+        period: '28 Dec 2026', scope: 'One hosted synthetic warehouse-loader case. The investigator identified a producer setting that conflicted with the captured quorum contract.',
+        metrics: [
+          { id: 'quorum-proposal', value: '1 → 3', label: 'proposed producer quorum' },
+          { id: 'investigation-time', value: '5.543 s', label: 'recorded investigation time' }
+        ],
+        limitation: 'Human review remained pending. The change was not executed. This is one recorded run, not a latency benchmark.',
+        source: { label: 'Reliability sprint · hosted evidence', href: 'https://github.com/dharaksh2807-svg/custodian/blob/main/submission/evidence/reliability-sprint/README.md' }
+      },
+      proof: 'In the published hosted case, Custodian linked the warehouse-loader failure to a quorum mismatch and packaged a proposal to change the producer setting from 1 to 3.',
+      note: 'This is a hackathon submission evaluated on scoped incidents. Recommendations can abstain when evidence is incomplete. Approval records a decision without altering a source system.',
+      technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Gemini', 'TypeScript', 'Playwright'],
+      concepts: ['Read-only evidence', 'Root-cause investigation', 'Human review', 'Configuration validation']
+    },
+    {
+      id: 'medibridge',
+      systemFlow: { layout: 'pipeline', nodes: [
+        { id: 'inventory', name: 'Inventory & demand', layer: 'Batch and consumption records', detail: 'Facility stock, expiry dates and consumption histories supply the planning inputs.', connects: [1] },
+        { id: 'forecast', name: 'Identify risk', layer: 'Deterministic forecasting', detail: 'Forecasts surface expected stockouts and unused expiry risk from tracked data.', connects: [2] },
+        { id: 'options', name: 'Compare options', layer: 'Redistribution & procurement', detail: 'The prototype evaluates redistribution and reorder options under explicit supply and eligibility constraints.', connects: [3] },
+        { id: 'approval', name: 'Review a proposal', layer: 'Role-scoped application', detail: 'Authorized roles govern operational actions. Public evaluators can inspect the synthetic workflow in read-only mode.', connects: [] }
+      ] },
+      num: '03', title: 'MediBridge', short: 'A synthetic-data planning prototype for medicine stockouts, expiry, redistribution and procurement.',
+      category: 'product', categories: ['HEALTHCARE OPERATIONS', 'FULL STACK', 'HACKATHON'], year: '2026', status: 'HACKATHON PROTOTYPE',
+      theme: 'medibridge', size: 'normal', role: 'Developer · public challenge submission',
+      link: 'https://medibridge-theta-eight.vercel.app/', linkLabel: 'Open read-only evaluator', source: 'https://github.com/dharaksh2807-svg/medicbridge',
+      lead: 'Make the replenishment decision before a shelf runs empty.',
+      problem: 'Medicine supply teams must spot likely shortages and avoidable expiry early enough to move stock or order replacements.',
+      solution: 'I built a planning prototype that connects stock and demand records to expiry and stockout forecasts, then presents redistribution and procurement options for human review.',
+      architecture: 'Next.js and TypeScript over PostgreSQL and Prisma, with deterministic planning rules, authorized operator workflows and optional advisory explanations.',
+      decision: 'Keep inventory and planning rules authoritative. The public evaluator uses synthetic data, facility-scoped viewing and enforced write denial.',
+      impact: {
+        kind: 'hosted-verification', label: 'Published hosted acceptance',
+        period: '9 Dec 2026', scope: 'Public synthetic evaluator on the documented submission release. The acceptance record covers scoped inspection, simulator behavior and write denial.',
+        metrics: [{ id: 'evaluator-write-status', value: 'HTTP 403', label: 'for attempted evaluator writes' }],
+        limitation: 'The exercised data and facilities were synthetic. These checks do not establish clinical performance or production adoption.',
+        source: { label: 'Submission · hosted verification', href: 'https://github.com/dharaksh2807-svg/medicbridge#verification-and-judging-evidence' }
+      },
+      proof: 'The public submission records hosted read-only access, five evaluator capability areas and server-side rejection of writes.',
+      note: 'The public demo uses synthetic data. AI explanations are advisory and the public evaluator offers a deterministic preview.',
+      technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'React', 'Gemini'],
+      concepts: ['Stockout forecasting', 'Expiry management', 'Redistribution', 'Role-scoped decisions']
+    },
+    {
+      id: 'projectmatch',
+      systemFlow: { layout: 'pipeline', nodes: [
+        { id: 'collaboration-ui', name: 'Collaboration UI', layer: 'Next.js / TypeScript', detail: 'Project and skill profiles, role applications and messaging form the collaboration interface.', connects: [1] },
+        { id: 'application-workflows', name: 'Application workflows', layer: 'NextAuth / weighted matching', detail: 'Authenticated workflows coordinate weighted compatibility, recruitment, messaging and configurable AI provider calls.', connects: [2] },
+        { id: 'relational-persistence', name: 'Relational persistence', layer: 'Prisma / PostgreSQL', detail: 'The repository confirms 28 Prisma schema models for the project’s relational data.', connects: [3] },
+        { id: 'test-infrastructure', name: 'Test infrastructure', validation: true, layer: 'Vitest / Playwright', detail: 'The documented test stack covers application behavior. Performance and ranking claims still depend on their test or organizer evidence.', connects: [] }
+      ] },
+      decision: "Weighted compatibility makes ranking explicit. Its usefulness still needs evaluation with real teams and configured provider services.",
+      preview: { src: 'assets/media/projectmatch-capture-01.webp', alt: 'ProjectMatch public collaboration platform', label: 'PUBLIC INTERFACE · 19 NOV 2026', width: 1280, height: 800 }, num: '04', title: 'ProjectMatch', short: 'Student team formation with deterministic compatibility scoring and hackathon discovery.',
+      category: 'product', categories: ['FULL STACK', 'COLLABORATION'], year: '2026', status: 'LIVE DEMO',
+      theme: 'match', size: 'normal', role: 'Independent developer',
+      link: 'https://projectmatch-phi.vercel.app/', linkLabel: 'Explore the app', source: 'https://github.com/dharaksh2807-svg/projectmatch',
+      lead: 'A better way to find the right people for ambitious projects.',
+      problem: 'Student teams commonly form through existing networks rather than aligning around complementary skills, time availability and project needs.',
+      solution: 'A collaboration and hackathon-discovery platform with a deterministic five-factor score based on skills, availability, interests, experience and reputation.',
+      architecture: 'Next.js + TypeScript, PostgreSQL with 28 Prisma models, NextAuth, provider SDKs, test infrastructure with Vitest and Playwright.',
+      impact: {
+        kind: 'repository-structure', label: 'Repository-supported engineering',
+        period: 'Repository revision · 24 Oct 2026 UTC', scope: 'Model declarations counted in prisma/schema.prisma.',
+        metrics: [{ id: 'prisma-models', value: '28', label: 'Prisma model declarations' }],
+        limitation: 'Schema scope is documented. Ranking quality and performance claims require separate evidence.',
+        source: { label: 'Prisma schema · pinned revision', href: 'https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/prisma/schema.prisma' }
+      },
+      get proof() {
+        return `${this.impact.metrics[0].value} Prisma schema models confirmed in repository. Hackathon ranking and performance metrics remain organizer / test-evidence dependent.`;
+      },
+      note: 'Development is ongoing. Features depend on application configuration and external service availability.',
+      technologies: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Playwright'],
+      concepts: ['Weighted ranking', 'Relational data modeling', 'Authentication', 'Project collaboration']
+    },
+    {
       id: 'kv',
       systemFlow: { layout: 'pipeline', nodes: [
         { id: 'model-context', name: 'Model & context', layer: 'Qwen2.5-1.5B', detail: 'PyTorch and Hugging Face Transformers provide the model used in the documented long-context experiments.', connects: [1] },
@@ -46,7 +138,7 @@ window.PORTFOLIO = {
         { id: 'evaluation', name: 'Evaluate & compare', validation: true, layer: 'Reproducible artifacts', detail: 'Reproducible seeds and independently checked benchmark artifacts support the corrected 60-question experiment. General reliability remains unestablished.', connects: [] }
       ] },
       decision: "Retaining fewer KV states lowers retained-cache size. The documented recall difference and unresolved consistency issues constrain the result.",
-      num: '02', title: 'Less memory. More context.', short: 'Researching KV-cache compression for long-context LLMs.',
+      num: '05', title: 'Less memory. More context.', short: 'Researching KV-cache compression for long-context LLMs.',
       category: 'research', categories: ['LLM SYSTEMS', 'RESEARCH'], year: '2026', status: 'EXPERIMENTAL',
       theme: 'kv', size: 'normal', role: 'Research contributor · Team AutonomOS',
       link: 'https://github.com/dharaksh2807-svg/iitB/blob/main/PHASE3_RESEARCH_REPORT.md', linkLabel: 'Explore the research', source: 'https://github.com/dharaksh2807-svg/iitB',
@@ -74,37 +166,6 @@ window.PORTFOLIO = {
       concepts: ['Memory-efficient inference', 'Retention policies', 'Reproducible evaluation', 'Failure analysis']
     },
     {
-      id: 'projectmatch',
-      systemFlow: { layout: 'pipeline', nodes: [
-        { id: 'collaboration-ui', name: 'Collaboration UI', layer: 'Next.js / TypeScript', detail: 'Project and skill profiles, role applications and messaging form the collaboration interface.', connects: [1] },
-        { id: 'application-workflows', name: 'Application workflows', layer: 'NextAuth / weighted matching', detail: 'Authenticated workflows coordinate weighted compatibility, recruitment, messaging and configurable AI provider calls.', connects: [2] },
-        { id: 'relational-persistence', name: 'Relational persistence', layer: 'Prisma / PostgreSQL', detail: 'The repository confirms 28 Prisma schema models for the project’s relational data.', connects: [3] },
-        { id: 'test-infrastructure', name: 'Test infrastructure', validation: true, layer: 'Vitest / Playwright', detail: 'The documented test stack covers application behavior. Performance and ranking claims still depend on their test or organizer evidence.', connects: [] }
-      ] },
-      decision: "Weighted compatibility makes ranking explicit. Its usefulness still needs evaluation with real teams and configured provider services.",
-      preview: { src: 'assets/media/projectmatch-capture-01.webp', alt: 'ProjectMatch public collaboration platform', label: 'PUBLIC INTERFACE · 19 NOV 2026', width: 1280, height: 800 }, num: '03', title: 'ProjectMatch', short: 'Skills-based team matching and project collaboration.',
-      category: 'product', categories: ['FULL STACK', 'COLLABORATION'], year: '2026', status: 'LIVE DEMO',
-      theme: 'match', size: 'normal', role: 'Independent developer',
-      link: 'https://projectmatch-phi.vercel.app/', linkLabel: 'Explore the app', source: 'https://github.com/dharaksh2807-svg/projectmatch',
-      lead: 'A better way to find the right people for ambitious projects.',
-      problem: 'Student teams commonly form through existing networks rather than aligning around complementary skills, time availability and project needs.',
-      solution: 'A skills-based collaboration and hackathon-discovery platform with weighted compatibility, role applications, project workflows, messaging and multi-model AI tooling.',
-      architecture: 'Next.js + TypeScript, PostgreSQL with 28 Prisma models, NextAuth, provider SDKs, test infrastructure with Vitest and Playwright.',
-      impact: {
-        kind: 'repository-structure', label: 'Repository-supported engineering',
-        period: 'Repository revision · 24 Oct 2026 UTC', scope: 'Model declarations counted in prisma/schema.prisma.',
-        metrics: [{ id: 'prisma-models', value: '28', label: 'Prisma model declarations' }],
-        limitation: 'Schema scope is documented. Ranking quality and performance claims require separate evidence.',
-        source: { label: 'Prisma schema · pinned revision', href: 'https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/prisma/schema.prisma' }
-      },
-      get proof() {
-        return `${this.impact.metrics[0].value} Prisma schema models confirmed in repository. Hackathon ranking and performance metrics remain organizer / test-evidence dependent.`;
-      },
-      note: 'Development is ongoing. Features depend on application configuration and external service availability.',
-      technologies: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Playwright'],
-      concepts: ['Weighted ranking', 'Relational data modeling', 'Authentication', 'Project collaboration']
-    },
-    {
       id: 'metro',
       systemFlow: { layout: 'pipeline', nodes: [
         { id: 'generated-track', name: 'Generated track', layer: 'Procedural generation', detail: 'Procedural tracks and obstacles create the runner’s changing environment.', connects: [1] },
@@ -113,7 +174,7 @@ window.PORTFOLIO = {
         { id: 'gameplay-regression', name: 'Gameplay regression', validation: true, layer: 'Tests in development', detail: 'Automated gameplay regression tests are in development. Solvability and collision behavior need evidence across generated sequences.', connects: [] }
       ] },
       decision: "Procedural generation creates variety. Solvability and collision behavior need gameplay regression evidence across generated sequences.",
-      num: '04', title: 'Metro Runner 3D', short: 'An endless runner built from geometry, systems and timing.',
+      num: '06', title: 'Metro Runner 3D', short: 'An endless runner built from geometry, systems and timing.',
       category: 'interactive', categories: ['REAL-TIME 3D', 'GAME DEVELOPMENT'], year: '2026', status: 'IN DEVELOPMENT',
       theme: 'metro', size: 'compact', role: 'Independent developer',
       link: null, linkLabel: null, source: null,
@@ -135,7 +196,7 @@ window.PORTFOLIO = {
         { id: 'revision-assistance', name: 'Revision & assistance', layer: 'Study workflows / AI support', detail: 'Revision workflows and AI support complement the teaching material. AI integration depends on its external services.', connects: [] }
       ] },
       decision: "Embedded execution supports experimentation. External compiler and AI integrations introduce service dependencies.",
-      preview: { src: 'assets/media/oodp-capture-01.webp', alt: 'OODP Mastery public learning interface', label: 'PUBLIC INTERFACE · 19 NOV 2026', width: 1280, height: 800 }, num: '05', title: 'OODP Mastery', short: 'C++ learning through explanations, runtime models and executable examples.',
+      preview: { src: 'assets/media/oodp-capture-01.webp', alt: 'OODP Mastery public learning interface', label: 'PUBLIC INTERFACE · 19 NOV 2026', width: 1280, height: 800 }, num: '07', title: 'OODP Mastery', short: 'C++ learning through explanations, runtime models and executable examples.',
       category: 'product', categories: ['EDTECH', 'C++ LEARNING'], year: '2026', status: 'LIVE PRODUCT',
       theme: 'oodp', size: 'compact', role: 'Independent creator & developer',
       link: 'https://oops-mastery.netlify.app/', linkLabel: 'Explore learning platform', source: 'https://github.com/dharaksh2807-svg/oops-mastery.',
@@ -170,7 +231,7 @@ window.PORTFOLIO = {
         { id: 'focused-validation', name: 'Focused validation', validation: true, layer: 'App / SQL audit', detail: 'The repository pre-submission audit records 62 passing focused app/SQL tests. Production readiness remains unverified.', connects: [] }
       ] },
       decision: "Database transactions and row-level security centralize correctness constraints. The documented local tests leave production readiness unverified.",
-      num: '06', title: 'FairShift', short: 'Making work hours, wages and disputes easier to understand.',
+      num: '08', title: 'FairShift', short: 'Making work hours, wages and disputes easier to understand.',
       category: 'product', categories: ['FULL STACK', 'HACKATHON'], year: '2026', status: 'HACKATHON PROTOTYPE',
       theme: 'fair', size: 'compact', role: 'Independent developer',
       link: null, linkLabel: null, source: 'https://github.com/dharaksh2807-svg/hackathon',

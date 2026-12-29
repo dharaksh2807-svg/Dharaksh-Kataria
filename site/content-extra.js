@@ -5,20 +5,12 @@ const entry=(id,name,kind,status,stack,live,source,lead,problem,solution,archite
  id,name,title:name,kind,status,stack,live,source,lead,problem,solution,architecture,proof,note,technologies,features,year:'2026',num:'ARCHIVE',categories:[kind],theme:'archive',role:'Independent project / see notes',short:lead,category:'archive'
 });
 d.recruiterStories = [
-    {
-      id: 'srmedu',
-      value: 'Bringing academic resources and study tools into a modular workspace, with offline-first content access and configured cloud integrations.'
-    },
-    {
-      id: 'kv',
-      title: 'KV-cache Research',
-      value: 'Building and evaluating observation-guided cache retention, with exact decode-budget enforcement, reproducible benchmarks and failure analysis.'
-    },
-    {
-      id: 'projectmatch',
-      value: 'Connecting skills-based compatibility with authenticated project workflows, messaging and relational data modeling.'
-    }
-  ];
+  { id: 'srmedu', value: 'Built an offline-first study workspace around a six-semester catalogue, past-paper analysis and modular practice tools. Firebase and Drive support cloud-backed workflows.' },
+  { id: 'custodian', value: 'Led software development for a read-only incident investigator that checks a proposed diagnosis against observed evidence and prepares an engineering review package.' },
+  { id: 'medibridge', value: 'Built a synthetic medicine supply planner that connects stockout and expiry forecasts to deterministic redistribution and procurement options.' },
+  { id: 'projectmatch', value: 'Built role discovery and team formation around an auditable five-factor compatibility score, backed by authenticated workflows and relational data.' },
+  { id: 'kv', title: 'KV-cache Research', value: 'Evaluated record-aware retention under strict decode budgets with reproducible benchmarks and explicit failure analysis.' }
+];
 d.archive=[
 entry('regula','RegulaStream','STREAMING RAG / AI SYSTEMS','RESEARCH PROTOTYPE','Python · FastAPI · WebSockets · RRF',null,'https://github.com/dharaksh2807-svg/samsung-prisma','Retrieval before the question ends.','Conventional RAG waits until a complete user query arrives, creating avoidable latency.','Created a speculative retrieval pipeline with multi-intent decomposition, session-aware refinements and citation-ID validation.','Streaming WebSockets, FastAPI, BM25 + Gemini dense embeddings fused with reciprocal rank fusion, React monitoring and Docker packaging.','Repository benchmark describes 20 simulated sessions, 95% early retrieval and 90% multi-intent detection.','The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.',['Python','FastAPI','React','WebSockets','BM25','Gemini','Docker'],['Speculative streaming retrieval','Multi-intent detection','Hybrid ranking','Citation identifier filtering','Live telemetry']),
 entry('revalue','ReValue','CIRCULAR ECONOMY','INTERACTIVE PROTOTYPE','React 19 · Vite · Recharts · Leaflet','https://revalue-gray.vercel.app/',null,'Making material recovery systems understandable.','Recycling and waste flows span routing, traceability, infrastructure, policy and procurement.','Built an interactive industrial operations prototype with material passports, environmental calculators, simulated logistics and visual dashboards.','React/Vite application with in-memory prototype state, Recharts, Leaflet maps and QR-code generators.','Owner-provided records describe an interactive feature registry. Backend and infrastructure work remains proposed.','The backend, IoT infrastructure and trading settlement remain proposed. The public source link is currently unavailable.',['React','Vite','Leaflet','Recharts','QR codes'],['Material passports','Circularity simulations','Facility maps','Environmental models','Simulated fleet telemetry']),
@@ -79,6 +71,8 @@ const details={
  srmedu:{period:'September 2026 — ongoing',features:['67 subject listings / six semesters','Historical previous-year question analysis','Topic recurrence and exam heatmaps','Subject-aware AI study companion','Viva, MCQ and exam practice modes','Embedded C / C++ / Java / Python code runner','Interactive formula vault and scratchpad','CGPA and target-grade calculator','Google Drive document viewer','Firebase account and progress modules','Offline-first PWA service-worker caching','24 documented interface themes','JSON import / export of learning progress','AI-assisted subject preparation']},
  kv:{period:'October–November 2026',features:['Physical post-decode KV-cache pruning','Strict retained-token budget enforcement','RoPE absolute-position handling','Observation-guided chunk selection','Record-aware and reserved selection variants','StreamingLLM-style baseline comparison','Sliding-window retention comparison','Static H2O prefill approximation','Needle-in-a-haystack recall benchmarks','Hardware timing and cache-byte telemetry','Independent seeds and reproducibility checks','Explicit benchmark failures and limitations']},
  projectmatch:{period:'August–October 2026 · ongoing updates',features:['Skills-based candidate and project search','Weighted team compatibility ranking','Project and role application workflows','Hackathon discovery and deduplication','Campus and national opportunity streams','Availability and interest matching','NextAuth authentication','Messaging and direct conversations','Peer reviews and reputation fields','Notifications and invitations','Encrypted per-user AI API keys','Gemini / Claude / OpenAI AI studio','PromptBattle comparison workflows','Prisma/PostgreSQL relational data model']},
+ custodian:{period:'December 2026 · SHAASTRA 2027 Level 2',features:['Anomaly and imported incident entry points','Bounded evidence collection with read-only tools','Source-cited root-cause diagnosis','Deterministic checking of provider proposals','Remediation and rollback considerations','Approval records without application writes']},
+ medibridge:{period:'December 2026 · public challenge submission',features:['Batch and facility inventory views','Demand and stockout forecasting','Expiry-risk review','Redistribution and procurement planning','Role-scoped synthetic evaluator','Advisory explanations and a deterministic evaluator preview']},
  metro:{period:'November 2026 — in development',features:['Three-lane buffered input controller','Jump / slide / mid-air fast drop','Moving trains and ramp traversal','Procedural track-chunk streaming','Train-rooftop collision and climbing','Multiple environments and theme selection','Difficulty scaling and hard mode','Coin paths and collections','Hoverboard and jetpack mechanics','Other power-up timers and HUD','Characters, outfit and board stores','Missions, achievements and progression','Web Audio API game sound design','Keyboard, touch and gamepad inputs','Automated gameplay regression suites','Developer collision diagnostics'],metrics:[['3','MOVEMENT LANES'],['17','DOCUMENTED WORLD THEME NAMES'],['PRIVATE','GAME WEBSITE'],['ACTIVE','VISUAL & GAMEPLAY DEVELOPMENT']]},
  oodp:{period:'May 2026 — ongoing',features:['Five-unit C++ and OODP curriculum','30+ topic breakdowns','100+ documented programming examples','49 solved previous-year questions','Twelve-stage learning methodology','Runtime memory models and dry runs','Classes, polymorphism, inheritance','Templates, exceptions and C++ STL','UML and conceptual diagrams','In-browser C++ execution','AI-assisted explanations','English and Hinglish teaching','Exam prediction and revision workflows','Last-Nighter emergency preparation']},
  fairshift:{period:'27 October 2026 · hackathon',features:['Worker and employer dashboards','Shift creation and attendance tracking','Check-in and check-out validation','Construction and campus pay rules','Overtime and break calculations','Integer-paise financial arithmetic','Immutable shift-rate snapshots','Discrepancy detection','Worker dispute and employer resolution','Role and organization isolation','PostgreSQL RLS permission checks','Transactional SQL functions','Keyboard accessibility and responsive UI','Local SQL regression and Playwright checks']}
@@ -98,7 +92,9 @@ d.timeline=[
 {date:'SEP 2026',tag:'INDEPENDENT PLATFORM',title:'SRM Smart Study Hub',detail:'An academic companion built around modular course and exam data.',id:'srmedu'},
 {date:'OCT 2026',tag:'SECURE BACKEND',title:'FairShift',detail:'Shift, wage transparency and PostgreSQL authorization.',id:'fairshift'},
 {date:'OCT–NOV 2026',tag:'APPLIED RESEARCH',title:'KV-Cache Compression',detail:'Memory-constrained inference experiments and corrected evaluation.',id:'kv'},
-{date:'NOV 2026 →',tag:'REAL-TIME 3D',title:'Metro Runner 3D',detail:'Procedural tracks, interaction and world-building in progress.',id:'metro'}
+{date:'NOV 2026 →',tag:'REAL-TIME 3D',title:'Metro Runner 3D',detail:'Procedural tracks, interaction and world-building in progress.',id:'metro'},
+{date:'DEC 2026',tag:'HEALTHCARE OPERATIONS',title:'MediBridge',detail:'A synthetic-data evaluator for medicine stockout, expiry and replenishment planning.',id:'medibridge'},
+{date:'DEC 2026',tag:'DATA RELIABILITY',title:'Custodian',detail:'The SHAASTRA 2027 Level 2 case packages a source-backed proposal for engineer review.',id:'custodian'}
 ];
 
 })();

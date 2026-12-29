@@ -68,4 +68,4 @@ try{
   assert(html.includes('guide.js?v='+sha(path.join(temp,'site/guide.js'))));
   assert(html.includes('interaction-system.js?v='+pairHash));
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
-console.log('PASS 16 canonical/social routes, content hashes, sitemap, robots, curated output, header policy, Node LTS, body invariance and stale-content rejection');
+console.log('PASS 18 canonical/social routes, content hashes, sitemap, robots, curated output, header policy, Node LTS, body invariance and stale-content rejection');

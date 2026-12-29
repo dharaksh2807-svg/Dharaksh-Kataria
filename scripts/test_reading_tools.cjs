@@ -33,7 +33,7 @@ async function goto(page, route) {
   if(page.scriptsEnabled) await page.waitForFunction(()=>window.readingNavigationSettled!==false);
 }
 (async()=>{
-  assert.equal(catalog.documents.length,12,'Only actual public cases, no unapproved journal drafts');
+  assert.equal(catalog.documents.length,14,'Only actual public cases, no unapproved journal drafts');
   assert.equal(sha(fs.readFileSync('site/'+catalog.resume)),'dd45a5bb4d75d5a027ab00422d1d02f9597afb37d16abd130c790b1d4adc4e4a');
   for (const record of catalog.documents) {
     const html = fs.readFileSync('site/'+record.route,'utf8');
@@ -132,7 +132,7 @@ async function goto(page, route) {
       await goto(blocked,'projects.html#continue-reading');
       assert(await blocked.locator('[data-reading-status]').innerText().then(text=>text.includes('unavailable')));
       assert(await blocked.locator('[data-reading-opt-in]').isDisabled());
-      assert.equal(await blocked.locator('.directory-card').count(),12);
+      assert.equal(await blocked.locator('.directory-card').count(),14);
       assert.deepEqual(blocked.errors,[]);
       await blocked.close();
       const nojs = await pageFor(browser,{javaScriptEnabled:false,viewport:{width:390,height:844}});

@@ -9,7 +9,7 @@ This repository contains my portfolio: a responsive collection of project case s
 ## What you’ll find
 
 - **An interactive engineering universe** organized into Learning, Collaboration, AI Research, and 3D Creation districts. Explore with pointer, touch, or keyboard; use the inspector to open project stories.
-- **12 project case studies** with implementation context, technical diagrams, evidence links, limitations, and related work. The case studies cover education, full-stack applications, AI systems, research, and interactive experiences.
+- **14 project case studies** with implementation context, technical diagrams, evidence links, limitations, and related work. The case studies cover education, full-stack applications, AI systems, research, and interactive experiences.
 - **A searchable project index** with filters, shareable result URLs, capability connections, and related-project explanations.
 - **A recruiter edition** that presents selected projects in a compact, print-friendly format.
 - **Accessible media and reading controls**, including screenshot galleries, optional walkthroughs, keyboard-operable figure inspection, and résumé reading options.

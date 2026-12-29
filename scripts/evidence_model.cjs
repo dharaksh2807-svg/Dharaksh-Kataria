@@ -4,6 +4,7 @@ const kinds = {
   'documented-experiment': 'Documented experiment',
   'repository-fact': 'Repository-backed fact',
   'owner-analytics': 'Owner-reported analytics',
+  'project-hosted-result': 'Project-reported hosted result',
   'local-test-result': 'Source-reported local test result',
   'independently-verified': 'Independently verified evidence',
   'conceptual-illustration': 'Conceptual illustration',
@@ -17,7 +18,8 @@ const impactKinds = {
   experimental: 'documented-experiment',
   'repository-structure': 'repository-fact',
   'owner-analytics': 'owner-analytics',
-  'repository-audit': 'local-test-result'
+  'repository-audit': 'local-test-result',
+  'hosted-verification': 'project-hosted-result'
 };
 const definitions = {
   'active-users': 'Active-user count as reported in the résumé. The underlying analytics configuration and raw export are unavailable.',
@@ -25,6 +27,9 @@ const definitions = {
   'retained-kv-memory': 'Mean retained key/value cache size, full-cache baseline to compressed retention. This is not peak process memory.',
   'all-facts-recall': 'All-facts recall, full-cache baseline to compressed retention, on the documented synthetic held-out questions.',
   'prisma-models': 'Number of Prisma model declarations counted in the linked schema revision. This does not measure ranking quality or performance.',
+  'quorum-proposal': 'Observed setting and proposed producer quorum in the published synthetic incident. The recommendation was not applied.',
+  'investigation-time': 'Recorded investigation execution time for the single published hosted run.',
+  'evaluator-write-status': 'HTTP response recorded when a read-only evaluator attempted a write in the hosted acceptance checks.',
   'app-sql-tests': 'Pass/skip counts reported by the linked focused local application/SQL audit. This is not a production readiness measure.'
 };
 function metricRecord(metric) {

@@ -6,8 +6,9 @@ function options(values, label) {
 }
 function graph(model) {
   const projects=model.projects.filter(project=>project.capabilities.length);
+  const height = Math.max(460, 58 + (projects.length - 1) * 48);
   return `<figure class="dna-figure"><div class="dna-map-scroll" tabindex="0" role="region" aria-label="Scrollable technical connection map">
-    <svg viewBox="0 0 1000 460" role="img" aria-labelledby="dnaMapTitle dnaMapDescription">
+    <svg viewBox="0 0 1000 ${height}" role="img" aria-labelledby="dnaMapTitle dnaMapDescription">
       <title id="dnaMapTitle">Documented technical connections</title><desc id="dnaMapDescription">${model.capabilities.length} capabilities connect to ${projects.length} project records. Every connection and its implementation and evidence links are listed in the expandable text below.</desc>
       <g class="dna-edges">${model.capabilities.map((capability,i)=>capability.projects.map(project=>{
         const target=projects.findIndex(p=>p.id===project.id);

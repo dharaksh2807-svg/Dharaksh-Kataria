@@ -63,7 +63,7 @@ async function record(name, run) {
       assert.equal(await page.locator('#quickView').evaluate(node => node.matches(':modal')), true);
       assert.equal(await page.locator('#quickView').getAttribute('aria-labelledby'), 'quickViewTitle');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'quickViewClose');
-      assert.equal(await page.locator('.quick-view-project').count(), 3);
+      assert.equal(await page.locator('.quick-view-project').count(), 5);
       assert.deepEqual(await page.locator('.quick-view-case').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))), [
         'projects/srmedu.html#cp-chapter-cp-results', 'projects/kv.html#cp-chapter-cp-results', 'projects/projectmatch.html#cp-chapter-cp-results'
       ]);

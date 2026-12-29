@@ -16,7 +16,7 @@ for (const file of ['projects.js','content-extra.js']) vm.runInNewContext(fs.rea
 const projects = [...context.window.PORTFOLIO.projects,...context.window.PORTFOLIO.archive];
 const checks = [];
 (async () => {
-  assert.equal(model.projects.length,12);
+  assert.equal(model.projects.length,14);
   const recordIds = [];
   for (const entry of model.projects) {
     const project = projects.find(p => p.id === entry.id);
@@ -75,7 +75,7 @@ const checks = [];
     assert(await noJS.locator('#cp-experiment').isVisible());
     await noJS.screenshot({path:`${out}/no-js-experiment.png`});
     await noJS.close();
-    checks.push('All 12 no-JavaScript case routes retain direct limitations entry, unique anchors, native expandable sources and working local references');
+    checks.push('All 14 no-JavaScript case routes retain direct limitations entry, unique anchors, native expandable sources and working local references');
 
     for (const width of [1440,390]) {
       const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});

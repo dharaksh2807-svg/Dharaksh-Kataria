@@ -25,6 +25,18 @@ module.exports = {
       {label:'Application authentication',href:'https://github.com/dharaksh2807-svg/projectmatch/blob/5aef8e85f786382ca7dbf42311092e6d4c7eb9c3/src/lib/auth.ts'}
     ]
   },
+  custodian: {
+    nodes: ['anomaly', 'evidence', 'verification', 'review'],
+    scope: 'Read-only evidence collection, host verification and review packaging for the documented incident workflow.',
+    evidenceRefs: ['custodian-impact'],
+    sources: [{label:'Level 2 workflow and architecture',href:'https://github.com/dharaksh2807-svg/custodian#architecture-and-security'}]
+  },
+  medibridge: {
+    nodes: ['inventory', 'forecast', 'options', 'approval'],
+    scope: 'Synthetic inventory and planning workflow with role-scoped review and a read-only public evaluator.',
+    evidenceRefs: ['medibridge-impact'],
+    sources: [{label:'Submission architecture',href:'https://github.com/dharaksh2807-svg/medicbridge#architecture'}]
+  },
   oodp: {
     nodes: ['learning-interface', 'runtime-explanations', 'cpp-execution', 'revision-assistance'],
     scope: 'Learning-interface capabilities documented in the project README. Provider internals and deployment topology remain unrecorded.',

@@ -14,7 +14,7 @@ const checks = [];
 const errors = [];
 const geometryFailures = [];
 const widths = [390, 768, 1024, 1440, 1920];
-const expectedTitles = ['OODP Mastery', 'ProjectMatch', 'SRM Smart Study Hub', 'FairShift', 'KV-Cache Compression', 'Metro Runner 3D'];
+const expectedTitles = ['OODP Mastery', 'ProjectMatch', 'SRM Smart Study Hub', 'FairShift', 'KV-Cache Compression', 'Metro Runner 3D', 'MediBridge', 'Custodian'];
 const sleep = (page, ms) => page.waitForTimeout(ms);
 const transforms = page => page.locator('.timeline-event').evaluateAll(cards => cards.map(card => card.style.transform));
 const activeTitle = page => page.locator('.timeline-event.is-active h3').textContent();
@@ -178,11 +178,11 @@ async function controlHits(page) {
 
     }
     await page.locator('#timelineRail').press('End');
-    await settled(page, expectedTitles[5]);
+    await settled(page, expectedTitles.at(-1));
     await page.locator('#timelineNext').click();
     await settled(page, expectedTitles[0]);
     await page.locator('#timelinePrev').click();
-    await settled(page, expectedTitles[5]);
+    await settled(page, expectedTitles.at(-1));
     await page.locator('#timelineRail').press('Home');
     await settled(page,expectedTitles[0]);
     await page.locator('#timelineRail').press('Control+ArrowRight');
@@ -291,7 +291,7 @@ async function controlHits(page) {
       const nojs = options.javaScriptEnabled===false;
       const suffix = nojs || options.reducedMotion ? '/#timeline' : '/?motion=off#timeline';
       const fallback = await open(390,options,suffix);
-      assert.equal(await fallback.locator('.timeline-event').count(),6);
+      assert.equal(await fallback.locator('.timeline-event').count(),expectedTitles.length);
       assert.equal(await fallback.locator('.timeline-event[inert],.timeline-event[aria-hidden="true"]').count(),0);
       assert.equal(await fallback.locator('#timeline').evaluate(s=>s.classList.contains('is-ribbon')),false);
       for (const link of await fallback.locator('.timeline-event a').all()) {

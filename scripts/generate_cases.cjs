@@ -88,7 +88,7 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
     // editorial project figures and their established labels/layout.
     if (impact) {
       html = html.replace(/<div class="cp-metrics">([\s\S]*?)<div class="cp-evidence">/, (block) =>
-        block.replace(/<div(?: data-metric-ref="[^"]+")?><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/div>/g,(cell,oldValue,label)=>{
+        block.replace(/<div(?: data-metric-ref="([^"]+)")?><strong>[^<]*<\/strong><span>([^<]*)<\/span><\/div>/g,(cell,reference,label)=>{
           let metric, value;
           if (label.includes('ACTIVE USERS')) metric = impact.metrics.find(m=>m.id==='active-users');
           else if (label.includes('EVENTS')) metric = impact.metrics.find(m=>m.id==='events');
@@ -101,6 +101,7 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
             const number = label.includes('FULL-CACHE') ? metric.comparison.baseline : metric.comparison.compressed;
             value = metric.comparison.unit === '%' ? number.toFixed(1)+'%' : number.toFixed(2)+' MiB';
           }
+          if (!metric && reference?.startsWith(project.id + '/')) metric = impact.metrics.find(m=>reference === project.id + '/' + m.id);
           return metric ? `<div data-metric-ref="${project.id}/${metric.id}"><strong>${escape(value ?? metric.value)}</strong><span>${label}</span></div>` : cell;
         }));
     }
@@ -121,6 +122,14 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
     if (html.includes('<!-- GENERATED RELATED START -->')) html=html.replace(/<!-- GENERATED RELATED START -->[\s\S]*?<!-- GENERATED RELATED END -->/,()=>relatedBlock);
     else html=html.replace('<nav class="cp-next"',()=>relatedBlock+'<nav class="cp-next"');
     project.sections = [...html.matchAll(/<(?:section|h[1-6]|figure|details)\b[^>]*\bid="([^"]+)"/g)].map(match=>match[1]).filter(id=>id.startsWith('cp-') || id==='cpStory');
+    const index = discovery.projects.findIndex(item => item.id === project.id);
+    const adjacent = (offset, label) => {
+      const item = discovery.projects[(index + offset + discovery.projects.length) % discovery.projects.length];
+      return `<a href="${escape(path.basename(item.route))}"><small>${label}</small><strong>${escape(item.originalTitle)}</strong></a>`;
+    };
+    html = html.replace(/(<nav class="cp-next"[^>]*>)[\s\S]*?(<\/nav>)/,
+      (_, open, close) => open + adjacent(-1, '← PREVIOUS CASE STUDY') + adjacent(1, 'NEXT CASE STUDY →') + close);
+
     html = html.replace(/<span id="cp-limitations" hidden><\/span>/g, '');
     const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
     if (ids.length !== new Set(ids).size) throw new Error(`Duplicate identifiers in ${project.route}`);

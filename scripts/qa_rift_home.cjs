@@ -106,7 +106,7 @@ async function layout(page, width, height) {
     const page = await open(desktop);
     assert.equal(await page.locator('#cursorHalo,.rift-handoff,.bridge-grid,#heroArt,#sculptureCanvas').count(), 0);
     assert.equal(await page.locator('#projectsGrid').count(), 1);
-    assert.equal(await page.locator('.project-card').count(), 6);
+    assert.equal(await page.locator('.project-card').count(), 8);
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards => cards.map(card => card.dataset.project)), await page.evaluate(() => PORTFOLIO.projects.map(project => project.id)));
     assert.equal(await page.locator('.hero-action').count(), 1);
     assert.equal(await page.locator('.motion-button').count(), 0);
@@ -197,7 +197,7 @@ async function layout(page, width, height) {
     await page.locator('[data-filter="research"]').click();
     assert.equal(await page.locator('.project-card:visible').count(), 1);
     await page.locator('[data-filter="all"]').click();
-    assert.equal(await page.locator('.project-card:visible').count(), 6);
+    assert.equal(await page.locator('.project-card:visible').count(), 8);
     const firstLink = page.locator('.project-case-open').first();
     await firstLink.focus();
     await page.keyboard.press('Tab');
@@ -280,7 +280,7 @@ async function layout(page, width, height) {
     assert((await still.locator('#nameOpening').boundingBox()).height >= 900);
     assert.equal(await still.evaluate(() => performance.getEntriesByType('resource').some(entry => entry.name.includes('/vendor/three'))), false);
     await still.locator('.name-opening-action').click();
-    assert.equal(await still.locator('.project-card:visible').count(), 6);
+    assert.equal(await still.locator('.project-card:visible').count(), 8);
     if (captureScreenshots) await still.screenshot({ path: path.join(out, 'reduced-work.png') });
     await reduced.close();
     const staticContext = await browser.newContext({ viewport: { width: 390, height: 844 } });

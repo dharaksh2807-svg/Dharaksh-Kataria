@@ -13,7 +13,7 @@ const model=build(context.window.PORTFOLIO,evidence.projects);
 const origin='http://127.0.0.1:4173';
 const checks=[];
 (async()=>{
-  assert.equal(model.projects.length,12);
+  assert.equal(model.projects.length,14);
   assert.deepEqual(model,build(context.window.PORTFOLIO,evidence.projects),'Discovery and relationships must be deterministic');
   for(const project of model.projects){
     assert(project.related.length<=3);
@@ -41,8 +41,10 @@ const checks=[];
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto(origin+'/projects.html');
     await page.evaluate(()=>document.fonts.ready);
-    assert.equal(await page.locator('.directory-card').count(),12);
-    assert.equal(await page.locator('.directory-card:visible').count(),12);
+    assert.equal(await page.locator('.directory-card').count(),14);
+    assert.deepEqual(await page.locator('.directory-card').evaluateAll(cards => cards.slice(0,5).map(card => card.dataset.project)),
+      ['srmedu', 'custodian', 'medibridge', 'projectmatch', 'kv']);
+    assert.equal(await page.locator('.directory-card:visible').count(),14);
     await page.locator('#directorySearch').fill('less memory');
     assert.equal(await page.locator('.directory-card:visible').count(),1);
     assert.equal(await page.locator('.directory-card:visible').getAttribute('data-project'),'kv');
@@ -59,10 +61,10 @@ const checks=[];
     await page.locator('#directorySearch').fill('no-matching-record-7391');
     assert.equal(await page.locator('.directory-card:visible').count(),0);
     assert(await page.locator('#directoryEmpty').isVisible());
-    assert.match(await page.locator('#directoryCount').innerText(),/^0 of 12/);
+    assert.match(await page.locator('#directoryCount').innerText(),/^0 of 14/);
     await page.locator('#directoryEmpty button').focus();
     await page.keyboard.press('Enter');
-    assert.equal(await page.locator('.directory-card:visible').count(),12);
+    assert.equal(await page.locator('.directory-card:visible').count(),14);
     assert.equal(await page.evaluate(()=>document.activeElement.id),'directorySearch');
     checks.push('Search across titles/descriptions/technologies, combined filters, shareable reload, result counts and keyboard empty-state recovery');
 
@@ -72,7 +74,7 @@ const checks=[];
     await page.goBack();
     assert.equal(await page.locator('select[name="status"]').inputValue(),'');
     assert.equal(await page.locator('select[name="tech"]').inputValue(),'Python');
-    assert.equal(await page.locator('.directory-card:visible').count(),3);
+    assert.equal(await page.locator('.directory-card:visible').count(),model.projects.filter(project=>project.technologies.includes('Python')).length);
     await page.goForward();
     assert.equal(await page.locator('select[name="status"]').inputValue(),'RESEARCH PROTOTYPE');
     assert.equal(await page.locator('.directory-card:visible').count(),1);
@@ -81,7 +83,7 @@ const checks=[];
     assert.equal(await page.locator('select[name="tech"]').inputValue(),'UnavailableFixture');
     await page.locator('[data-clear-filters]').first().click();
     assert.equal(new URL(page.url()).searchParams.get('utm_source'),'fixture');
-    assert.equal(await page.locator('.directory-card:visible').count(),12);
+    assert.equal(await page.locator('.directory-card:visible').count(),14);
     checks.push('Native back/forward restores filters without extra history entries; unknown shared filters show an honest empty result and unrelated URL parameters survive');
 
     await page.locator('#directorySearch').evaluate(node=>{
@@ -89,7 +91,7 @@ const checks=[];
       node.value='memory';
       node.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
     });
-    assert.equal(await page.locator('.directory-card:visible').count(),12);
+    assert.equal(await page.locator('.directory-card:visible').count(),14);
     await page.locator('#directorySearch').evaluate(node=>node.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true})));
     assert.equal(await page.locator('.directory-card:visible').count(),model.projects.filter(project=>project.search.includes('memory')).length);
     const ignored=await page.locator('#directorySearch').evaluate(node=>{const event=new KeyboardEvent('keydown',{key:'f',ctrlKey:true,bubbles:true,cancelable:true});node.dispatchEvent(event);return event.defaultPrevented});
@@ -161,7 +163,7 @@ const checks=[];
 
     const noJS=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
     await noJS.goto(origin+'/projects.html?q=memory');
-    assert.equal(await noJS.locator('.directory-card:visible').count(),12);
+    assert.equal(await noJS.locator('.directory-card:visible').count(),14);
     assert.equal(await noJS.locator('#project-filters').isVisible(),false);
     assert(await noJS.locator('.directory-fallback').isVisible());
     for(const project of model.projects){

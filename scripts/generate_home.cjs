@@ -22,6 +22,11 @@ let html = block(original, 'PROJECTS', data.projects.map(p => {
   const classes = `project-card ${p.size === 'wide' ? 'is-wide is-featured' : p.size === 'compact' ? 'is-compact' : ''} reveal`;
   return `<article class="${classes}" data-category="${p.category}" data-project="${p.id}" style="--v8-vt-name:project-${p.id};--project-title-name:project-title-${p.id}">${render.projectCard(p)}</article>`;
 }).join('\n'));
+const workCount = String(data.projects.length).padStart(2, '0');
+html = html.replace(/(data-filter="all" aria-pressed="true">All work <span>)\d+(<\/span>)/,
+  (_, before, after) => before + workCount + after)
+  .replace(/(id="filterCount" aria-live="polite">)SHOWING \d+ \/ \d+/,
+    (_, before) => `${before}SHOWING ${workCount} / ${workCount}`);
 // Keep the complete chronology and native case links usable before enhancement.
 html = block(html, 'TIMELINE', data.timeline.map(event => {
   const project = data.projects.find(project => project.id === event.id);
