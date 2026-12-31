@@ -118,14 +118,14 @@ try {
       }finally{await page.close()}
     });
   }
-  await test("KV corrected benchmark selector",async()=>{
+  await test("KV Phase 4 benchmark selector",async()=>{
     const page=await pageFor(390);
     try{
       await page.goto(origin+"/projects/kv.html");
-      assert.match(await page.locator(".cp-benchmark").innerText(),/42\.53 MiB/);
-      await page.getByRole("button",{name:"Recall (%)"}).click();
-      assert.match(await page.locator(".cp-benchmark").innerText(),/80\.0 %/);
-      assert.match(await page.locator(".cp-benchmark").innerText(),/3\.3 percentage-point/);
+      assert.match(await page.locator(".cp-benchmark").innerText(),/53\.72 MiB/);
+      await page.getByRole("button",{name:"Accuracy (%)"}).click();
+      assert.match(await page.locator(".cp-benchmark").innerText(),/85\.0 %/);
+      assert.match(await page.locator(".cp-benchmark").innerText(),/0\.0 percentage-point/);
       assert.deepEqual(page.errors,[]);
     }finally{await page.close()}
   });
