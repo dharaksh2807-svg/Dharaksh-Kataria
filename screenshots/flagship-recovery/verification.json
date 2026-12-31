@@ -1,0 +1,74 @@
+[
+  {
+    "id": "custodian",
+    "width": 320,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "medibridge",
+    "width": 320,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "kv",
+    "width": 320,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "custodian",
+    "width": 390,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "medibridge",
+    "width": 390,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "kv",
+    "width": 390,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "custodian",
+    "width": 768,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "medibridge",
+    "width": 768,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "kv",
+    "width": 768,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "custodian",
+    "width": 1440,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "medibridge",
+    "width": 1440,
+    "errors": [],
+    "contrast": []
+  },
+  {
+    "id": "kv",
+    "width": 1440,
+    "errors": [],
+    "contrast": []
+  }
+]

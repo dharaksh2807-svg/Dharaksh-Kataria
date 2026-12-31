@@ -565,7 +565,7 @@
     const top=Math.max(headerBottom,innerHeight*.35)+12;
     const scanTop=Math.min(top,headerBottom+8);
     const hardObstacles=[];
-    const controls='a,button,input,select,textarea,summary,canvas,img,video,iframe,.project-visual,.journey-art,.atlas-visual,.proof-artboard,.world-toolbar,.proof-footer,.timeline-controls,[tabindex="0"]';
+    const controls='a,button,input,select,textarea,summary,canvas,img,video,iframe,.domain-visual,.project-visual,.journey-art,.atlas-visual,.proof-artboard,.world-toolbar,.proof-footer,.timeline-controls,[tabindex="0"]';
     for(const target of document.querySelectorAll(`main :is(${controls}),footer :is(${controls})`)){
       if(target.id==='riftCanvas')continue; // Decorative opening backdrop.
       const rect=target.getBoundingClientRect();

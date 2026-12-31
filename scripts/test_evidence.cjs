@@ -163,7 +163,7 @@ const checks = [];
     assert.match(updated, /data-metric-ref="srmedu\/active-users"><strong>803<\/strong>/);
     assert.match(updated, /Reported 803 active users/);
     assert.equal(run().status,0);
-    fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('42.53 → 7.11 MiB','42.53 → 7.12 MiB'));
+    fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('53.72 → 7.11 MiB','53.72 → 7.12 MiB'));
     assert.equal(run().status,1,'Chart output must become stale when its authoritative measurement changes');
     const chartBuild=spawnSync(process.execPath,[path.join(temp,'scripts/generate_home.cjs')],{encoding:'utf8'});
     assert.equal(chartBuild.status,0,chartBuild.stderr);

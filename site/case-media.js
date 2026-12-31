@@ -11,6 +11,7 @@
   status.textContent = items.length
     ? 'Genuine public-interface captures. Each caption records the source and capture date. Authenticated workflows require approved owner media.'
     : 'Approved screenshots and demonstration video are pending owner delivery. The documented implementation and conceptual artwork are available above.';
+  if (['custodian','medibridge'].includes(id)) status.textContent = 'Reviewed public-submission captures. Captions distinguish current public UI, retained recording frames and isolated local reproduction.';
   if (id === 'metro') status.textContent = 'Approved owner-recorded gameplay and screenshots are pending. Captures require review for private paths, credentials and source details before publication.';
 
   function element(tag, className, text) {
@@ -294,7 +295,7 @@
     });
   }
 
-  if (!videos.length) mount.append(element('p', 'cp-media-status', 'Optional demonstration video pending approved recording.'));
+  if (!videos.length && !mount.dataset.publicDemo) mount.append(element('p', 'cp-media-status', 'Optional demonstration video pending approved recording.'));
   videos.forEach(item => {
     const figure = element('figure', 'cp-demonstration');
     const load = element('button', 'cp-action cp-action-primary', 'LOAD OPTIONAL VIDEO');

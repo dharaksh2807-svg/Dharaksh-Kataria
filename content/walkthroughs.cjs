@@ -1,4 +1,4 @@
-/* Reviewed capture pins and normalized source-image points. No application state is simulated. */
+/* Reviewed capture pins and normalized source-image points. */
 'use strict';
 module.exports = {
   "srmedu": {
@@ -322,6 +322,90 @@ module.exports = {
             "evidenceRefs": [
               "micchami-documentation"
             ]
+          }
+        ]
+      }
+    ]
+  },
+  "custodian": {
+    "scope": "Public retained native diagnosis and the published historical review workflow. No fresh model execution.",
+    "limitation": "The warehouse quorum example is a separate execution. Native protected review requires operator authorization; the linked public recording and sanitized packages remain available.",
+    "steps": [
+      {
+        "id": "inspect-causal-evidence",
+        "media": "custodian-causal-public-20261231.png",
+        "reviewedSha256": "3db17e2dc6f162fae4405eca868182e5c1d9c37ad8038fb0f301789a517e81bf",
+        "action": "Follow the native causal chain.",
+        "explanation": "Public retained native investigation, captured 31 December 2026. The causal path identifies normalize_transform → tracking_mart; the score is an uncalibrated heuristic. The displayed row totals are distinct from the reconciled unique-event counts.",
+        "evidenceRefs": [],
+        "annotations": [
+          {
+            "id": "causal-path",
+            "x": 0.7,
+            "y": 0.86,
+            "label": "Cause and observed effect",
+            "explanation": "The retained interface links normalize_transform to the downstream tracking_mart symptom. Its causal explanation remains inferred.",
+            "evidenceRefs": []
+          }
+        ]
+      },
+      {
+        "id": "review-prerequisites",
+        "media": "custodian-review-retained-20261227.png",
+        "reviewedSha256": "637e86b10b25e2af1c3890639733ddecff9c1a5ebb103f3e698bb2c4f5bcf55d",
+        "action": "Review validation and rollback prerequisites.",
+        "explanation": "Frame at 00:17 of the publicly published retained workflow (27 December 2026). This historical review view exposes rollback prerequisites and unverified recoverability; it is not a fresh investigation.",
+        "evidenceRefs": [],
+        "annotations": [
+          {
+            "id": "rollback-prerequisites",
+            "x": 0.7,
+            "y": 0.57,
+            "label": "Recoverability is unverified",
+            "explanation": "The displayed package distinguishes a referenced rollback artifact from a proven recovery path.",
+            "evidenceRefs": []
+          }
+        ]
+      }
+    ]
+  },
+  "medibridge": {
+    "scope": "Two genuine local UI captures from the public submission at 5618c87, using a fresh isolated synthetic database and fixed scenario clock.",
+    "limitation": "Hosted evaluator entry redirected protected routes to login during 31 December review. These captures establish the local public-submission workflow, not hosted availability or private commercial capability.",
+    "steps": [
+      {
+        "id": "inspect-stockout",
+        "media": "medibridge-stockout-public-seed-20261231.png",
+        "reviewedSha256": "5cc4414f21dbc5755376f2569d9e65fa9178e7b73d1f920a11b59ef68b08dfb7",
+        "action": "Inspect Medicine X stockout risk.",
+        "explanation": "Fresh local rendering of public submission 5618c87 with the frozen 6 December seed. Facility A / Medicine X shows four days of supply. This is not a live hospital or a hosted verification.",
+        "evidenceRefs": [],
+        "annotations": [
+          {
+            "id": "four-day-risk",
+            "x": 0.75,
+            "y": 0.92,
+            "label": "Four days of supply",
+            "explanation": "20 usable units at 5 units per day yield projected depletion on 10 December, separate from the safety breach.",
+            "evidenceRefs": []
+          }
+        ]
+      },
+      {
+        "id": "compare-donor-offer",
+        "media": "medibridge-redistribution-public-seed-20261231.png",
+        "reviewedSha256": "a16212aa9e28b0251be4479f202e20134f9e29a6712fca5853697e26ea1b4d98",
+        "action": "Compare the Medicine X redistribution offer.",
+        "explanation": "Fresh local rendering of public submission 5618c87 with an isolated synthetic seed. Medicine X: 26-unit offer, 84-minute ETA and ₹281 simulated cost; no transfer submitted.",
+        "evidenceRefs": [],
+        "annotations": [
+          {
+            "id": "donor-offer",
+            "x": 0.36,
+            "y": 0.79,
+            "label": "26 units at 84 minutes",
+            "explanation": "The recommendation covers a 26-unit recipient need. The shown ETA and cost are synthetic estimates.",
+            "evidenceRefs": []
           }
         ]
       }

@@ -34,7 +34,7 @@ async function goto(page, route) {
 }
 (async()=>{
   assert.equal(catalog.documents.length,14,'Only actual public cases, no unapproved journal drafts');
-  assert.equal(sha(fs.readFileSync('site/'+catalog.resume)),'dd45a5bb4d75d5a027ab00422d1d02f9597afb37d16abd130c790b1d4adc4e4a');
+  assert.equal(sha(fs.readFileSync('site/'+catalog.resume)),'1b6c57d9d0aa524c3b496d21d44728eb46259fbee745ed7f8adf1963a87cfa77');
   for (const record of catalog.documents) {
     const html = fs.readFileSync('site/'+record.route,'utf8');
     assert.equal(new Set(record.sections.map(section=>section.id)).size,record.sections.length);

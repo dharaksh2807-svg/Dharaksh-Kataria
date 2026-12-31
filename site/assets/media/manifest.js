@@ -3,8 +3,8 @@ window.V8_MEDIA_MAP = {
     {
       "type": "image",
       "file": "srmedu-capture-01.webp",
-      "alt": "Public subject catalogue, semesters 1\u20133.",
-      "caption": "Public subject catalogue, semesters 1\u20133.",
+      "alt": "Public subject catalogue, semesters 1–3.",
+      "caption": "Public subject catalogue, semesters 1–3.",
       "width": 1280,
       "height": 800,
       "source": "https://www.srmedu.in/",
@@ -16,8 +16,8 @@ window.V8_MEDIA_MAP = {
     {
       "type": "image",
       "file": "srmedu-capture-02.webp",
-      "alt": "Public semesters 4\u20136 and the application\u2019s upcoming-feature notices.",
-      "caption": "Public semesters 4\u20136 and the application\u2019s upcoming-feature notices.",
+      "alt": "Public semesters 4–6 and the application’s upcoming-feature notices.",
+      "caption": "Public semesters 4–6 and the application’s upcoming-feature notices.",
       "width": 1280,
       "height": 800,
       "source": "https://www.srmedu.in/",
@@ -43,8 +43,8 @@ window.V8_MEDIA_MAP = {
     {
       "type": "image",
       "file": "projectmatch-capture-01.webp",
-      "alt": "Public landing page with the application\u2019s illustrative role-listing preview.",
-      "caption": "Public landing page with the application\u2019s illustrative role-listing preview.",
+      "alt": "Public landing page with the application’s illustrative role-listing preview.",
+      "caption": "Public landing page with the application’s illustrative role-listing preview.",
       "width": 1280,
       "height": 800,
       "source": "https://projectmatch-phi.vercel.app/",
@@ -212,6 +212,62 @@ window.V8_MEDIA_MAP = {
       "approved": true,
       "privacyReviewed": true,
       "sha256": "18df4d789c2694126d58bb7d38e1ae94e3fbd049d25b1b935369f84b07f54c1e"
+    }
+  ],
+  "custodian": [
+    {
+      "type": "image",
+      "file": "custodian-causal-public-20261231.png",
+      "alt": "Custodian retained native investigation showing normalize_transform filtering, causal chain and heuristic evidence score",
+      "caption": "Public retained native investigation, captured 31 December 2026. The causal path identifies normalize_transform → tracking_mart; the score is an uncalibrated heuristic. The displayed row totals are distinct from the reconciled unique-event counts.",
+      "width": 1440,
+      "height": 1000,
+      "source": "https://custodian-production-aa92298d.up.railway.app/?investigation=c7f455af-1d29-4775-94ec-9b5f99a39733&tab=causal",
+      "captured": "2026-12-31",
+      "approved": true,
+      "privacyReviewed": true,
+      "sha256": "3db17e2dc6f162fae4405eca868182e5c1d9c37ad8038fb0f301789a517e81bf"
+    },
+    {
+      "type": "image",
+      "file": "custodian-review-retained-20261227.png",
+      "alt": "Custodian validation plan and rollback assessment with all steps not executed and artifact recoverability unverified",
+      "caption": "Frame at 00:17 of the publicly published retained workflow (27 December 2026). This historical review view exposes rollback prerequisites and unverified recoverability; it is not a fresh investigation.",
+      "width": 1440,
+      "height": 900,
+      "source": "https://github.com/dharaksh2807-svg/custodian/blob/main/submission/evidence/level2-release/retained-genuine-workflow.webm",
+      "captured": "2026-12-27",
+      "approved": true,
+      "privacyReviewed": true,
+      "sha256": "637e86b10b25e2af1c3890639733ddecff9c1a5ebb103f3e698bb2c4f5bcf55d"
+    }
+  ],
+  "medibridge": [
+    {
+      "type": "image",
+      "file": "medibridge-stockout-public-seed-20261231.png",
+      "alt": "Public MediBridge submission showing Medicine X at Facility A with 20 usable units, 5 units per day and four days until projected stockout",
+      "caption": "Fresh local rendering of public submission 5618c87 with the frozen 6 December seed. Facility A / Medicine X shows four days of supply. This is not a live hospital or a hosted verification.",
+      "width": 1440,
+      "height": 1000,
+      "source": "https://github.com/dharaksh2807-svg/medicbridge/tree/5618c873d79737e0537e3c6bd2a2f271f1e791a6",
+      "captured": "2026-12-31",
+      "approved": true,
+      "privacyReviewed": true,
+      "sha256": "5cc4414f21dbc5755376f2569d9e65fa9178e7b73d1f920a11b59ef68b08dfb7"
+    },
+    {
+      "type": "image",
+      "file": "medibridge-redistribution-public-seed-20261231.png",
+      "alt": "Public MediBridge submission showing Medicine X, 26-unit need and donor B offer at 84 minutes and ₹281 simulated cost",
+      "caption": "Fresh local rendering of public submission 5618c87 with an isolated synthetic seed. Medicine X: 26-unit offer, 84-minute ETA and ₹281 simulated cost; no transfer submitted.",
+      "width": 1440,
+      "height": 1000,
+      "source": "https://github.com/dharaksh2807-svg/medicbridge/tree/5618c873d79737e0537e3c6bd2a2f271f1e791a6",
+      "captured": "2026-12-31",
+      "approved": true,
+      "privacyReviewed": true,
+      "sha256": "a16212aa9e28b0251be4479f202e20134f9e29a6712fca5853697e26ea1b4d98"
     }
   ]
 };

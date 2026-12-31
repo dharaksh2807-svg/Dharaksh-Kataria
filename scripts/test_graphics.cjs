@@ -49,13 +49,13 @@ async function overflow(page) {
       assert.deepEqual(chart.rows.map(row=>row.value),[metric.comparison.baseline,metric.comparison.compressed]);
     }
   }
-  assert.equal(new Set(marks).size,6);
+  assert.equal(new Set(marks).size,featured.length);
   const svgCheck=spawnSync('python3',['-c',String.raw`
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import re
 files=list(Path('site/assets/graphics').glob('*.svg'))
-assert len(files)==17
+assert len(files)==21
 for file in files:
  root=ET.fromstring(file.read_text())
  ns={'s':'http://www.w3.org/2000/svg'}
@@ -63,7 +63,8 @@ for file in files:
  assert not any(root.findall('.//s:'+tag,ns) for tag in ['script','filter','foreignObject','animate','animateTransform'])
  for edge in root.findall('.//s:path[@data-flow-from]',ns):
   values=[float(x) for x in re.findall(r'-?\d+(?:\.\d+)?',edge.attrib['d'])]
-  assert values[-1]>values[2], 'Arrow endpoint must follow the downward path segment'
+  assert len(values) in (3,5) and all(v >= 0 for v in values), 'Orthogonal connectors require valid positive geometry'
+  if len(values)==5: assert values[-1]>values[1], 'Vertical edges must progress downward'
 print('17 small complete SVGs parsed, with supported arrow directions and semantic hooks.')
 `],{encoding:'utf8'});
   assert.equal(svgCheck.status,0,svgCheck.stderr);
@@ -155,7 +156,7 @@ print('17 small complete SVGs parsed, with supported arrow directions and semant
       await page.screenshot({path:`${out}/diagram-${width}.png`});
       await page.locator('#cp-research-charts').evaluate(node=>scrollTo({top:scrollY+node.getBoundingClientRect().top-130,behavior:'instant'}));
       await page.screenshot({path:`${out}/research-chart-${width}.png`});
-      await page.getByRole('button',{name:'Recall (%)',exact:true}).click();
+      await page.getByRole('button',{name:'Accuracy (%)',exact:true}).click();
       assert.equal(await page.locator('[data-chart-metric="all-facts-recall"] .tg-scroll').isVisible(),true);
       assert.equal(await page.locator('[data-chart-metric="retained-kv-memory"] .tg-scroll').isVisible(),false);
       assert.equal(await page.locator('.tg-chart table:visible').count(),2);
