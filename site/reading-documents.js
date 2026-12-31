@@ -61,7 +61,7 @@ window.PORTFOLIO_READING = {
         },
         {
           "id": "cpStory",
-          "label": "The problem worth solving."
+          "label": "From symptom to supported cause."
         },
         {
           "id": "cp-problem",
@@ -73,7 +73,7 @@ window.PORTFOLIO_READING = {
         },
         {
           "id": "cp-chapter-cp-engineering",
-          "label": "Under the surface."
+          "label": "Decisions under the surface."
         },
         {
           "id": "cp-implementation",
@@ -81,11 +81,15 @@ window.PORTFOLIO_READING = {
         },
         {
           "id": "cp-chapter-cp-function",
-          "label": "What actually exists."
+          "label": "Follow the decision."
+        },
+        {
+          "id": "cp-tradeoffs",
+          "label": "Trade-offs"
         },
         {
           "id": "cp-chapter-cp-media",
-          "label": "Explore the workflow."
+          "label": "The actual workflow."
         },
         {
           "id": "cp-chapter-cp-results",
@@ -108,7 +112,7 @@ window.PORTFOLIO_READING = {
         },
         {
           "id": "cpStory",
-          "label": "The problem worth solving."
+          "label": "A shortage is a network decision."
         },
         {
           "id": "cp-problem",
@@ -120,7 +124,7 @@ window.PORTFOLIO_READING = {
         },
         {
           "id": "cp-chapter-cp-engineering",
-          "label": "Under the surface."
+          "label": "Decisions under the surface."
         },
         {
           "id": "cp-implementation",
@@ -128,11 +132,15 @@ window.PORTFOLIO_READING = {
         },
         {
           "id": "cp-chapter-cp-function",
-          "label": "What actually exists."
+          "label": "Follow the decision."
+        },
+        {
+          "id": "cp-tradeoffs",
+          "label": "Trade-offs"
         },
         {
           "id": "cp-chapter-cp-media",
-          "label": "Explore the workflow."
+          "label": "The actual workflow."
         },
         {
           "id": "cp-chapter-cp-results",

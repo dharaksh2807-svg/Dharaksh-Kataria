@@ -25,7 +25,7 @@ async function point(page,label,x,y) {
 }
 
 (async()=>{
-  assert.equal(Object.keys(registry).length,5);
+  assert.equal(Object.keys(registry).length,7);
   let annotations=0;
   for(const [id,walk]of Object.entries(registry))for(const step of walk.steps){
     const image=captures[id].find(image=>image.file===step.media);
@@ -34,7 +34,7 @@ async function point(page,label,x,y) {
     annotations+=step.annotations.length;
     assert(evidence.projects.find(project=>project.id===id).walkthrough.steps.some(record=>record.id===step.id));
   }
-  assert.equal(annotations,20);
+  assert.equal(annotations,24);
   const invalid=structuredClone(registry);invalid.srmedu.steps[0].reviewedSha256='0'.repeat(64);
   assert.throws(()=>render('site',captures,structuredClone(evidence.projects),invalid),/needs review/);
   const invalidPosition=structuredClone(registry);invalidPosition.srmedu.steps[0].annotations[0].x=1.1;
@@ -49,7 +49,7 @@ async function point(page,label,x,y) {
   assert.deepEqual(geometry.objectPosition('right 20px bottom 30px',-180,0),[-200,-30]);
   assert.deepEqual(geometry.objectPosition('calc(50% + 10px) calc(100% - 20px)',-180,0),[-80,-20]);
   assert.equal(geometry.objectRect(300,300,1280,800,'contain','unsupported 20%'),null);
-  checks.push('Five source-pinned walkthroughs, ten approved frames and twenty normalized annotations validate against genuine media hashes and evidence records; fit/position math has independent expected values');
+  checks.push('Seven source-pinned walkthroughs, fourteen approved frames and twenty-four normalized annotations validate against genuine media hashes and evidence records; fit/position math has independent expected values');
   const browser=await chromium.launch();
   try{
     for(const width of [1440,390,320]){
@@ -63,8 +63,9 @@ async function point(page,label,x,y) {
         assert.equal(await page.locator('[data-walk-step]').count(),walk.steps.length);
         assert((await page.locator('.cp-walkthrough').innerText()).includes(walk.limitation));
         for(const figure of await page.locator('.cp-capture[data-media-file]').all()){
+          const figureMedia=await figure.getAttribute('data-media-file');
           await figure.locator('.cp-capture-notes summary').focus();await page.keyboard.press('Enter');
-          assert.equal(await figure.locator('[data-annotation-note]').count(),2);
+          assert.equal(await figure.locator('[data-annotation-note]').count(),walk.steps.find(step=>step.media===figureMedia).annotations.length);
           const href=await figure.locator('.cp-gallery-open').getAttribute('href');
           assert.equal((await page.request.get(new URL(href,page.url()).href)).status(),200);
         }
@@ -81,9 +82,10 @@ async function point(page,label,x,y) {
           assert(ids.includes(link.hash.slice(1)),`${id} missing rendered target ${link.hash}`);
           assert.equal((await page.request.get(link.href)).status(),200);
         }
-        assert.equal(await page.locator('#cp-provenance,.cp-evidence,#cp-chapter-cp-decisions').count(),0);
-        assert.equal(await page.getByText('Sources & measurement details',{exact:false}).count(),0);
-        if(id==='oodp')assert.equal(await page.getByText('Learning interface documentation',{exact:true}).count(),0);
+        assert.equal(await page.locator('#cp-provenance').count(),1);
+        assert.equal(await page.locator('#cp-chapter-cp-decisions').count(),0);
+        assert.equal(await page.getByText('Sources & measurement details',{exact:false}).count(),1);
+        if(id==='oodp')assert.equal(await page.getByText('Learning interface documentation',{exact:true}).count(),1);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,id+' '+width);
       }
       await page.close();
@@ -114,7 +116,7 @@ async function point(page,label,x,y) {
     const image=figure.locator('.cp-gallery-open img');
     await image.evaluate(image=>image.style.objectPosition='right 0px bottom 0px');
     await page.waitForFunction(()=>document.querySelector('#cp-capture-srmedu-capture-01 [data-hotspot="0"]').hidden);
-    assert.equal(await figure.locator('[data-annotation-note]').count(),2);
+    assert.equal(await figure.locator('[data-annotation-note]').count(),registry.srmedu.steps[0].annotations.length);
     await image.evaluate(image=>{image.style.objectFit='contain';image.style.objectPosition='50% 50%';});
     await point(page,'Contain with letterboxing',56.25,147.65625);
     await image.evaluate(image=>image.style.objectFit='fill');
@@ -225,9 +227,11 @@ async function point(page,label,x,y) {
         await figure.locator('.cp-annotated-frame').evaluate(node=>scrollTo({top:scrollY+node.getBoundingClientRect().top-140,behavior:'instant'}));
         const points=await figure.locator('.cp-hotspot').all();
         const boxes=await Promise.all(points.map(point=>point.boundingBox()));
-        const [first,second]=boxes;
         assert(boxes.every(box=>box.width>=44&&box.height>=44));
-        assert(first.x+first.width<=second.x || second.x+second.width<=first.x || first.y+first.height<=second.y || second.y+second.height<=first.y,'Marker hit areas must remain disjoint at 320px');
+        for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+          const first=boxes[i],second=boxes[j];
+          assert(first.x+first.width<=second.x || second.x+second.width<=first.x || first.y+first.height<=second.y || second.y+second.height<=first.y,'Marker hit areas must remain disjoint at 320px');
+        }
         for(let index=0;index<points.length;index++){
           const box=boxes[index];await narrow.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
           assert.equal(await points[index].getAttribute('aria-pressed'),'true','The tapped source marker must receive its own selection');
@@ -236,7 +240,7 @@ async function point(page,label,x,y) {
       }
     }
     await narrow.close();
-    checks.push('All twenty 44px marker hit areas remain disjoint and select correctly by touch at 320px; native pinch zoom stays available on the annotated image');
+    checks.push('All twenty-four 44px marker hit areas remain disjoint and select correctly by touch at 320px; native pinch zoom stays available on the annotated image');
 
     for(const failure of ['geometry','controller','media','image','stylesheet']){
       const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});

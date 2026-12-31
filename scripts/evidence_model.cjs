@@ -16,6 +16,7 @@ const kinds = {
 };
 const impactKinds = {
   experimental: 'documented-experiment',
+  'documented-scenario': 'project-documentation',
   'repository-structure': 'repository-fact',
   'owner-analytics': 'owner-analytics',
   'repository-audit': 'local-test-result',
@@ -25,8 +26,11 @@ const definitions = {
   'active-users': 'Active-user count as reported in the résumé. The underlying analytics configuration and raw export are unavailable.',
   events: 'Event count as reported in the résumé, for the stated reporting window. Event definitions and raw export are unavailable.',
   'retained-kv-memory': 'Mean retained key/value cache size, full-cache baseline to compressed retention. This is not peak process memory.',
-  'all-facts-recall': 'All-facts recall, full-cache baseline to compressed retention, on the documented synthetic held-out questions.',
+  'all-facts-recall': 'Phase 4 source-reported held-out accuracy: 17/20 distinct cases for both full cache and entity_reserved. The 80 runs include four policies, not 80 independent cases.',
   'prisma-models': 'Number of Prisma model declarations counted in the linked schema revision. This does not measure ranking quality or performance.',
+  'configuration-checks': 'Failed captured configuration checks in the hosted synthetic warehouse incident; matched reachability checks passed.',
+  'days-of-supply': 'Projected days of usable stock for Facility A / Medicine X in the frozen 6 December 2026 synthetic seed.',
+  'redistribution-quantity': 'Eligible units offered by Donor B in the frozen synthetic seed, subject to human approval; no real-world stockout reduction is claimed.',
   'quorum-proposal': 'Observed setting and proposed producer quorum in the published synthetic incident. The recommendation was not applied.',
   'investigation-time': 'Recorded investigation execution time for the single published hosted run.',
   'evaluator-write-status': 'HTTP response recorded when a read-only evaluator attempted a write in the hosted acceptance checks.',

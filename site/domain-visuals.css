@@ -1,0 +1,26 @@
+/* Domain-specific editorial illustrations within the existing project renderer. */
+.domain-visual{--dv-paper:#f4eee1;--dv-muted:#bdc9c3;--dv-accent:#dfb48b;--dv-line:#68877c;display:flex;align-items:center;width:100%;height:100%;color:var(--dv-paper);background:radial-gradient(ellipse at 90% 10%,#48756b40,transparent 70%),#172e32;padding:clamp(20px,4vw,48px)}
+.domain-medibridge{background:radial-gradient(ellipse at 90% 10%,#7d825e40,transparent 70%),#26342d;--dv-accent:#d8dca6}
+.domain-board{width:100%;max-width:620px;margin:auto;position:relative}
+.domain-eyebrow,.domain-foot{display:flex;justify-content:space-between;gap:18px;font:9px/1.7 'DM Mono',monospace;letter-spacing:.07em;color:var(--dv-muted)}
+.domain-eyebrow{padding-bottom:16px;border-bottom:1px solid #ffffff24}.domain-signal{color:var(--dv-accent);text-align:right}
+.domain-title{font:500 clamp(29px,3vw,44px)/1.05 'DM Sans',sans-serif;letter-spacing:-.05em;margin:28px 0 10px}
+.domain-title em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--dv-accent)}
+.domain-map{width:100%;height:auto;display:block;overflow:visible;margin:10px 0 14px}
+.domain-map text{font:11px 'DM Sans',sans-serif;fill:var(--dv-muted)}.domain-map .domain-svg-label{font:9px 'DM Mono',monospace;letter-spacing:.05em;fill:var(--dv-muted)}.domain-map .domain-svg-value{font-size:20px;fill:var(--dv-paper);font-weight:500}
+.domain-node rect{fill:#14261f;stroke:var(--dv-line);stroke-width:1}.domain-cause rect,.domain-donor rect{fill:#314439;stroke:var(--dv-accent)}.domain-gate rect{stroke-dasharray:4 4}.domain-edge{fill:none;stroke:var(--dv-line);stroke-width:1.6}.domain-pulse{fill:var(--dv-accent)}.domain-stock{stroke:var(--dv-accent)}
+.domain-foot{padding-top:15px;border-top:1px solid #ffffff24;font-size:8px}
+.domain-controls{display:flex;gap:6px;margin:28px 0 20px}.domain-controls[hidden]{display:none}.domain-controls button{flex:1;min-height:46px;padding:9px 7px;border:1px solid #7b9084;background:transparent;color:var(--dv-paper);font:10px/1.5 'DM Mono',monospace;cursor:pointer}.domain-controls button span{display:block;color:var(--dv-muted);font-size:9px}.domain-controls button[aria-pressed=true]{background:var(--dv-accent);color:#182820;border-color:var(--dv-accent)}.domain-controls button[aria-pressed=true] span{color:#364c3e}.domain-controls button:focus-visible{outline:3px solid white;outline-offset:4px}
+.domain-panels{min-height:138px}.domain-panels h3{font-size:18px;font-weight:500;margin:0 0 10px;letter-spacing:-.02em}.domain-panels p{font-size:13px;line-height:1.75;color:var(--dv-muted);margin:0;max-width:58ch}.domain-caption{font:9px/1.7 'DM Mono',monospace;color:var(--dv-muted);margin:22px 0 0}
+[data-step="1"] .domain-cause rect,[data-step="2"] .domain-gate rect,[data-step="1"] .domain-donor rect{stroke:#fff;stroke-width:2}
+[data-step="1"] .domain-route-b{stroke:var(--dv-accent);stroke-width:3}[data-step="1"] .domain-route-c{stroke-dasharray:4 5}[data-step="2"] .domain-recipient rect{stroke:var(--dv-accent);stroke-width:2}
+.cp-hero-art .domain-visual{position:relative;min-height:100%;padding:44px clamp(22px,3vw,48px)}
+.project-visual .domain-visual{padding:26px 30px}.project-visual .domain-title{font-size:32px;margin-top:18px}.project-visual .domain-map{max-height:210px}.project-visual .domain-foot{padding-top:10px}
+@media(max-width:760px){.cp-hero-art:has(.domain-visual){min-height:0;height:auto}.cp-hero-art .domain-visual{padding:32px 24px}.domain-title{font-size:36px}.domain-eyebrow{font-size:8px}.domain-controls{margin-top:24px}.domain-panels{min-height:156px}.project-visual .domain-visual{padding:18px}.project-visual .domain-title{font-size:28px;margin-top:14px}.project-visual .domain-map{max-height:170px}.project-visual .domain-foot{font-size:7px}}
+@media(prefers-reduced-motion:no-preference){.domain-node rect,.domain-edge{transition:stroke .2s,fill .2s}.domain-visual:has(.domain-controls) .domain-pulse{animation:domain-breathe 3s ease-in-out infinite}@keyframes domain-breathe{50%{opacity:.35}}}
+html.motion-off .domain-visual *{animation:none!important;transition:none!important}
+@media print{.domain-controls{display:none}.domain-panels [hidden]{display:block}.domain-visual{break-inside:avoid;print-color-adjust:exact}}
+
+/* These editorial boards need their intrinsic height inside the existing work grid. */
+.portfolio-home #work .project-card .project-visual:has(.domain-visual){height:auto;min-height:0;aspect-ratio:auto}
+.project-visual .visual-content.domain-visual{position:relative;inset:auto;height:auto;min-height:0}

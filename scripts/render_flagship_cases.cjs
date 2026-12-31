@@ -1,0 +1,20 @@
+/* Reuse the existing case shell, navigation, evidence, media and reading enhancements. */
+const studies = require('../content/flagship-studies.cjs');
+const {artFor} = require('../site/project-renderer.js').PORTFOLIO_RENDER;
+const escape = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+module.exports = (html, p) => {
+  const study=studies[p?.id];
+  if (!study) return html;
+  const links=study.links.map(([label,url])=>`<a class="cp-action" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>`).join('');
+  html=html.replace(/<p class="cp-lead">[\s\S]*?<\/p>/,`<p class="cp-lead">${escape(p.lead)}</p>`);
+  html=html.replace(/<div class="cp-hero-art" id="cpHeroArt">[\s\S]*?<\/section>/,`<div class="cp-hero-art" id="cpHeroArt">${artFor(p.theme,true)}</div></section>`);
+  const section=(name,n,title,body)=>`<section class="cp-section cp-${name}" id="${name==='intro'?'cpStory':'cp-chapter-cp-'+name}"><div class="cp-rail"><span class="cp-chapter-number">${n}</span> / ${{intro:'THE STORY',engineering:'ENGINEERING',function:'WORKFLOW',results:'EVIDENCE'}[name]}</div><div class="cp-prose"><h2>${title}</h2>${body}</div></section>`;
+  const intro=section('intro','01',study.storyTitle,`<h3 id="cp-problem">Problem</h3><p>${escape(p.problem)}</p><h3 id="cp-solution">Solution</h3><p>${escape(p.solution)}</p><h3>My contribution</h3><p>${escape(study.contribution)}</p>`);
+  const engineering=section('engineering','02','Decisions under the <em>surface.</em>',`<h3 id="cp-implementation">Implementation</h3><p>${escape(p.architecture)}</p><p>${escape(study.implementation)}</p><figure class="cp-architecture-figure" id="cp-architecture-flow"></figure>${study.decisions.map(([title,text])=>`<h3>${escape(title)}</h3><p>${escape(text)}</p>`).join('')}<h3>Verified technology stack</h3><div class="cp-tech-list">${p.technologies.map(t=>`<span>${escape(t)}</span>`).join('')}</div>`);
+  const workflow=section('function','03','Follow the <em>decision.</em>',`<ol class="cp-feature-list">${study.workflow.map((text,i)=>`<li><span>0${i+1}</span>${escape(text)}</li>`).join('')}</ol><h3>Trade-offs</h3><p>${escape(study.tradeoff)}</p>`);
+  const media=`<section class="cp-media" id="cp-chapter-cp-media"><div class="cp-media-head"><span><span class="cp-chapter-number">04</span> / WORK IN CONTEXT</span><h2>The actual <em>workflow.</em></h2><p>${escape(study.mediaIntro)}</p></div><div class="cp-captures" id="cpCaptures" data-public-demo="true"><p class="cp-media-status" id="cpMediaStatus">Reviewed public interface captures and published demonstration links.</p><div class="cp-actions">${links}</div><noscript><p>Recorded frames, walkthrough actions and technical notes are available below. Open a screenshot to inspect its original file.</p></noscript></div></section>`;
+  const results=section('results','05','Results, with <em>context.</em>',`<h3>Result</h3><p>${escape(study.result)}</p><div class="cp-metrics">${p.impact.metrics.map(m=>`<div data-metric-ref="${p.id}/${m.id}"><strong>${escape(m.value)}</strong><span>${escape(m.label)}</span></div>`).join('')}</div><div class="cp-evidence"><h3 id="cp-evidence-record">Evidence record</h3><p>${escape(p.proof)}</p></div><!-- GENERATED PROVENANCE START --><!-- GENERATED PROVENANCE END --><div class="cp-actions cp-bottom-actions"><a class="cp-action cp-action-primary" href="${escape(p.link)}" target="_blank" rel="noopener noreferrer">${escape(p.linkLabel)} ↗</a><a class="cp-action" href="${escape(p.source)}" target="_blank" rel="noopener noreferrer">Public submission source ↗</a></div>`);
+  html=html.replace(/<section class="cp-section cp-intro"[\s\S]*?(?=<!-- GENERATED RELATED START -->)/,intro+engineering+workflow+media+results+'\n  ');
+  if(!html.includes('../domain-visuals.css'))html=html.replace('</head>','<link rel="stylesheet" href="../domain-visuals.css"><script defer src="../domain-visuals.js"></script></head>');
+  return html;
+};

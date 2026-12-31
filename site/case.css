@@ -6,6 +6,8 @@
 
 /* Project-specific case art direction. Keep the reading surface and shared UI common. */
 body[data-case-id="srmedu"]{--case-hero:#182A2B;--case-accent:#B8DAD0;--case-accent-secondary:#D5AB8A;--case-panel:#E6EEEA}
+body[data-case-id="custodian"]{--case-hero:#172e32;--case-accent:#b9d9d0;--case-accent-secondary:#b8a17c;--case-panel:#e2ebe6}
+body[data-case-id="medibridge"]{--case-hero:#26342d;--case-accent:#d6dfb7;--case-accent-secondary:#c8aa7e;--case-panel:#e7ebdf}
 body[data-case-id="kv"]{--case-hero:#242334;--case-accent:#C7AFE0;--case-accent-secondary:#83B9AB;--case-panel:#EDE9F2}
 body[data-case-id="projectmatch"]{--case-hero:#23342E;--case-accent:#B6D2A6;--case-accent-secondary:#E2A583;--case-panel:#E5ECE4}
 body[data-case-id="metro"]{--case-hero:#17242E;--case-accent:#E5B48D;--case-accent-secondary:#78A295;--case-panel:#E4EAF0}
@@ -18,7 +20,7 @@ body[data-case-id="micchami"]{--case-hero:#383025;--case-accent:#E3C386;--case-a
 body[data-case-id="alarm"]{--case-hero:#2D2938;--case-accent:#CDA8CF;--case-accent-secondary:#A4CDBF;--case-panel:#EBE7F0}
 body[data-case-id="toll"]{--case-hero:#2D352C;--case-accent:#E2B189;--case-accent-secondary:#B6D0A5;--case-panel:#E8EBDD}
 body[data-case-id]{--case-accent-deep:#80512F;--case-light:#F8F4EC;--case-champagne:#D8BA91}
-body[data-case-id] .cp-hero{background:var(--case-hero);color:var(--case-light)}
+body[data-case-id] .cp-hero{background:var(--case-hero,#17251f);color:var(--case-light)}
 body[data-case-id] .cp-hero-art{background:radial-gradient(ellipse at 52% 46%,color-mix(in srgb,var(--case-accent-secondary) 22%,var(--case-hero)) 0,var(--case-hero) 70%)}
 body[data-case-id] .cp-hero h1 em{color:var(--case-accent)}
 body[data-case-id] .cp-overline{color:var(--case-champagne)}
@@ -50,3 +52,13 @@ body[data-case-id] .cp-prose a:not(.cp-action):hover,body[data-case-id] .cp-evid
 body[data-case-id] #cpMain{overflow-x:clip}
 
 @media(forced-colors:active){body,body *{color:CanvasText!important;border-color:CanvasText!important;text-shadow:none!important}body a{color:LinkText!important}body button,body input,body select{color:ButtonText!important;background:ButtonFace!important}body :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}}
+
+/* Flagship cases use the established dark hero and paper reading surfaces. */
+body:is([data-case-id="custodian"],[data-case-id="medibridge"]) .cp-tech-list{margin-top:30px}
+body:is([data-case-id="custodian"],[data-case-id="medibridge"]) .cp-gallery{grid-template-columns:minmax(0,1fr);gap:36px}
+body:is([data-case-id="custodian"],[data-case-id="medibridge"]) .cp-evidence{display:block}
+body:is([data-case-id="custodian"],[data-case-id="medibridge"]) .cp-media a:not(.cp-action){color:#e5bc96}
+body:is([data-case-id="custodian"],[data-case-id="medibridge"]) .cp-bottom-actions .cp-action:hover{color:#fff}
+
+.cp-research-history{margin-top:36px;border-block:1px solid var(--hairline);padding:20px 0}.cp-research-history summary{font-size:18px;cursor:pointer;font-weight:500}.cp-research-history p{font-size:16px;margin-top:24px}
+body:is([data-case-id="custodian"],[data-case-id="medibridge"]) .cp-gallery-open img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;filter:none;transform:none}

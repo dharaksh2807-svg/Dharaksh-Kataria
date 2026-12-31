@@ -40,62 +40,64 @@ window.PORTFOLIO = {
     {
       id: 'custodian',
       systemFlow: { layout: 'pipeline', nodes: [
-        { id: 'anomaly', name: 'Abnormal signal', layer: 'Data platform metrics', detail: 'A pipeline anomaly or imported incident gives the investigator a bounded starting point.', connects: [1] },
-        { id: 'evidence', name: 'Gather evidence', layer: 'Read-only tools', detail: 'Typed tools inspect curated operational views or imported evidence. Source systems are accessed read-only.', connects: [2] },
-        { id: 'verification', name: 'Verify diagnosis', layer: 'Deterministic Python checks', detail: 'Host-side verification checks whether the captured evidence supports the root cause and proposed intervention.', connects: [3] },
-        { id: 'review', name: 'Engineer review', layer: 'Approval package', detail: 'A reviewer sees the proposed change, the supporting evidence and unresolved risks. Recording approval does not apply the change.', connects: [] }
+        { id: 'anomaly', name: 'Read-only source views', layer: 'LogiFlow / observe.*', detail: 'The simulator owns source writes. A dedicated reader can inspect curated operational views through bounded SELECT tools.', connects: [2] },
+        { id: 'evidence', name: 'Imported evidence', layer: 'Portable incident bundle', detail: 'Structured imported observations provide an alternative to the native synthetic platform. Untrusted inputs remain bounded and inspected.', connects: [2] },
+        { id: 'verification', name: 'Investigate & verify', layer: 'Gemini / Groq → Python checks', detail: 'The bounded agent proposes causes; deterministic host checks compare claims with captured observations and rival hypotheses. Unsupported claims abstain.', connects: [3] },
+        { id: 'review', name: 'Frozen package & review', layer: 'Separate PostgreSQL metadata', detail: 'The application freezes evidence and recommendations, then appends human decisions. Approve, reject or request investigation; every intervention remains not_applied.', connects: [] }
       ] },
-      num: '02', title: 'Custodian', short: 'Read-only incident investigation with evidence-backed remediation proposals for engineer review.',
+      num: '02', title: 'Custodian', short: 'Trace an incident from captured evidence to a verified cause and a human review gate.',
       category: 'product', categories: ['APPLIED AI', 'DATA RELIABILITY', 'HACKATHON'], year: '2026', status: 'LEVEL 2 SUBMISSION',
       theme: 'custodian', size: 'normal', role: 'Software lead · Team Vibe',
       link: 'https://custodian-production-aa92298d.up.railway.app/', linkLabel: 'Open hosted application', source: 'https://github.com/dharaksh2807-svg/custodian',
       lead: 'From an abnormal signal to an engineering decision.',
       problem: 'Pipeline failures surface as metrics, logs and symptoms across multiple stages. Engineers need to know which observation supports a diagnosis before they can review a change.',
       solution: 'I led development of the investigator, evidence checks and review workflow for Team Vibe’s IIT Madras SHAASTRA 2027 × FedEx SMART Center Level 2 submission.',
-      architecture: 'A browser dashboard calls a Python/FastAPI service with typed tools, PostgreSQL evidence views, Gemini-assisted investigation and deterministic checks before recommendations reach the review workflow.',
+      architecture: 'React, TypeScript and Vite serve the investigation workspace. FastAPI and Pydantic bound tool requests; PostgreSQL 18 separates read-only LogiFlow evidence from application metadata. Median/MAD detection, Gemini / Groq inference and deterministic Python verification produce frozen review packages, never source-system changes.',
       decision: 'Keep production-like source access read-only and persist case evidence and review decisions separately. The workflow can prepare a package while an engineer retains control of the proposed intervention.',
       impact: {
         kind: 'hosted-verification', label: 'Published hosted incident',
-        period: '28 Dec 2026', scope: 'One hosted synthetic warehouse-loader case. The investigator identified a producer setting that conflicted with the captured quorum contract.',
+        period: 'Level 2 retained evidence · December 2026', scope: 'Hosted synthetic warehouse incident: 43/43 configuration checks failed while matched reachability checks passed. The producer setting conflicted with the authoritative quorum contract.',
         metrics: [
           { id: 'quorum-proposal', value: '1 → 3', label: 'proposed producer quorum' },
-          { id: 'investigation-time', value: '5.543 s', label: 'recorded investigation time' }
+          { id: 'configuration-checks', value: '43 / 43', label: 'captured configuration checks failed' }
         ],
-        limitation: 'Human review remained pending. The change was not executed. This is one recorded run, not a latency benchmark.',
-        source: { label: 'Reliability sprint · hosted evidence', href: 'https://github.com/dharaksh2807-svg/custodian/blob/main/submission/evidence/reliability-sprint/README.md' }
+        limitation: 'Conditional engineering readiness; no remediation applied. Recorded RCA took 64.729 s and recommendation 63.336 s, including provider recovery. These are single-run timings.',
+        source: { label: 'Reliability sprint · hosted evidence', href: 'https://github.com/dharaksh2807-svg/custodian/blob/main/README.md#demonstrated-results' }
       },
       proof: 'In the published hosted case, Custodian linked the warehouse-loader failure to a quorum mismatch and packaged a proposal to change the producer setting from 1 to 3.',
-      note: 'This is a hackathon submission evaluated on scoped incidents. Recommendations can abstain when evidence is incomplete. Approval records a decision without altering a source system.',
-      technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Gemini', 'TypeScript', 'Playwright'],
+      note: 'Hackathon submission on synthetic incidents. Hosted automatic generation is paused; retained evidence remains reviewable. A later five-case agent-authored cohort yielded 5/5 outcomes, 3/3 exact RCAs and 1/3 actionable recommendations; an earlier separate cohort scored 0/6. External human-authored evaluation is unexecuted. Evidence-strength scores are uncalibrated.',
+      technologies: ['Python', 'FastAPI', 'Pydantic', 'PostgreSQL 18', 'React', 'TypeScript', 'Vite', 'Gemini / Google Gen AI SDK', 'Groq', 'Docker Compose', 'Railway', 'pytest', 'Playwright', 'GitHub Actions', 'OpenAPI'],
       concepts: ['Read-only evidence', 'Root-cause investigation', 'Human review', 'Configuration validation']
     },
     {
       id: 'medibridge',
       systemFlow: { layout: 'pipeline', nodes: [
-        { id: 'inventory', name: 'Inventory & demand', layer: 'Batch and consumption records', detail: 'Facility stock, expiry dates and consumption histories supply the planning inputs.', connects: [1] },
-        { id: 'forecast', name: 'Identify risk', layer: 'Deterministic forecasting', detail: 'Forecasts surface expected stockouts and unused expiry risk from tracked data.', connects: [2] },
-        { id: 'options', name: 'Compare options', layer: 'Redistribution & procurement', detail: 'The prototype evaluates redistribution and reorder options under explicit supply and eligibility constraints.', connects: [3] },
-        { id: 'approval', name: 'Review a proposal', layer: 'Role-scoped application', detail: 'Authorized roles govern operational actions. Public evaluators can inspect the synthetic workflow in read-only mode.', connects: [] }
+        { id: 'inventory', name: 'Scoped stock & demand', layer: 'PostgreSQL / ledger', detail: 'Role and facility memberships bound stock, consumption, eligible inbound and batch expiry inputs. The ledger owns inventory truth.', connects: [1] },
+        { id: 'forecast', name: 'Daily FEFO projection', layer: 'Pure TypeScript / fixed clock', detail: 'Rolling mean or smoothing supplies demand. Daily FEFO depletion separates safety-stock breach, stockout and unused expiry exposure.', connects: [2,4] },
+        { id: 'options', name: 'Eligible donor offers', layer: 'Safety horizon / arrival need', detail: 'Donor safety, shelf life, cold chain and capacity are hard constraints. Quantity, ETA and simulated cost are compared only after eligibility passes.', connects: [3,5] },
+        { id: 'approval', name: 'Reserve → dispatch → receipt', layer: 'Independent approval / transaction', detail: 'An independent approver reserves stock atomically. Idempotent dispatch and reconciled receipt preserve good, damaged and missing quantities.', connects: [] },
+        { id: 'procurement', name: 'Supplier alternative', layer: 'Lead time / pack size / MOQ', detail: 'Procurement covers net need at receipt when redistribution cannot. Compatible suppliers, confirmed inbound and rounding rules determine the purchase proposal.', connects: [] },
+        { id: 'explanation', name: 'Advisory explanation', layer: 'Verified facts → Gemini / template', detail: 'Optional narration receives scoped, redacted facts. Numeric and safety checks choose verified text or a labelled deterministic fallback; narration cannot mutate inventory.', connects: [] }
       ] },
-      num: '03', title: 'MediBridge', short: 'A synthetic-data planning prototype for medicine stockouts, expiry, redistribution and procurement.',
+      num: '03', title: 'MediBridge', short: 'From four days of medicine supply to a batch-eligible, human-reviewed replenishment plan.',
       category: 'product', categories: ['HEALTHCARE OPERATIONS', 'FULL STACK', 'HACKATHON'], year: '2026', status: 'HACKATHON PROTOTYPE',
       theme: 'medibridge', size: 'normal', role: 'Developer · public challenge submission',
       link: 'https://medibridge-theta-eight.vercel.app/', linkLabel: 'Open read-only evaluator', source: 'https://github.com/dharaksh2807-svg/medicbridge',
       lead: 'Make the replenishment decision before a shelf runs empty.',
       problem: 'Medicine supply teams must spot likely shortages and avoidable expiry early enough to move stock or order replacements.',
       solution: 'I built a planning prototype that connects stock and demand records to expiry and stockout forecasts, then presents redistribution and procurement options for human review.',
-      architecture: 'Next.js and TypeScript over PostgreSQL and Prisma, with deterministic planning rules, authorized operator workflows and optional advisory explanations.',
-      decision: 'Keep inventory and planning rules authoritative. The public evaluator uses synthetic data, facility-scoped viewing and enforced write denial.',
+      architecture: 'A Next.js / React modular monolith separates pure TypeScript planning engines from authorized services. Prisma transactions and row locks keep PostgreSQL on Neon authoritative; an append-only ledger records inventory movements. Auth.js scopes roles and facilities. Optional Gemini narration explains verified facts; routing uses an OSRM-compatible adapter or a labelled simulated fallback.',
+      decision: 'Reject ineligible donors before ranking quantity, ETA and simulated cost. Protect the donor safety horizon and the recipient’s need at arrival. Independent approval atomically reserves stock; idempotent dispatch and receipt preserve ledger accounting. AI narration cannot choose quantities or authorize a transfer.',
       impact: {
-        kind: 'hosted-verification', label: 'Published hosted acceptance',
-        period: '9 Dec 2026', scope: 'Public synthetic evaluator on the documented submission release. The acceptance record covers scoped inspection, simulator behavior and write denial.',
-        metrics: [{ id: 'evaluator-write-status', value: 'HTTP 403', label: 'for attempted evaluator writes' }],
-        limitation: 'The exercised data and facilities were synthetic. These checks do not establish clinical performance or production adoption.',
-        source: { label: 'Submission · hosted verification', href: 'https://github.com/dharaksh2807-svg/medicbridge#verification-and-judging-evidence' }
+        kind: 'documented-scenario', label: 'Reproducible synthetic scenario',
+        period: 'Frozen seed · 6 Dec 2026', scope: 'Facility A / Medicine X: 20 usable units, 5 units/day, projected stockout on 10 Dec. Need at arrival: 26 units. Donor B offers 26 at an 84-minute ETA; C offers 13 at 88 minutes. Frozen seed outputs; hosted history can differ.',
+        metrics: [{ id: 'days-of-supply', value: '4 days', label: 'projected supply before stockout' }, { id: 'redistribution-quantity', value: '26 units', label: 'eligible offer from Donor B' }],
+        limitation: 'Synthetic data and fixed scenario clock. ETA is estimated and ₹281 total transport cost is simulated. This is a planning demonstration, not a measured reduction in real-world stockouts.',
+        source: { label: 'Public submission · reproducible flagship', href: 'https://github.com/dharaksh2807-svg/medicbridge#reproducible-flagship' }
       },
-      proof: 'The public submission records hosted read-only access, five evaluator capability areas and server-side rejection of writes.',
-      note: 'The public demo uses synthetic data. AI explanations are advisory and the public evaluator offers a deterministic preview.',
-      technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'React', 'Gemini'],
+      proof: 'The fixed-clock scenario connects a four-day stockout forecast to a 26-unit donor offer, with expiry, donor protection, arrival need, ETA and simulated INR cost visible for review.',
+      note: 'This case documents the public hackathon submission. Separate private commercial development is outside this evidence and source scope. Public evaluators are read-only; AI is advisory. Fresh hosted Gemini was verified on earlier releases, not reverified on the accepted submission commit.',
+      technologies: ['Next.js 16.5', 'React 19.3', 'TypeScript 6', 'PostgreSQL', 'Neon', 'Prisma 7 / pg', 'Auth.js / NextAuth 4', 'Tailwind CSS 4', 'shadcn/ui', 'Recharts', 'Leaflet', 'OSRM-compatible routing', 'Gemini REST API', 'Vitest / V8 coverage', 'ESLint', 'Vercel'],
       concepts: ['Stockout forecasting', 'Expiry management', 'Redistribution', 'Role-scoped decisions']
     },
     {
@@ -135,33 +137,33 @@ window.PORTFOLIO = {
         { id: 'model-context', name: 'Model & context', layer: 'Qwen2.5-1.5B', detail: 'PyTorch and Hugging Face Transformers provide the model used in the documented long-context experiments.', connects: [1] },
         { id: 'retained-states', name: 'Select retained states', layer: 'Observation-guided retention', detail: 'Record-aware selection is compared against sliding-window, StreamingLLM-style and static H2O-style baselines.', connects: [2] },
         { id: 'decode-budget', name: 'Decode within budget', layer: 'KV budget / absolute RoPE', detail: 'Exact post-decode KV budget enforcement and absolute RoPE positions address decoding correctness.', connects: [3] },
-        { id: 'evaluation', name: 'Evaluate & compare', validation: true, layer: 'Reproducible artifacts', detail: 'Reproducible seeds and independently checked benchmark artifacts support the corrected 60-question experiment. General reliability remains unestablished.', connects: [] }
+        { id: 'evaluation', name: 'Evaluate & compare', validation: true, layer: 'Reproducible artifacts', detail: 'Phase 4 compares four policies on 20 distinct held-out cases (80 runs), with raw outputs and physical tensor accounting. General reliability remains unestablished.', connects: [] }
       ] },
-      decision: "Retaining fewer KV states lowers retained-cache size. The documented recall difference and unresolved consistency issues constrain the result.",
-      num: '05', title: 'Less memory. More context.', short: 'Researching KV-cache compression for long-context LLMs.',
+      decision: "Reserve query slots and retain complete entity records within a 260-token cache. The selector reads question text lexically before compression. Matching full-cache accuracy on 20 held-out cases does not establish query-blind compression or general reliability.",
+      num: '05', title: 'Less memory. More context.', short: 'Phase 4: 85% held-out accuracy, matching full cache with 86.8% less retained KV storage.',
       category: 'research', categories: ['LLM SYSTEMS', 'RESEARCH'], year: '2026', status: 'EXPERIMENTAL',
       theme: 'kv', size: 'normal', role: 'Research contributor · Team AutonomOS',
-      link: 'https://github.com/dharaksh2807-svg/iitB/blob/main/PHASE3_RESEARCH_REPORT.md', linkLabel: 'Explore the research', source: 'https://github.com/dharaksh2807-svg/iitB',
-      lead: 'What can a language model remember when its working memory is constrained?',
+      link: 'https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE4_VALIDATION_REPORT.md', linkLabel: 'Explore the research', source: 'https://github.com/dharaksh2807-svg/iitB',
+      lead: '85% accuracy. A fraction of the retained cache.',
       problem: 'Autoregressive inference retains key/value states that grow with context length. Reducing retained states without collapsing recall requires careful selection and correct decoding.',
       solution: 'Built and evaluated an observation-guided cache retention pipeline, comparing record-aware selection against sliding-window, StreamingLLM-style and static H2O-style baselines on synthetic long-context questions.',
       architecture: 'PyTorch + Hugging Face Transformers on Qwen2.5-1.5B. Exact post-decode KV budget enforcement, absolute RoPE positions, reproducible seeds and independently checked benchmark artifacts.',
       impact: {
-        kind: 'experimental', label: 'Experimental research measurement',
+        kind: 'experimental', label: 'Phase 4 · held-out research measurement',
         period: 'Report dated 31 Oct 2026',
-        scope: 'V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.',
+        scope: '20 distinct synthetic cases × 4 policies = 80 runs; seed 2026110801. Qwen2.5-1.5B-Instruct, BF16 / MPS, 1K/2K/4K contexts, B=260. Full and entity_reserved each answer 17/20 correctly; 86.8% lower mean retained KV storage.',
         metrics: [
-          { id: 'retained-kv-memory', value: '42.53 → 7.11 MiB', label: 'mean retained KV · full → compressed' },
-          { id: 'all-facts-recall', value: '83.3% → 80.0%', label: 'all-facts recall · full → compressed' }
+          { id: 'retained-kv-memory', value: '53.72 → 7.11 MiB', label: 'mean retained KV · full → compressed' },
+          { id: 'all-facts-recall', value: '85.0% → 85.0%', label: 'held-out accuracy · full → reserved' }
         ],
-        limitation: 'The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.',
-        source: { label: 'Phase 3 report · V2 results', href: 'https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails' }
+        limitation: 'Only 20 cases, including three at 4K; lexical query access, spare-token fragmentation and end-boundary bisection remain limitations. Post-prefill pruning does not establish peak-memory savings.',
+        source: { label: 'Phase 4 report · held-out results', href: 'https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE4_VALIDATION_REPORT.md#6-fresh-held-out-experimental-results' }
       },
       get proof() {
         const [memory, recall] = this.impact.metrics;
-        return `One corrected 60-question experiment: ${memory.value} mean retained KV; ${recall.value} all-facts recall (full-cache → compressed).`;
+        return `Phase 4: 17/20 correct (85%), matching full cache; 86.8% lower mean retained KV storage (${memory.value}). Four policies, 80 runs; no peak-memory claim.`;
       },
-      note: 'Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.',
+      note: 'Source-reported experiment, not independently rerun for this portfolio. Earlier Phase 3 consistency failures remain documented. The Phase 4 mean is 56,331,878 → 7,454,720 bytes (53.72 → 7.11 MiB); the report prose mislabels decimal bytes as MiB. Savings use the byte ratio.',
       technologies: ['Python', 'PyTorch', 'Transformers', 'Qwen2.5', 'MPS', 'Benchmarking'],
       concepts: ['Memory-efficient inference', 'Retention policies', 'Reproducible evaluation', 'Failure analysis']
     },

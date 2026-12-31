@@ -9,7 +9,7 @@ d.recruiterStories = [
   { id: 'custodian', value: 'Led software development for a read-only incident investigator that checks a proposed diagnosis against observed evidence and prepares an engineering review package.' },
   { id: 'medibridge', value: 'Built a synthetic medicine supply planner that connects stockout and expiry forecasts to deterministic redistribution and procurement options.' },
   { id: 'projectmatch', value: 'Built role discovery and team formation around an auditable five-factor compatibility score, backed by authenticated workflows and relational data.' },
-  { id: 'kv', title: 'KV-cache Research', value: 'Evaluated record-aware retention under strict decode budgets with reproducible benchmarks and explicit failure analysis.' }
+  { id: 'kv', title: 'KV-cache Research', value: 'Phase 4 held-out evaluation: 85% accuracy matching full cache on 20 cases, with 86.8% less retained KV storage. Peak-memory savings remain unverified.' }
 ];
 d.archive=[
 entry('regula','RegulaStream','STREAMING RAG / AI SYSTEMS','RESEARCH PROTOTYPE','Python · FastAPI · WebSockets · RRF',null,'https://github.com/dharaksh2807-svg/samsung-prisma','Retrieval before the question ends.','Conventional RAG waits until a complete user query arrives, creating avoidable latency.','Created a speculative retrieval pipeline with multi-intent decomposition, session-aware refinements and citation-ID validation.','Streaming WebSockets, FastAPI, BM25 + Gemini dense embeddings fused with reciprocal rank fusion, React monitoring and Docker packaging.','Repository benchmark describes 20 simulated sessions, 95% early retrieval and 90% multi-intent detection.','The submission was not successful. Benchmarks are repository-reported simulations, not production evidence.',['Python','FastAPI','React','WebSockets','BM25','Gemini','Docker'],['Speculative streaming retrieval','Multi-intent detection','Hybrid ranking','Citation identifier filtering','Live telemetry']),
@@ -29,28 +29,32 @@ d.credentials=[
 {issuer:'Anthropic',name:'Claude Code 101',recipient:'Dharaksh Kataria',date:'Completion date not printed',url:null,evidence:{type:'certificate',url:'assets/evidence/certificates/anthropic-claude-code-101.pdf',label:'VIEW CERTIFICATE'},code:'ANT / 03'}
 ];
 d.hackathons=[
+{num:'06',name:'IIT Madras SHAASTRA 2027 × FedEx SMART Center',detail:'Custodian · Team Vibe · software lead',status:'Level 2 public submission',evidence:{type:'repository',url:'https://github.com/dharaksh2807-svg/custodian',label:'VIEW PUBLIC SUBMISSION'},recordNote:'Public judging demo, retained investigation and approval package. No award or organizer score claimed.'},
+{num:'07',name:'MediBridge · healthcare operations challenge',detail:'Essential-medicine supply intelligence',status:'Public hackathon prototype',evidence:{type:'repository',url:'https://github.com/dharaksh2807-svg/medicbridge',label:'VIEW PUBLIC SUBMISSION'},recordNote:'Synthetic stockout and redistribution workflow. Separate private commercial development is outside this record.'},
 {num:'01',name:'IIT Bombay Techfest / Perceptron',detail:'Team AutonomOS · KV-cache compression research',status:'Research submission · project repository',evidence:{type:'repository',url:'https://github.com/dharaksh2807-svg/iitB',label:'VIEW PROJECT REPOSITORY'},recordNote:'Project and code submitted by Team AutonomOS.'},
 {num:'03',name:'PromptWars × SRM ACM Student Chapter',detail:'FairShift · workforce and wage transparency',recipient:'DHARAKSH KATARIA',date:'27 October 2026',status:'Certificate of participation',evidence:{type:'certificate',url:'assets/evidence/certificates/promptwars-srm-acm-participation-2026.pdf',label:'VIEW CERTIFICATE'},recordNote:'Certificate records participation and deployment of a functional AI prototype using Google Antigravity.'},
 {num:'04',name:'PromptWars × F.A.S.T SRM',detail:'AI and software prototype development',recipient:'DHARAKSH KATARIA',date:'25 August 2026',status:'Certificate of participation',evidence:{type:'certificate',url:'assets/evidence/certificates/promptwars-fast-srm-participation-2026.pdf',label:'VIEW CERTIFICATE'},recordNote:'Certificate records participation in the one-day hackathon and deployment of a working AI prototype using Google Antigravity.'},
 {num:'05',name:'Code Merge Hackathon v2.0 — AI for Impact',detail:'ReValue · sustainability track',recipient:'Dharaksh Kataria',date:'9–11 September 2026',status:'Certificate of participation',evidence:{type:'certificate',url:'assets/evidence/certificates/code-merge-v2-ai-for-impact-2026.pdf',label:'VIEW CERTIFICATE'},recordNote:'Issued by SRMIST, Department of Data Science and Business Systems. The participant line includes a handwritten “FINALIST” annotation.'}
 ];
 d.research=[
-{name:'Observation-Guided KV-Cache Compression',detail:'IIT Bombay hackathon project · corrected inference benchmarks',url:'https://github.com/dharaksh2807-svg/iitB'},
+{name:'Observation-Guided KV-Cache Compression',detail:'IIT Bombay hackathon project · Phase 4: 17/20 correct, matching full cache; 86.8% less retained KV storage',url:'https://github.com/dharaksh2807-svg/iitB'},
 {name:'Systems Thinking in Engineering',detail:'Co-authored academic research poster · 2026',url:null},
 {name:'Ontology-Based Electric Car Conceptual Model',detail:'Academic ontology and system design report · 2026',url:null}
 ];
 d.capabilities=[
-{id:'product',label:'PRODUCT / FULL STACK',summary:'Interfaces, authentication, APIs, data models and real product workflows.',tools:['TypeScript','Next.js','React','PostgreSQL','Prisma','Supabase','Firebase','Vercel'],proof:'ProjectMatch · FairShift · SRM Smart Study Hub',project:'projectmatch'},
-{id:'intelligence',label:'APPLIED AI / LLM SYSTEMS',summary:'Multi-provider inference, retrieval, evaluation design and cache-efficiency experiments.',tools:['Python','PyTorch','Transformers','Gemini','Claude','OpenAI','RAG','BM25'],proof:'KV-cache Research · RegulaStream · SRMedu',project:'kv'},
+{id:'product',label:'PRODUCT / FULL STACK',summary:'Interfaces, authentication, APIs, data models and real product workflows.',tools:['TypeScript','Next.js','React','PostgreSQL','Prisma','Neon','Supabase','Firebase','Vercel'],proof:'MediBridge · ProjectMatch · SRM Smart Study Hub',project:'projectmatch'},
+{id:'intelligence',label:'APPLIED AI / LLM SYSTEMS',summary:'Multi-provider inference, retrieval, evaluation design and cache-efficiency experiments.',tools:['Python','FastAPI','Pydantic','PyTorch','Transformers','Gemini','Groq','Claude','OpenAI','RAG','BM25'],proof:'Custodian · KV-cache Research · SRMedu',project:'kv'},
 {id:'creative',label:'CREATIVE / REAL-TIME',summary:'Real-time graphics, scene generation, input systems and deliberate interaction design.',tools:['Three.js','WebGL','Canvas','SVG','TypeScript','Web Audio','Vite'],proof:'Metro Runner 3D · Micchami Dukkadam',project:'metro'},
-{id:'quality',label:'RELIABILITY / TESTING',summary:'Benchmark discipline, transactional logic, browser automation and transparent limitations.',tools:['Playwright','Vitest','SQL','RLS','Git','Docker','Profiling'],proof:'FairShift · ProjectMatch · KV-cache research',project:'fairshift'}
+{id:'quality',label:'RELIABILITY / TESTING',summary:'Benchmark discipline, transactional logic, browser automation and transparent limitations.',tools:['Playwright','pytest','Vitest','SQL','RLS','Git','Docker','Profiling'],proof:'Custodian · MediBridge · KV-cache research',project:'fairshift'}
 ];
 d.education=[
 {institution:'SRM Institute of Science and Technology, Kattankulathur (SRMIST)',degree:'B.Tech in Computer Science & Engineering',specialization:'Software Engineering',period:'2025 — 2029',location:'Chennai, India',note:'Undergraduate engineering studies alongside independent product builds, applied AI experiments and team hackathons.'}
 ];
 d.experience=[
+{role:'Software Lead · Team Vibe',context:'Custodian · SHAASTRA 2027 × FedEx SMART Center Level 2',period:'Dec 2026',summary:'Led the public incident investigator, deterministic evidence checks and immutable human-review workflow; retained synthetic executions remain not_applied.',evidenceLabel:'Custodian public case study',evidenceHref:'projects/custodian.html'},
+{role:'Developer · Public Challenge Submission',context:'MediBridge · essential-medicine supply intelligence',period:'Dec 2026',summary:'Built deterministic stockout, expiry and replenishment planning with scoped authorization, transactional inventory and advisory explanations. This entry covers the public synthetic prototype.',evidenceLabel:'MediBridge public case study',evidenceHref:'projects/medibridge.html'},
 {role:'Independent Software & EdTech Builder',context:'Independent platforms · Chennai, India',period:'May 2026 — Present',summary:'Designed, shipped and maintained student-facing web platforms (SRM Smart Study Hub, OODP Mastery) alongside full-stack collaboration and real-time 3D projects.',evidenceLabel:'Résumé & live project case studies',evidenceHref:'assets/Dharaksh_Kataria_Resume.pdf#page=1'},
-{role:'Applied AI Research Contributor · Team AutonomOS',context:'IIT Bombay Techfest / Perceptron · KV-Cache Compression',period:'Oct — Nov 2026',summary:'Implemented and benchmarked observation-guided KV-cache retention on Qwen2.5-1.5B with strict decode-budget enforcement, baseline comparisons and documented limitations.',evidenceLabel:'KV-cache Research case study',evidenceHref:'projects/kv.html'},
+{role:'Applied AI Research Contributor · Team AutonomOS',context:'IIT Bombay Techfest / Perceptron · KV-Cache Compression',period:'Oct — Nov 2026',summary:'Implemented and evaluated KV retention on Qwen2.5-1.5B. Phase 4: 17/20 correct, matching full cache with 86.8% less retained KV storage; lexical query access and peak-memory limits remain explicit.',evidenceLabel:'KV-cache Research case study',evidenceHref:'projects/kv.html'},
 {role:'Hackathon Prototype Builder',context:'PromptWars (SRM ACM & F.A.S.T SRM) · Code Merge Hackathon v2.0',period:'Aug — Oct 2026',summary:'Built and deployed working AI and full-stack software prototypes including FairShift (PostgreSQL RLS & integer-paise wage logic) and ReValue.',evidenceLabel:'Participation records',evidenceHref:'#qvSectionHackathons'}
 ];
 d.profileMeta={
@@ -91,10 +95,10 @@ d.timeline=[
 {date:'AUG 2026',tag:'FULL-STACK PRODUCT',title:'ProjectMatch',detail:'Skills-based collaboration and hackathon discovery system.',id:'projectmatch'},
 {date:'SEP 2026',tag:'INDEPENDENT PLATFORM',title:'SRM Smart Study Hub',detail:'An academic companion built around modular course and exam data.',id:'srmedu'},
 {date:'OCT 2026',tag:'SECURE BACKEND',title:'FairShift',detail:'Shift, wage transparency and PostgreSQL authorization.',id:'fairshift'},
-{date:'OCT–NOV 2026',tag:'APPLIED RESEARCH',title:'KV-Cache Compression',detail:'Memory-constrained inference experiments and corrected evaluation.',id:'kv'},
+{date:'OCT–NOV 2026',tag:'APPLIED RESEARCH',title:'KV-Cache Compression',detail:'Phase 4: 85% held-out accuracy, matching full cache on 20 cases; 86.8% less retained KV storage.',id:'kv'},
 {date:'NOV 2026 →',tag:'REAL-TIME 3D',title:'Metro Runner 3D',detail:'Procedural tracks, interaction and world-building in progress.',id:'metro'},
-{date:'DEC 2026',tag:'HEALTHCARE OPERATIONS',title:'MediBridge',detail:'A synthetic-data evaluator for medicine stockout, expiry and replenishment planning.',id:'medibridge'},
-{date:'DEC 2026',tag:'DATA RELIABILITY',title:'Custodian',detail:'The SHAASTRA 2027 Level 2 case packages a source-backed proposal for engineer review.',id:'custodian'}
+{date:'DEC 2026',tag:'HEALTHCARE OPERATIONS',title:'MediBridge',detail:'Four days of supply to a 26-unit eligible donor offer in the frozen synthetic scenario.',id:'medibridge'},
+{date:'DEC 2026',tag:'DATA RELIABILITY',title:'Custodian',detail:'SHAASTRA 2027 Level 2: evidence-backed incident diagnosis and immutable review packages; no remediation applied.',id:'custodian'}
 ];
 
 })();

@@ -334,7 +334,7 @@
       "id": "custodian",
       "route": "projects/custodian.html",
       "summary": "In the published hosted case, Custodian linked the warehouse-loader failure to a quorum mismatch and packaged a proposal to change the producer setting from 1 to 3.",
-      "limitation": "This is a hackathon submission evaluated on scoped incidents. Recommendations can abstain when evidence is incomplete. Approval records a decision without altering a source system.",
+      "limitation": "Hackathon submission on synthetic incidents. Hosted automatic generation is paused; retained evidence remains reviewable. A later five-case agent-authored cohort yielded 5/5 outcomes, 3/3 exact RCAs and 1/3 actionable recommendations; an earlier separate cohort scored 0/6. External human-authored evaluation is unexecuted. Evidence-strength scores are uncalibrated.",
       "records": [
         {
           "id": "custodian-impact",
@@ -343,12 +343,12 @@
           "label": "Published hosted incident",
           "source": {
             "label": "Reliability sprint · hosted evidence",
-            "href": "https://github.com/dharaksh2807-svg/custodian/blob/main/submission/evidence/reliability-sprint/README.md"
+            "href": "https://github.com/dharaksh2807-svg/custodian/blob/main/README.md#demonstrated-results"
           },
           "sourceRevision": null,
-          "period": "28 Dec 2026",
-          "conditions": "One hosted synthetic warehouse-loader case. The investigator identified a producer setting that conflicted with the captured quorum contract.",
-          "limitation": "Human review remained pending. The change was not executed. This is one recorded run, not a latency benchmark.",
+          "period": "Level 2 retained evidence · December 2026",
+          "conditions": "Hosted synthetic warehouse incident: 43/43 configuration checks failed while matched reachability checks passed. The producer setting conflicted with the authoritative quorum contract.",
+          "limitation": "Conditional engineering readiness; no remediation applied. Recorded RCA took 64.729 s and recommendation 63.336 s, including provider recovery. These are single-run timings.",
           "verifiedBy": null,
           "verifiedAt": null,
           "metrics": [
@@ -359,10 +359,10 @@
               "definition": "Observed setting and proposed producer quorum in the published synthetic incident. The recommendation was not applied."
             },
             {
-              "id": "investigation-time",
-              "value": "5.543 s",
-              "label": "recorded investigation time",
-              "definition": "Recorded investigation execution time for the single published hosted run."
+              "id": "configuration-checks",
+              "value": "43 / 43",
+              "label": "captured configuration checks failed",
+              "definition": "Failed captured configuration checks in the hosted synthetic warehouse incident; matched reachability checks passed."
             }
           ],
           "section": "cp-chapter-cp-results"
@@ -381,7 +381,7 @@
           "id": "custodian-limitations",
           "projectId": "custodian",
           "kind": "known-limitation",
-          "description": "This is a hackathon submission evaluated on scoped incidents. Recommendations can abstain when evidence is incomplete. Approval records a decision without altering a source system.",
+          "description": "Hackathon submission on synthetic incidents. Hosted automatic generation is paused; retained evidence remains reviewable. A later five-case agent-authored cohort yielded 5/5 outcomes, 3/3 exact RCAs and 1/3 actionable recommendations; an earlier separate cohort scored 0/6. External human-authored evaluation is unexecuted. Evidence-strength scores are uncalibrated.",
           "section": "cp-limitations"
         },
         {
@@ -395,14 +395,54 @@
           "sourceRevision": null,
           "observedAt": null,
           "contentSha256": null,
-          "conditions": "Read-only evidence collection, host verification and review packaging for the documented incident workflow.",
+          "conditions": "Two evidence entry points converge on bounded investigation and deterministic verification. Review metadata is separate from the read-only source database.",
           "section": "cp-architecture-flow"
+        },
+        {
+          "id": "custodian-custodian-causal-public-20261231",
+          "projectId": "custodian",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/custodian-causal-public-20261231.png",
+          "description": "Public retained native investigation, captured 31 December 2026. The causal path identifies normalize_transform → tracking_mart; the score is an uncalibrated heuristic. The displayed row totals are distinct from the reconciled unique-event counts.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://custodian-production-aa92298d.up.railway.app/?investigation=c7f455af-1d29-4775-94ec-9b5f99a39733&tab=causal"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-12-31",
+          "sha256": "3db17e2dc6f162fae4405eca868182e5c1d9c37ad8038fb0f301789a517e81bf",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "custodian-custodian-review-retained-20261227",
+          "projectId": "custodian",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/custodian-review-retained-20261227.png",
+          "description": "Frame at 00:17 of the publicly published retained workflow (27 December 2026). This historical review view exposes rollback prerequisites and unverified recoverability; it is not a fresh investigation.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://github.com/dharaksh2807-svg/custodian/blob/main/submission/evidence/level2-release/retained-genuine-workflow.webm"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-12-27",
+          "sha256": "637e86b10b25e2af1c3890639733ddecff9c1a5ebb103f3e698bb2c4f5bcf55d",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
         },
         {
           "id": "custodian-missing",
           "projectId": "custodian",
           "kind": "missing-evidence",
-          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
           "section": "cp-chapter-cp-media"
         }
       ],
@@ -414,7 +454,7 @@
         "blueprint": {
           "file": "assets/graphics/custodian-blueprint.svg",
           "kind": "conceptual-illustration",
-          "scope": "Read-only evidence collection, host verification and review packaging for the documented incident workflow.",
+          "scope": "Two evidence entry points converge on bounded investigation and deterministic verification. Review metadata is separate from the read-only source database.",
           "evidenceRefs": [
             "custodian-impact",
             "custodian-architecture-source-1"
@@ -430,25 +470,25 @@
               "id": "custodian-node-evidence",
               "projectNodeIndex": 1,
               "projectNodeId": "evidence",
-              "assemblyStage": 1
+              "assemblyStage": 0
             },
             {
               "id": "custodian-node-verification",
               "projectNodeIndex": 2,
               "projectNodeId": "verification",
-              "assemblyStage": 2
+              "assemblyStage": 1
             },
             {
               "id": "custodian-node-review",
               "projectNodeIndex": 3,
               "projectNodeId": "review",
-              "assemblyStage": 3
+              "assemblyStage": 2
             }
           ],
           "edges": [
             {
               "from": "custodian-node-anomaly",
-              "to": "custodian-node-evidence"
+              "to": "custodian-node-verification"
             },
             {
               "from": "custodian-node-evidence",
@@ -463,6 +503,52 @@
         "charts": [],
         "deferred": null
       },
+      "walkthrough": {
+        "scope": "Public retained native diagnosis and the published historical review workflow. No fresh model execution.",
+        "limitation": "The warehouse quorum example is a separate execution. Native protected review requires operator authorization; the linked public recording and sanitized packages remain available.",
+        "steps": [
+          {
+            "id": "inspect-causal-evidence",
+            "media": "custodian-causal-public-20261231.png",
+            "reviewedSha256": "3db17e2dc6f162fae4405eca868182e5c1d9c37ad8038fb0f301789a517e81bf",
+            "action": "Follow the native causal chain.",
+            "explanation": "Public retained native investigation, captured 31 December 2026. The causal path identifies normalize_transform → tracking_mart; the score is an uncalibrated heuristic. The displayed row totals are distinct from the reconciled unique-event counts.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "causal-path",
+                "x": 0.7,
+                "y": 0.86,
+                "label": "Cause and observed effect",
+                "explanation": "The retained interface links normalize_transform to the downstream tracking_mart symptom. Its causal explanation remains inferred.",
+                "evidenceRefs": []
+              }
+            ],
+            "captureId": "cp-capture-custodian-causal-public-20261231",
+            "mediaEvidenceRef": "custodian-custodian-causal-public-20261231"
+          },
+          {
+            "id": "review-prerequisites",
+            "media": "custodian-review-retained-20261227.png",
+            "reviewedSha256": "637e86b10b25e2af1c3890639733ddecff9c1a5ebb103f3e698bb2c4f5bcf55d",
+            "action": "Review validation and rollback prerequisites.",
+            "explanation": "Frame at 00:17 of the publicly published retained workflow (27 December 2026). This historical review view exposes rollback prerequisites and unverified recoverability; it is not a fresh investigation.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "rollback-prerequisites",
+                "x": 0.7,
+                "y": 0.57,
+                "label": "Recoverability is unverified",
+                "explanation": "The displayed package distinguishes a referenced rollback artifact from a proven recovery path.",
+                "evidenceRefs": []
+              }
+            ],
+            "captureId": "cp-capture-custodian-review-retained-20261227",
+            "mediaEvidenceRef": "custodian-custodian-review-retained-20261227"
+          }
+        ]
+      },
       "sections": [
         "cp-chapter-cp-hero",
         "cpStory",
@@ -472,7 +558,13 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
+        "cp-tradeoffs",
         "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-custodian-causal-public-20261231",
+        "cp-capture-custodian-causal-public-20261231-annotations",
+        "cp-capture-custodian-review-retained-20261227",
+        "cp-capture-custodian-review-retained-20261227-annotations",
         "cp-chapter-cp-results",
         "cp-evidence-record",
         "cp-provenance",
@@ -482,30 +574,36 @@
     {
       "id": "medibridge",
       "route": "projects/medibridge.html",
-      "summary": "The public submission records hosted read-only access, five evaluator capability areas and server-side rejection of writes.",
-      "limitation": "The public demo uses synthetic data. AI explanations are advisory and the public evaluator offers a deterministic preview.",
+      "summary": "The fixed-clock scenario connects a four-day stockout forecast to a 26-unit donor offer, with expiry, donor protection, arrival need, ETA and simulated INR cost visible for review.",
+      "limitation": "This case documents the public hackathon submission. Separate private commercial development is outside this evidence and source scope. Public evaluators are read-only; AI is advisory. Fresh hosted Gemini was verified on earlier releases, not reverified on the accepted submission commit.",
       "records": [
         {
           "id": "medibridge-impact",
           "projectId": "medibridge",
-          "kind": "project-hosted-result",
-          "label": "Published hosted acceptance",
+          "kind": "project-documentation",
+          "label": "Reproducible synthetic scenario",
           "source": {
-            "label": "Submission · hosted verification",
-            "href": "https://github.com/dharaksh2807-svg/medicbridge#verification-and-judging-evidence"
+            "label": "Public submission · reproducible flagship",
+            "href": "https://github.com/dharaksh2807-svg/medicbridge#reproducible-flagship"
           },
           "sourceRevision": null,
-          "period": "9 Dec 2026",
-          "conditions": "Public synthetic evaluator on the documented submission release. The acceptance record covers scoped inspection, simulator behavior and write denial.",
-          "limitation": "The exercised data and facilities were synthetic. These checks do not establish clinical performance or production adoption.",
+          "period": "Frozen seed · 6 Dec 2026",
+          "conditions": "Facility A / Medicine X: 20 usable units, 5 units/day, projected stockout on 10 Dec. Need at arrival: 26 units. Donor B offers 26 at an 84-minute ETA; C offers 13 at 88 minutes. Frozen seed outputs; hosted history can differ.",
+          "limitation": "Synthetic data and fixed scenario clock. ETA is estimated and ₹281 total transport cost is simulated. This is a planning demonstration, not a measured reduction in real-world stockouts.",
           "verifiedBy": null,
           "verifiedAt": null,
           "metrics": [
             {
-              "id": "evaluator-write-status",
-              "value": "HTTP 403",
-              "label": "for attempted evaluator writes",
-              "definition": "HTTP response recorded when a read-only evaluator attempted a write in the hosted acceptance checks."
+              "id": "days-of-supply",
+              "value": "4 days",
+              "label": "projected supply before stockout",
+              "definition": "Projected days of usable stock for Facility A / Medicine X in the frozen 6 December 2026 synthetic seed."
+            },
+            {
+              "id": "redistribution-quantity",
+              "value": "26 units",
+              "label": "eligible offer from Donor B",
+              "definition": "Eligible units offered by Donor B in the frozen synthetic seed, subject to human approval; no real-world stockout reduction is claimed."
             }
           ],
           "section": "cp-chapter-cp-results"
@@ -524,7 +622,7 @@
           "id": "medibridge-limitations",
           "projectId": "medibridge",
           "kind": "known-limitation",
-          "description": "The public demo uses synthetic data. AI explanations are advisory and the public evaluator offers a deterministic preview.",
+          "description": "This case documents the public hackathon submission. Separate private commercial development is outside this evidence and source scope. Public evaluators are read-only; AI is advisory. Fresh hosted Gemini was verified on earlier releases, not reverified on the accepted submission commit.",
           "section": "cp-limitations"
         },
         {
@@ -538,14 +636,54 @@
           "sourceRevision": null,
           "observedAt": null,
           "contentSha256": null,
-          "conditions": "Synthetic inventory and planning workflow with role-scoped review and a read-only public evaluator.",
+          "conditions": "Deterministic inventory projection feeds donor eligibility and procurement. Independent approval controls the ledger; optional narration stays advisory.",
           "section": "cp-architecture-flow"
+        },
+        {
+          "id": "medibridge-medibridge-stockout-public-seed-20261231",
+          "projectId": "medibridge",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/medibridge-stockout-public-seed-20261231.png",
+          "description": "Fresh local rendering of public submission 5618c87 with the frozen 6 December seed. Facility A / Medicine X shows four days of supply. This is not a live hospital or a hosted verification.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://github.com/dharaksh2807-svg/medicbridge/tree/5618c873d79737e0537e3c6bd2a2f271f1e791a6"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-12-31",
+          "sha256": "5cc4414f21dbc5755376f2569d9e65fa9178e7b73d1f920a11b59ef68b08dfb7",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
+        },
+        {
+          "id": "medibridge-medibridge-redistribution-public-seed-20261231",
+          "projectId": "medibridge",
+          "kind": "reviewed-capture",
+          "mediaType": "image",
+          "file": "assets/media/medibridge-redistribution-public-seed-20261231.png",
+          "description": "Fresh local rendering of public submission 5618c87 with an isolated synthetic seed. Medicine X: 26-unit offer, 84-minute ETA and ₹281 simulated cost; no transfer submitted.",
+          "source": {
+            "label": "Recorded public source",
+            "href": "https://github.com/dharaksh2807-svg/medicbridge/tree/5618c873d79737e0537e3c6bd2a2f271f1e791a6"
+          },
+          "sourceRevision": null,
+          "capturedAt": "2026-12-31",
+          "sha256": "a16212aa9e28b0251be4479f202e20134f9e29a6712fca5853697e26ea1b4d98",
+          "review": {
+            "approved": true,
+            "privacyReviewed": true
+          },
+          "section": "cp-chapter-cp-media"
         },
         {
           "id": "medibridge-missing",
           "projectId": "medibridge",
           "kind": "missing-evidence",
-          "description": "No approved interface capture is registered for this project. Technical descriptions and conceptual artwork are not execution evidence.",
+          "description": "Capture coverage is limited to the registered views. Unrecorded or authenticated workflows require approved owner evidence.",
           "section": "cp-chapter-cp-media"
         }
       ],
@@ -557,7 +695,7 @@
         "blueprint": {
           "file": "assets/graphics/medibridge-blueprint.svg",
           "kind": "conceptual-illustration",
-          "scope": "Synthetic inventory and planning workflow with role-scoped review and a read-only public evaluator.",
+          "scope": "Deterministic inventory projection feeds donor eligibility and procurement. Independent approval controls the ledger; optional narration stays advisory.",
           "evidenceRefs": [
             "medibridge-impact",
             "medibridge-architecture-source-1"
@@ -586,6 +724,18 @@
               "projectNodeIndex": 3,
               "projectNodeId": "approval",
               "assemblyStage": 3
+            },
+            {
+              "id": "medibridge-node-procurement",
+              "projectNodeIndex": 4,
+              "projectNodeId": "procurement",
+              "assemblyStage": 2
+            },
+            {
+              "id": "medibridge-node-explanation",
+              "projectNodeIndex": 5,
+              "projectNodeId": "explanation",
+              "assemblyStage": 3
             }
           ],
           "edges": [
@@ -598,13 +748,67 @@
               "to": "medibridge-node-options"
             },
             {
+              "from": "medibridge-node-forecast",
+              "to": "medibridge-node-procurement"
+            },
+            {
               "from": "medibridge-node-options",
               "to": "medibridge-node-approval"
+            },
+            {
+              "from": "medibridge-node-options",
+              "to": "medibridge-node-explanation"
             }
           ]
         },
         "charts": [],
         "deferred": null
+      },
+      "walkthrough": {
+        "scope": "Two genuine local UI captures from the public submission at 5618c87, using a fresh isolated synthetic database and fixed scenario clock.",
+        "limitation": "Hosted evaluator entry redirected protected routes to login during 31 December review. These captures establish the local public-submission workflow, not hosted availability or private commercial capability.",
+        "steps": [
+          {
+            "id": "inspect-stockout",
+            "media": "medibridge-stockout-public-seed-20261231.png",
+            "reviewedSha256": "5cc4414f21dbc5755376f2569d9e65fa9178e7b73d1f920a11b59ef68b08dfb7",
+            "action": "Inspect Medicine X stockout risk.",
+            "explanation": "Fresh local rendering of public submission 5618c87 with the frozen 6 December seed. Facility A / Medicine X shows four days of supply. This is not a live hospital or a hosted verification.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "four-day-risk",
+                "x": 0.75,
+                "y": 0.92,
+                "label": "Four days of supply",
+                "explanation": "20 usable units at 5 units per day yield projected depletion on 10 December, separate from the safety breach.",
+                "evidenceRefs": []
+              }
+            ],
+            "captureId": "cp-capture-medibridge-stockout-public-seed-20261231",
+            "mediaEvidenceRef": "medibridge-medibridge-stockout-public-seed-20261231"
+          },
+          {
+            "id": "compare-donor-offer",
+            "media": "medibridge-redistribution-public-seed-20261231.png",
+            "reviewedSha256": "a16212aa9e28b0251be4479f202e20134f9e29a6712fca5853697e26ea1b4d98",
+            "action": "Compare the Medicine X redistribution offer.",
+            "explanation": "Fresh local rendering of public submission 5618c87 with an isolated synthetic seed. Medicine X: 26-unit offer, 84-minute ETA and ₹281 simulated cost; no transfer submitted.",
+            "evidenceRefs": [],
+            "annotations": [
+              {
+                "id": "donor-offer",
+                "x": 0.36,
+                "y": 0.79,
+                "label": "26 units at 84 minutes",
+                "explanation": "The recommendation covers a 26-unit recipient need. The shown ETA and cost are synthetic estimates.",
+                "evidenceRefs": []
+              }
+            ],
+            "captureId": "cp-capture-medibridge-redistribution-public-seed-20261231",
+            "mediaEvidenceRef": "medibridge-medibridge-redistribution-public-seed-20261231"
+          }
+        ]
       },
       "sections": [
         "cp-chapter-cp-hero",
@@ -615,7 +819,13 @@
         "cp-implementation",
         "cp-architecture-flow",
         "cp-chapter-cp-function",
+        "cp-tradeoffs",
         "cp-chapter-cp-media",
+        "cp-walkthrough",
+        "cp-capture-medibridge-stockout-public-seed-20261231",
+        "cp-capture-medibridge-stockout-public-seed-20261231-annotations",
+        "cp-capture-medibridge-redistribution-public-seed-20261231",
+        "cp-capture-medibridge-redistribution-public-seed-20261231-annotations",
         "cp-chapter-cp-results",
         "cp-evidence-record",
         "cp-provenance",
@@ -928,44 +1138,44 @@
     {
       "id": "kv",
       "route": "projects/kv.html",
-      "summary": "One corrected 60-question experiment: 42.53 → 7.11 MiB mean retained KV; 83.3% → 80.0% all-facts recall (full-cache → compressed).",
-      "limitation": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+      "summary": "Phase 4: 17/20 correct (85%), matching full cache; 86.8% lower mean retained KV storage (53.72 → 7.11 MiB). Four policies, 80 runs; no peak-memory claim.",
+      "limitation": "Source-reported experiment, not independently rerun for this portfolio. Earlier Phase 3 consistency failures remain documented. The Phase 4 mean is 56,331,878 → 7,454,720 bytes (53.72 → 7.11 MiB); the report prose mislabels decimal bytes as MiB. Savings use the byte ratio.",
       "records": [
         {
           "id": "kv-impact",
           "projectId": "kv",
           "kind": "documented-experiment",
-          "label": "Experimental research measurement",
+          "label": "Phase 4 · held-out research measurement",
           "source": {
-            "label": "Phase 3 report · V2 results",
-            "href": "https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md#v2-independent-held-out-results-reservation-correct-consistency-still-fails"
+            "label": "Phase 4 report · held-out results",
+            "href": "https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE4_VALIDATION_REPORT.md#6-fresh-held-out-experimental-results"
           },
           "sourceRevision": "f12dea89688bd021b75adefa8d549819b30db531",
           "period": "Report dated 31 Oct 2026",
-          "conditions": "V2 · 60 synthetic held-out questions · Qwen2.5-1.5B-Instruct · 1K/2K contexts · B=260.",
-          "limitation": "The predeclared query-type consistency criterion failed. Peak-memory savings and general long-context reliability remain unestablished.",
+          "conditions": "20 distinct synthetic cases × 4 policies = 80 runs; seed 2026110801. Qwen2.5-1.5B-Instruct, BF16 / MPS, 1K/2K/4K contexts, B=260. Full and entity_reserved each answer 17/20 correctly; 86.8% lower mean retained KV storage.",
+          "limitation": "Only 20 cases, including three at 4K; lexical query access, spare-token fragmentation and end-boundary bisection remain limitations. Post-prefill pruning does not establish peak-memory savings.",
           "verifiedBy": null,
           "verifiedAt": null,
           "metrics": [
             {
               "id": "retained-kv-memory",
-              "value": "42.53 → 7.11 MiB",
+              "value": "53.72 → 7.11 MiB",
               "label": "mean retained KV · full → compressed",
               "definition": "Mean retained key/value cache size, full-cache baseline to compressed retention. This is not peak process memory.",
               "comparison": {
-                "baseline": 42.53,
+                "baseline": 53.72,
                 "compressed": 7.11,
                 "unit": "MiB"
               }
             },
             {
               "id": "all-facts-recall",
-              "value": "83.3% → 80.0%",
-              "label": "all-facts recall · full → compressed",
-              "definition": "All-facts recall, full-cache baseline to compressed retention, on the documented synthetic held-out questions.",
+              "value": "85.0% → 85.0%",
+              "label": "held-out accuracy · full → reserved",
+              "definition": "Phase 4 source-reported held-out accuracy: 17/20 distinct cases for both full cache and entity_reserved. The 80 runs include four policies, not 80 independent cases.",
               "comparison": {
-                "baseline": 83.3,
-                "compressed": 80,
+                "baseline": 85,
+                "compressed": 85,
                 "unit": "%"
               }
             }
@@ -986,7 +1196,7 @@
           "id": "kv-limitations",
           "projectId": "kv",
           "kind": "known-limitation",
-          "description": "Experimental result only. Peak-memory savings and general long-context reliability have not been established. The repository documents unresolved consistency limitations.",
+          "description": "Source-reported experiment, not independently rerun for this portfolio. Earlier Phase 3 consistency failures remain documented. The Phase 4 mean is 56,331,878 → 7,454,720 bytes (53.72 → 7.11 MiB); the report prose mislabels decimal bytes as MiB. Savings use the byte ratio.",
           "section": "cp-limitations"
         },
         {
@@ -1058,7 +1268,7 @@
             "rows": [
               {
                 "id": "baseline",
-                "value": 42.53
+                "value": 53.72
               },
               {
                 "id": "compressed",
@@ -1077,11 +1287,11 @@
             "rows": [
               {
                 "id": "baseline",
-                "value": 83.3
+                "value": 85
               },
               {
                 "id": "compressed",
-                "value": 80
+                "value": 85
               }
             ]
           }

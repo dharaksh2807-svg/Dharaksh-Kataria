@@ -27,13 +27,17 @@ module.exports = {
   },
   custodian: {
     nodes: ['anomaly', 'evidence', 'verification', 'review'],
-    scope: 'Read-only evidence collection, host verification and review packaging for the documented incident workflow.',
+    positions: [[30,112,370,126],[440,112,370,126],[220,320,400,126],[220,530,400,126]],
+    height: 706,
+    scope: 'Two evidence entry points converge on bounded investigation and deterministic verification. Review metadata is separate from the read-only source database.',
     evidenceRefs: ['custodian-impact'],
     sources: [{label:'Level 2 workflow and architecture',href:'https://github.com/dharaksh2807-svg/custodian#architecture-and-security'}]
   },
   medibridge: {
-    nodes: ['inventory', 'forecast', 'options', 'approval'],
-    scope: 'Synthetic inventory and planning workflow with role-scoped review and a read-only public evaluator.',
+    nodes: ['inventory', 'forecast', 'options', 'approval', 'procurement', 'explanation'],
+    positions: [[30,112,370,126],[440,112,370,126],[440,320,370,126],[30,530,370,126],[30,320,370,126],[440,530,370,126]],
+    height: 706,
+    scope: 'Deterministic inventory projection feeds donor eligibility and procurement. Independent approval controls the ledger; optional narration stays advisory.',
     evidenceRefs: ['medibridge-impact'],
     sources: [{label:'Submission architecture',href:'https://github.com/dharaksh2807-svg/medicbridge#architecture'}]
   },

@@ -26,17 +26,32 @@ function provenance(project, kinds) {
     </div>`).join('\n')}
   </details>`.replace(/^[ \t]+$/gm, '');
 }
-module.exports = function generateCases(site, records, kinds, discovery, graphics, walkthroughs) {
+module.exports = function generateCases(site, records, kinds, discovery, graphics, walkthroughs, canonicalProjects = []) {
   return records.map(project => {
     const file = path.join(site,project.route);
     const original = fs.readFileSync(file,'utf8');
-    let html = original;
+    const canonical = canonicalProjects.find(p => p.id === project.id);
+    let html = require('./render_flagship_cases.cjs')(original, canonical);
+    if (['custodian','medibridge','kv'].includes(project.id)) {
+      html = html.replace(/(<meta (?:name|property)="(?:description|og:description)" content=")[^"]*(">)/g, (_,prefix,suffix) => prefix + escape(canonical.short) + suffix);
+    }
+    if (project.id === 'kv') {
+      const p = canonicalProjects.find(p => p.id === 'kv');
+      const detail = require('../content/kv-phase4.cjs');
+      html = html.replace(/<p class="cp-lead">[\s\S]*?<\/p>/, `<p class="cp-lead">${escape(p.lead)}</p>`);
+      html = html.replace(/href="https:\/\/github.com\/dharaksh2807-svg\/iitB\/blob\/main\/PHASE3_RESEARCH_REPORT.md"/g, `href="${detail.source}"`);
+      html = html.replace(/(<h3 id="cp-experiment">Result<\/h3>)[\s\S]*?(?=<!-- GENERATED CHARTS START -->)/, (_,heading) => heading + `<p>${escape(detail.result)}</p><h3>Exact experimental scope</h3><p>${escape(detail.protocol)}</p><p>${escape(detail.boundary)}</p><p><a href="${detail.raw}" target="_blank" rel="noopener noreferrer">Inspect the raw Phase 4 summary ↗</a></p>`);
+      const history = `<!-- PHASE4 TECHNICAL DETAIL START --><details class="cp-research-history"><summary>Earlier failures &amp; remaining constraints</summary><p>${escape(detail.history)}</p><p>${escape(detail.failures)}</p><a href="https://github.com/dharaksh2807-svg/iitB/blob/f12dea89688bd021b75adefa8d549819b30db531/PHASE3_RESEARCH_REPORT.md" target="_blank" rel="noopener noreferrer">Read the retained Phase 3 failures ↗</a></details><!-- PHASE4 TECHNICAL DETAIL END -->`;
+      html = html.replace(/<!-- PHASE4 TECHNICAL DETAIL START -->[\s\S]*?<!-- PHASE4 TECHNICAL DETAIL END -->/g,'');
+      html = html.replace(/(<section class="cp-section cp-function"[\s\S]*?)(<\/div><\/section>)/,(_,body,end)=>body+history+end);
+      html = html.replace(/FULL-CACHE MEAN · V2 EXPERIMENT/g,'FULL-CACHE MEAN · PHASE 4').replace(/COMPRESSED RETAINED KV · V2/g,'RESERVED RETAINED KV · PHASE 4').replace(/ALL-FACTS RECALL/g,'HELD-OUT ACCURACY').replace(/60 QUESTIONS/g,'20 CASES').replace(/FULL-CACHE RECALL/g,'FULL-CACHE ACCURACY').replace(/COMPRESSED RECALL/g,'RESERVED ACCURACY');
+    }
     html=html.replace(/(src="\.\.\/v8\.js)(?:\?[^"]*)?"/,'$1?v=technical-motion-20261129-1"');
     html=html.replace(/(href="\.\.\/motion-system\.css)(?:\?[^"]*)?"/,'$1?v=technical-motion-20261129-1"');
     html = html.replace(/(src="\.\.\/case-media\.js)(?:\?[^"]*)?"/, '$1?v=walkthroughs-20261129-1"');
     if (walkthroughs[project.id]) {
       if (html.includes('<!-- GENERATED WALKTHROUGH START -->')) html=html.replace(/<!-- GENERATED WALKTHROUGH START -->[\s\S]*?<!-- GENERATED WALKTHROUGH END -->/,()=>walkthroughs[project.id]);
-      else html=html.replace(/(<div class="cp-captures" id="cpCaptures">[\s\S]*?<\/noscript>)(<\/div>)/,(_,open,close)=>open+walkthroughs[project.id]+close);
+      else html=html.replace(/(<div class="cp-captures" id="cpCaptures"[^>]*>[\s\S]*?<\/noscript>)(<\/div>)/,(_,open,close)=>open+walkthroughs[project.id]+close);
       html=html.replace('<noscript><p>Enable JavaScript to load the capture gallery. Existing project links and technical content remain available.</p></noscript>','<noscript><p>Recorded frames, walkthrough actions and technical notes are available below. Open a screenshot to inspect its original file.</p></noscript>');
       if (!html.includes('<!-- GENERATED WALKTHROUGH START -->')) throw new Error(`Missing walkthrough mount ${project.id}`);
       if (!html.includes('../image-geometry.js')) html=html.replace('<script defer src="../case-media.js','<script defer src="../image-geometry.js?v=20261129-1"></script><script defer src="../case-media.js');
@@ -96,8 +111,8 @@ module.exports = function generateCases(site, records, kinds, discovery, graphic
           else if (label.includes('LOCAL APP/SQL TESTS')) {
             metric = impact.metrics.find(m=>m.id==='app-sql-tests');
             value = metric?.value.match(/^([\d,]+) passed/)?.[1];
-          } else if (project.id === 'kv' && (label.includes('RECALL') || label.includes('FULL-CACHE MEAN') || label.includes('RETAINED KV'))) {
-            metric = impact.metrics.find(m=>m.id===(label.includes('RECALL')?'all-facts-recall':'retained-kv-memory'));
+          } else if (project.id === 'kv' && (label.includes('RECALL') || label.includes('ACCURACY') || label.includes('FULL-CACHE MEAN') || label.includes('RETAINED KV'))) {
+            metric = impact.metrics.find(m=>m.id===((label.includes('RECALL') || label.includes('ACCURACY'))?'all-facts-recall':'retained-kv-memory'));
             const number = label.includes('FULL-CACHE') ? metric.comparison.baseline : metric.comparison.compressed;
             value = metric.comparison.unit === '%' ? number.toFixed(1)+'%' : number.toFixed(2)+' MiB';
           }
